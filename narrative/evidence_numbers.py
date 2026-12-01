@@ -151,8 +151,13 @@ def e3():
         return {"r2_real_diff": f3(g.loc["crsp real", "diff"]), "r2_null_diff": f3(g.loc["crsp sign_flip", "diff"])}
 
     def rules():
-        sp = _csv(RES / "dependence_spectrum.csv")
-        return {"k_mp_med": f"{sp.k_mp.median():.0f}", "k_ah_med": f"{sp.k_ah.median():.0f}", "k_gap_med": f"{sp.k_gap.median():.0f}"}
+        f = RES / "dependence_spectrum.csv"
+        if f.exists():
+            sp = _csv(f)
+            med = {r: sp[r].median() for r in ("k_mp", "k_ah", "k_gap")}
+        else:   # the daily series is not public (WRDS rule); its aggregate is (results/narrative/k_rules_summary.csv)
+            med = _csv(NAR / "k_rules_summary.csv").set_index("rule")["median"]
+        return {"k_mp_med": f"{med['k_mp']:.0f}", "k_ah_med": f"{med['k_ah']:.0f}", "k_gap_med": f"{med['k_gap']:.0f}"}
 
     for fn in (dep, r2, rules):
         _try(fn, out)
