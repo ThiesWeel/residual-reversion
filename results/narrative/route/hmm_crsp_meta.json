@@ -1,0 +1,6 @@
+{
+ "stocks": 30,
+ "folds": 806,
+ "failed_folds": 0,
+ "test_days": 50298
+}

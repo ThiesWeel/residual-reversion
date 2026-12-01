@@ -1,0 +1,421 @@
+panel,rep,returns,q,VR
+daily,,vol-standardized,1,1.0
+daily,,vol-standardized,2,0.9763119556727756
+daily,,vol-standardized,3,0.9651452142450939
+daily,,vol-standardized,5,0.952531182989807
+daily,,vol-standardized,10,0.9357326401055593
+daily,,vol-standardized,15,0.9236562064119243
+daily,,vol-standardized,20,0.9130174948480309
+daily,,vol-standardized,30,0.8977727646072688
+daily,,vol-standardized,40,0.8847259369241393
+daily,,vol-standardized,60,0.8567686892412177
+daily,,raw,1,1.0
+daily,,raw,2,0.9618150241942899
+daily,,raw,3,0.944150209895916
+daily,,raw,5,0.9226216198066202
+daily,,raw,10,0.8942519430131929
+daily,,raw,15,0.8739422745771047
+daily,,raw,20,0.8583486865172743
+daily,,raw,30,0.8349581328947004
+daily,,raw,40,0.8162780808420962
+daily,,raw,60,0.7820256816336769
+survivors,,vol-standardized,1,1.0
+survivors,,vol-standardized,2,0.9754411078844449
+survivors,,vol-standardized,3,0.9644335315356932
+survivors,,vol-standardized,5,0.9517423085440785
+survivors,,vol-standardized,10,0.9357981481470514
+survivors,,vol-standardized,15,0.9228985846181589
+survivors,,vol-standardized,20,0.9110807079748627
+survivors,,vol-standardized,30,0.8929476984514212
+survivors,,vol-standardized,40,0.8790732626940673
+survivors,,vol-standardized,60,0.8489665705321264
+survivors,,raw,1,1.0
+survivors,,raw,2,0.9625957920940635
+survivors,,raw,3,0.9457352068374373
+survivors,,raw,5,0.9245375361646296
+survivors,,raw,10,0.8980097707581418
+survivors,,raw,15,0.8776665787967958
+survivors,,raw,20,0.8614506063822546
+survivors,,raw,30,0.8359656742126509
+survivors,,raw,40,0.8170964315313598
+survivors,,raw,60,0.7809411241715469
+balanced,,vol-standardized,1,1.0
+balanced,,vol-standardized,2,0.9897351591181536
+balanced,,vol-standardized,3,0.9854064641150481
+balanced,,vol-standardized,5,0.9773817344479213
+balanced,,vol-standardized,10,0.9650833343722373
+balanced,,vol-standardized,15,0.9553559992782016
+balanced,,vol-standardized,20,0.9466575666548684
+balanced,,vol-standardized,30,0.933100851607918
+balanced,,vol-standardized,40,0.9202470778282095
+balanced,,vol-standardized,60,0.8938912824216773
+balanced,,raw,1,1.0
+balanced,,raw,2,0.9814211172992241
+balanced,,raw,3,0.9730834521779679
+balanced,,raw,5,0.959105467655802
+balanced,,raw,10,0.9371842458179204
+balanced,,raw,15,0.9203747495847101
+balanced,,raw,20,0.9058918316058134
+balanced,,raw,30,0.8847508630070159
+balanced,,raw,40,0.8658037474358801
+balanced,,raw,60,0.8309701478229045
+daily k=6,,vol-standardized,1,1.0
+daily k=6,,vol-standardized,2,0.9766576035150554
+daily k=6,,vol-standardized,3,0.9654330723699814
+daily k=6,,vol-standardized,5,0.9529037239568147
+daily k=6,,vol-standardized,10,0.9362085995693993
+daily k=6,,vol-standardized,15,0.9247362952083699
+daily k=6,,vol-standardized,20,0.9156730055629138
+daily k=6,,vol-standardized,30,0.9007588503772094
+daily k=6,,vol-standardized,40,0.8881854211469137
+daily k=6,,vol-standardized,60,0.860332982727752
+daily k=6,,raw,1,1.0
+daily k=6,,raw,2,0.9605787780773548
+daily k=6,,raw,3,0.9414775442543495
+daily k=6,,raw,5,0.9182311311913184
+daily k=6,,raw,10,0.8886883698319387
+daily k=6,,raw,15,0.8685724342894892
+daily k=6,,raw,20,0.8549498438864119
+daily k=6,,raw,30,0.832862931491238
+daily k=6,,raw,40,0.815364878952212
+daily k=6,,raw,60,0.7803865832209923
+daily k=50,,vol-standardized,1,1.0
+daily k=50,,vol-standardized,2,0.9778986905205308
+daily k=50,,vol-standardized,3,0.9676420769635204
+daily k=50,,vol-standardized,5,0.95635291841343
+daily k=50,,vol-standardized,10,0.9408534985307526
+daily k=50,,vol-standardized,15,0.929366921379746
+daily k=50,,vol-standardized,20,0.9197848842059091
+daily k=50,,vol-standardized,30,0.9058501526726603
+daily k=50,,vol-standardized,40,0.8933621307778044
+daily k=50,,vol-standardized,60,0.8665684064063479
+daily k=50,,raw,1,1.0
+daily k=50,,raw,2,0.9660649141336496
+daily k=50,,raw,3,0.9499197407662545
+daily k=50,,raw,5,0.9309665155217802
+daily k=50,,raw,10,0.9049407501772516
+daily k=50,,raw,15,0.8858944182089697
+daily k=50,,raw,20,0.8724834191653856
+daily k=50,,raw,30,0.8518379876667667
+daily k=50,,raw,40,0.8339772749433504
+daily k=50,,raw,60,0.8007509955000924
+daily null,0.0,vol-standardized,1,1.0
+daily null,0.0,vol-standardized,2,0.99165812282834
+daily null,0.0,vol-standardized,3,0.9851203700100546
+daily null,0.0,vol-standardized,5,0.9752155032897993
+daily null,0.0,vol-standardized,10,0.9608300595167757
+daily null,0.0,vol-standardized,15,0.942388622313845
+daily null,0.0,vol-standardized,20,0.9345671389557816
+daily null,0.0,vol-standardized,30,0.9194320800294942
+daily null,0.0,vol-standardized,40,0.9053594572004307
+daily null,0.0,vol-standardized,60,0.8801223305410951
+daily null,0.0,raw,1,1.0
+daily null,0.0,raw,2,0.9723908969919536
+daily null,0.0,raw,3,0.9585978965598929
+daily null,0.0,raw,5,0.9416916595920399
+daily null,0.0,raw,10,0.9112642706813129
+daily null,0.0,raw,15,0.880620403629707
+daily null,0.0,raw,20,0.8697054689542201
+daily null,0.0,raw,30,0.836495044293604
+daily null,0.0,raw,40,0.8151649412057136
+daily null,0.0,raw,60,0.7867354733798235
+balanced null,0.0,vol-standardized,1,1.0
+balanced null,0.0,vol-standardized,2,0.9991099076132093
+balanced null,0.0,vol-standardized,3,0.9986268011885766
+balanced null,0.0,vol-standardized,5,0.9979533267462943
+balanced null,0.0,vol-standardized,10,0.9966085376808915
+balanced null,0.0,vol-standardized,15,0.9935345310280167
+balanced null,0.0,vol-standardized,20,0.9896442731666797
+balanced null,0.0,vol-standardized,30,0.9816996408939647
+balanced null,0.0,vol-standardized,40,0.9734406261908664
+balanced null,0.0,vol-standardized,60,0.9550337524545727
+balanced null,0.0,raw,1,1.0
+balanced null,0.0,raw,2,0.9982500363384028
+balanced null,0.0,raw,3,0.9974645978625154
+balanced null,0.0,raw,5,0.9960812672522115
+balanced null,0.0,raw,10,0.9932219147932252
+balanced null,0.0,raw,15,0.9883905347227467
+balanced null,0.0,raw,20,0.9827675403518515
+balanced null,0.0,raw,30,0.9724549461927378
+balanced null,0.0,raw,40,0.9617319737696085
+balanced null,0.0,raw,60,0.9386041821500245
+daily null,1.0,vol-standardized,1,1.0
+daily null,1.0,vol-standardized,2,0.9944767291925047
+daily null,1.0,vol-standardized,3,0.9901150417838319
+daily null,1.0,vol-standardized,5,0.9824156867371735
+daily null,1.0,vol-standardized,10,0.9685345012501944
+daily null,1.0,vol-standardized,15,0.9529311074229313
+daily null,1.0,vol-standardized,20,0.9440945712494451
+daily null,1.0,vol-standardized,30,0.9204769221256546
+daily null,1.0,vol-standardized,40,0.9045429838568806
+daily null,1.0,vol-standardized,60,0.8843451428655889
+daily null,1.0,raw,1,1.0
+daily null,1.0,raw,2,0.9750203524314245
+daily null,1.0,raw,3,0.9643577428740808
+daily null,1.0,raw,5,0.9534860147159825
+daily null,1.0,raw,10,0.9181593412871698
+daily null,1.0,raw,15,0.8893067829961075
+daily null,1.0,raw,20,0.8667888255421539
+daily null,1.0,raw,30,0.8297387152859708
+daily null,1.0,raw,40,0.8115177914647445
+daily null,1.0,raw,60,0.7882807642922843
+balanced null,1.0,vol-standardized,1,1.0
+balanced null,1.0,vol-standardized,2,0.9997136308420892
+balanced null,1.0,vol-standardized,3,0.9994947231829551
+balanced null,1.0,vol-standardized,5,0.9990067002664154
+balanced null,1.0,vol-standardized,10,0.9983325175715881
+balanced null,1.0,vol-standardized,15,0.9972131095266501
+balanced null,1.0,vol-standardized,20,0.9936319385686265
+balanced null,1.0,vol-standardized,30,0.9848838405299818
+balanced null,1.0,vol-standardized,40,0.9766769085048117
+balanced null,1.0,vol-standardized,60,0.9596441381428031
+balanced null,1.0,raw,1,1.0
+balanced null,1.0,raw,2,0.9991684891739889
+balanced null,1.0,raw,3,0.9987540748383545
+balanced null,1.0,raw,5,0.9979718420763902
+balanced null,1.0,raw,10,0.9956048669734044
+balanced null,1.0,raw,15,0.9924290489654453
+balanced null,1.0,raw,20,0.9874258964872499
+balanced null,1.0,raw,30,0.9754320273766612
+balanced null,1.0,raw,40,0.9632221050644257
+balanced null,1.0,raw,60,0.9383354120238012
+daily null,2.0,vol-standardized,1,1.0
+daily null,2.0,vol-standardized,2,0.9922888003367692
+daily null,2.0,vol-standardized,3,0.9851200344997333
+daily null,2.0,vol-standardized,5,0.9767793570923006
+daily null,2.0,vol-standardized,10,0.9676313455187873
+daily null,2.0,vol-standardized,15,0.9516466626614593
+daily null,2.0,vol-standardized,20,0.9439353986689307
+daily null,2.0,vol-standardized,30,0.9356700605849418
+daily null,2.0,vol-standardized,40,0.917532039561518
+daily null,2.0,vol-standardized,60,0.8944322684226867
+daily null,2.0,raw,1,1.0
+daily null,2.0,raw,2,0.9756744072350313
+daily null,2.0,raw,3,0.9607970356476908
+daily null,2.0,raw,5,0.9448586790220264
+daily null,2.0,raw,10,0.9177549325080958
+daily null,2.0,raw,15,0.8895971685417645
+daily null,2.0,raw,20,0.8728523117878473
+daily null,2.0,raw,30,0.8471606924433235
+daily null,2.0,raw,40,0.8237596481051457
+daily null,2.0,raw,60,0.7936447081390396
+balanced null,2.0,vol-standardized,1,1.0
+balanced null,2.0,vol-standardized,2,0.99832784746414
+balanced null,2.0,vol-standardized,3,0.9974202708071215
+balanced null,2.0,vol-standardized,5,0.9960408693415078
+balanced null,2.0,vol-standardized,10,0.9931380884577847
+balanced null,2.0,vol-standardized,15,0.9899286347242289
+balanced null,2.0,vol-standardized,20,0.9876440794869544
+balanced null,2.0,vol-standardized,30,0.9824748023415701
+balanced null,2.0,vol-standardized,40,0.9769291491803455
+balanced null,2.0,vol-standardized,60,0.9624605602652091
+balanced null,2.0,raw,1,1.0
+balanced null,2.0,raw,2,0.9986848248337146
+balanced null,2.0,raw,3,0.9979771132615833
+balanced null,2.0,raw,5,0.9971498415615635
+balanced null,2.0,raw,10,0.9949138062232323
+balanced null,2.0,raw,15,0.9911869002865188
+balanced null,2.0,raw,20,0.9877198802089642
+balanced null,2.0,raw,30,0.9794163392520934
+balanced null,2.0,raw,40,0.9713196553406013
+balanced null,2.0,raw,60,0.9508165085021539
+daily null,3.0,vol-standardized,1,1.0
+daily null,3.0,vol-standardized,2,0.990255474653592
+daily null,3.0,vol-standardized,3,0.9838425311625016
+daily null,3.0,vol-standardized,5,0.9766492335474661
+daily null,3.0,vol-standardized,10,0.9655579157546423
+daily null,3.0,vol-standardized,15,0.9563927551793291
+daily null,3.0,vol-standardized,20,0.9517537331827941
+daily null,3.0,vol-standardized,30,0.935660025881038
+daily null,3.0,vol-standardized,40,0.9225454668380623
+daily null,3.0,vol-standardized,60,0.8983802126326027
+daily null,3.0,raw,1,1.0
+daily null,3.0,raw,2,0.973057028146037
+daily null,3.0,raw,3,0.9608990046534703
+daily null,3.0,raw,5,0.9524499768118627
+daily null,3.0,raw,10,0.9174070563706799
+daily null,3.0,raw,15,0.8904951580844479
+daily null,3.0,raw,20,0.8750839302921509
+daily null,3.0,raw,30,0.8441992292672517
+daily null,3.0,raw,40,0.8257133167474698
+daily null,3.0,raw,60,0.7972449638572306
+balanced null,3.0,vol-standardized,1,1.0
+balanced null,3.0,vol-standardized,2,0.9994580047229348
+balanced null,3.0,vol-standardized,3,0.9982712002102204
+balanced null,3.0,vol-standardized,5,0.9966712866723433
+balanced null,3.0,vol-standardized,10,0.9950058008563437
+balanced null,3.0,vol-standardized,15,0.9939415006788977
+balanced null,3.0,vol-standardized,20,0.9934701838264757
+balanced null,3.0,vol-standardized,30,0.9912287836990238
+balanced null,3.0,vol-standardized,40,0.9857516021795466
+balanced null,3.0,vol-standardized,60,0.9704591574425309
+balanced null,3.0,raw,1,1.0
+balanced null,3.0,raw,2,0.9991205072501295
+balanced null,3.0,raw,3,0.9976519683403494
+balanced null,3.0,raw,5,0.9956969127423858
+balanced null,3.0,raw,10,0.9937804981872569
+balanced null,3.0,raw,15,0.9917908734731025
+balanced null,3.0,raw,20,0.9902177032500447
+balanced null,3.0,raw,30,0.986293986262202
+balanced null,3.0,raw,40,0.9779252348410381
+balanced null,3.0,raw,60,0.9573862591165125
+daily null,4.0,vol-standardized,1,1.0
+daily null,4.0,vol-standardized,2,0.990186046064233
+daily null,4.0,vol-standardized,3,0.9839693575445648
+daily null,4.0,vol-standardized,5,0.9756868300577537
+daily null,4.0,vol-standardized,10,0.9665209766977799
+daily null,4.0,vol-standardized,15,0.9597571004247084
+daily null,4.0,vol-standardized,20,0.9427373593066489
+daily null,4.0,vol-standardized,30,0.924135798502801
+daily null,4.0,vol-standardized,40,0.9064304580845782
+daily null,4.0,vol-standardized,60,0.8832865640867967
+daily null,4.0,raw,1,1.0
+daily null,4.0,raw,2,0.972060704391769
+daily null,4.0,raw,3,0.9585366791130322
+daily null,4.0,raw,5,0.9419350132780007
+daily null,4.0,raw,10,0.9192377311727816
+daily null,4.0,raw,15,0.8843951175485583
+daily null,4.0,raw,20,0.8654662830046203
+daily null,4.0,raw,30,0.8354105638050843
+daily null,4.0,raw,40,0.8139239719872498
+daily null,4.0,raw,60,0.7859502848802048
+balanced null,4.0,vol-standardized,1,1.0
+balanced null,4.0,vol-standardized,2,0.9996028129881309
+balanced null,4.0,vol-standardized,3,0.9992624318248119
+balanced null,4.0,vol-standardized,5,0.9981579656709375
+balanced null,4.0,vol-standardized,10,0.9956431402073073
+balanced null,4.0,vol-standardized,15,0.9923608702114173
+balanced null,4.0,vol-standardized,20,0.988776953463816
+balanced null,4.0,vol-standardized,30,0.9806352199019607
+balanced null,4.0,vol-standardized,40,0.9736837422760226
+balanced null,4.0,vol-standardized,60,0.9575873150079914
+balanced null,4.0,raw,1,1.0
+balanced null,4.0,raw,2,0.9991176641381634
+balanced null,4.0,raw,3,0.9976268229352336
+balanced null,4.0,raw,5,0.9951067779138932
+balanced null,4.0,raw,10,0.9909126440172986
+balanced null,4.0,raw,15,0.9867916679418997
+balanced null,4.0,raw,20,0.9824828867631417
+balanced null,4.0,raw,30,0.974644059101487
+balanced null,4.0,raw,40,0.9680421834857531
+balanced null,4.0,raw,60,0.9493482522188809
+daily null,5.0,vol-standardized,1,1.0
+daily null,5.0,vol-standardized,2,0.9940216779728969
+daily null,5.0,vol-standardized,3,0.9892798810003272
+daily null,5.0,vol-standardized,5,0.9835925288303752
+daily null,5.0,vol-standardized,10,0.977264245992849
+daily null,5.0,vol-standardized,15,0.9594379520984264
+daily null,5.0,vol-standardized,20,0.9497660781000057
+daily null,5.0,vol-standardized,30,0.9282940957969127
+daily null,5.0,vol-standardized,40,0.9208976203274187
+daily null,5.0,vol-standardized,60,0.8954714205129326
+daily null,5.0,raw,1,1.0
+daily null,5.0,raw,2,0.9752466383084702
+daily null,5.0,raw,3,0.9644918038291987
+daily null,5.0,raw,5,0.953882837127581
+daily null,5.0,raw,10,0.9241941473699613
+daily null,5.0,raw,15,0.8883389153686007
+daily null,5.0,raw,20,0.8692543461062049
+daily null,5.0,raw,30,0.8365463036210564
+daily null,5.0,raw,40,0.8253168182320185
+daily null,5.0,raw,60,0.7938781451639076
+balanced null,5.0,vol-standardized,1,1.0
+balanced null,5.0,vol-standardized,2,0.999205971723963
+balanced null,5.0,vol-standardized,3,0.9979735507403105
+balanced null,5.0,vol-standardized,5,0.9957390662569761
+balanced null,5.0,vol-standardized,10,0.9923120837667343
+balanced null,5.0,vol-standardized,15,0.9887662679249178
+balanced null,5.0,vol-standardized,20,0.985964071059694
+balanced null,5.0,vol-standardized,30,0.9802359762307197
+balanced null,5.0,vol-standardized,40,0.973180593351102
+balanced null,5.0,vol-standardized,60,0.9569734549370217
+balanced null,5.0,raw,1,1.0
+balanced null,5.0,raw,2,0.9995427336868454
+balanced null,5.0,raw,3,0.998530811789314
+balanced null,5.0,raw,5,0.9967215821473842
+balanced null,5.0,raw,10,0.9925422482139991
+balanced null,5.0,raw,15,0.9878717086270583
+balanced null,5.0,raw,20,0.9837338700713424
+balanced null,5.0,raw,30,0.9744366928108318
+balanced null,5.0,raw,40,0.9637202545417374
+balanced null,5.0,raw,60,0.939550561952686
+daily null,6.0,vol-standardized,1,1.0
+daily null,6.0,vol-standardized,2,0.9916644944760562
+daily null,6.0,vol-standardized,3,0.9866093805950269
+daily null,6.0,vol-standardized,5,0.9827306016045438
+daily null,6.0,vol-standardized,10,0.9767051910824583
+daily null,6.0,vol-standardized,15,0.9601732413723533
+daily null,6.0,vol-standardized,20,0.9547508731318758
+daily null,6.0,vol-standardized,30,0.9384300280125182
+daily null,6.0,vol-standardized,40,0.9224511482946728
+daily null,6.0,vol-standardized,60,0.896536469049694
+daily null,6.0,raw,1,1.0
+daily null,6.0,raw,2,0.9708966778623336
+daily null,6.0,raw,3,0.9582534253844938
+daily null,6.0,raw,5,0.9467977302193681
+daily null,6.0,raw,10,0.9270690426996885
+daily null,6.0,raw,15,0.8977913174956264
+daily null,6.0,raw,20,0.8832802443257773
+daily null,6.0,raw,30,0.8554091648709534
+daily null,6.0,raw,40,0.8371192508600154
+daily null,6.0,raw,60,0.8062661345577792
+balanced null,6.0,vol-standardized,1,1.0
+balanced null,6.0,vol-standardized,2,1.0000182146722743
+balanced null,6.0,vol-standardized,3,0.9990609990897389
+balanced null,6.0,vol-standardized,5,0.9984396333910036
+balanced null,6.0,vol-standardized,10,0.9952972545535478
+balanced null,6.0,vol-standardized,15,0.9920238499030074
+balanced null,6.0,vol-standardized,20,0.988582581750453
+balanced null,6.0,vol-standardized,30,0.9819666077176653
+balanced null,6.0,vol-standardized,40,0.9753290514075261
+balanced null,6.0,vol-standardized,60,0.9584312331676242
+balanced null,6.0,raw,1,1.0
+balanced null,6.0,raw,2,0.9995753861286412
+balanced null,6.0,raw,3,0.9986495277530453
+balanced null,6.0,raw,5,0.9972361760968526
+balanced null,6.0,raw,10,0.9935099074218149
+balanced null,6.0,raw,15,0.9901516979815493
+balanced null,6.0,raw,20,0.9863602601057319
+balanced null,6.0,raw,30,0.9802180203967884
+balanced null,6.0,raw,40,0.9731141949595778
+balanced null,6.0,raw,60,0.9523568726856249
+daily null,7.0,vol-standardized,1,1.0
+daily null,7.0,vol-standardized,2,0.992404108708349
+daily null,7.0,vol-standardized,3,0.9874728035441981
+daily null,7.0,vol-standardized,5,0.9827198786899972
+daily null,7.0,vol-standardized,10,0.9734223272334406
+daily null,7.0,vol-standardized,15,0.9559101979799105
+daily null,7.0,vol-standardized,20,0.9494656797095854
+daily null,7.0,vol-standardized,30,0.936718426152347
+daily null,7.0,vol-standardized,40,0.9210346509853676
+daily null,7.0,vol-standardized,60,0.8916676429041213
+daily null,7.0,raw,1,1.0
+daily null,7.0,raw,2,0.9746086421401821
+daily null,7.0,raw,3,0.9631578657041402
+daily null,7.0,raw,5,0.9532718617174569
+daily null,7.0,raw,10,0.9327357471549426
+daily null,7.0,raw,15,0.8974845001412864
+daily null,7.0,raw,20,0.8746205891200755
+daily null,7.0,raw,30,0.844465212601831
+daily null,7.0,raw,40,0.8285478283016493
+daily null,7.0,raw,60,0.7918378922372454
+balanced null,7.0,vol-standardized,1,1.0
+balanced null,7.0,vol-standardized,2,0.9996953819306779
+balanced null,7.0,vol-standardized,3,0.9997611379269828
+balanced null,7.0,vol-standardized,5,0.9992533059894108
+balanced null,7.0,vol-standardized,10,0.9981611624289658
+balanced null,7.0,vol-standardized,15,0.9955570572384967
+balanced null,7.0,vol-standardized,20,0.9917241277255132
+balanced null,7.0,vol-standardized,30,0.9841803548385152
+balanced null,7.0,vol-standardized,40,0.9765683567817983
+balanced null,7.0,vol-standardized,60,0.9596486379945347
+balanced null,7.0,raw,1,1.0
+balanced null,7.0,raw,2,0.9998211051765179
+balanced null,7.0,raw,3,0.9999913288620051
+balanced null,7.0,raw,5,0.9991601689565563
+balanced null,7.0,raw,10,0.997110041682543
+balanced null,7.0,raw,15,0.993893403679994
+balanced null,7.0,raw,20,0.9885484022756201
+balanced null,7.0,raw,30,0.9779130757905266
+balanced null,7.0,raw,40,0.9670151980114275
+balanced null,7.0,raw,60,0.9445199283265858

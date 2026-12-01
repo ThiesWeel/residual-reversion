@@ -1,0 +1,4 @@
+variant,beats_baseline1,beats_baseline2,beats_null,cnn_counts
+v1,True,True,False,False
+v2,True,False,False,False
+v3,True,False,False,False

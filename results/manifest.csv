@@ -1,0 +1,19 @@
+file,written_by,present
+k_choice.csv,"by hand, from run_choose_residualization.py",True
+reversion_replication.csv,run_reversion_replication.py,True
+reversal_summary.csv,run_reversal_test.py,True
+ceiling.csv,run_ceiling.py,True
+baselines.csv,run_baselines.py,True
+tcn.csv,run_tcn.py,True
+reliability_params.csv,run_reliability.py,True
+reliability_models.csv,run_reliability.py,True
+reliability_turnover_variants.csv,run_reliability.py,True
+reliability_trading.csv,run_reliability.py,True
+placebo.csv,run_placebo.py,True
+residualization_scores.csv,run_choose_residualization.py,True
+dependence_methods.csv,run_residualization_dependence.py,True
+dependence_pairs.csv,run_residualization_dependence.py,True
+dependence_vr.csv,run_residualization_dependence.py,True
+dependence_spectrum.csv,run_residualization_dependence.py,True
+onatski_dynamic.csv,run_onatski_dynamic.py,True
+onatski_dynamic_methods.csv,run_onatski_dynamic.py,True

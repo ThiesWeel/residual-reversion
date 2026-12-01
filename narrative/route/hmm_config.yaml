@@ -1,0 +1,368 @@
+# The HMM procedure, every setting in one place (Claude, 30 November 2026).
+# Each setting: value; does (what it does); original (what Cointegration-Algorithm/scripts/hmm_level.py did);
+# chosen_by (who chose the current value). These values are Rerun 3's (see hmm_config_rerun3.yaml, read only).
+# Read by narrative/route/run_hmm_config.py and the notebook notebooks/hmm_procedure/hmm_procedure.ipynb.
+# Settings under "decision rule" are locked: the runner refuses a config whose rule differs from Rerun 3.
+
+# ── data and candidates ────────────────────────────────────────────────────────
+price_db:
+  value: Cointegration-Algorithm/duckdb_database/market_data.ddb
+  does: "the DuckDB with the prices, relative to the MCMC simulation folder"
+  original: "the same database, through the pair tables pp_cointegrated_<A>_<B>_<years>"
+  chosen_by: "you (your database)"
+price_table:
+  value: "{ticker}_daily"
+  does: "the table per ticker; the column read is Close_<TICKER>"
+  original: "the pair tables, built from these per ticker tables (identical to within 3e-7 in log)"
+  chosen_by: "Claude (Rerun 3), because the candidate set needs tickers outside the 295 pair tables"
+log_prices:
+  value: true
+  does: "take the log of the close"
+  original: "the pair tables already hold log closes (data/preprocessing.py)"
+  chosen_by: "you (the same transformation)"
+holiday_rows:
+  value: drop_nonpositive
+  does: "drop rows with a close of 0 or below (placeholders on US market holidays from 2018 on)"
+  original: "the pair tables did not contain them"
+  chosen_by: "Claude (Rerun 3, logged in HMM_DESIGN.md before any model ran)"
+candidate_set:
+  value: within_industry_datasets
+  does: "every pair of tickers within each industry dataset in preprocessed_datasets"
+  original: "your 295 pair tables, from go_signals_summary.txt (a whole period 2006 to 2024 search); hmm_level.py itself ran 3 hand chosen pairs"
+  chosen_by: "you (Rerun 3 instructions), to remove look-ahead"
+min_screen_days:
+  value: 504
+  does: "the least number of common days in the screen period for a candidate to be eligible"
+  original: "none (the pair tables were complete)"
+  chosen_by: "Claude (Rerun 3 design, R3-3)"
+min_test_days:
+  value: 567
+  does: "the least number of common days from test_start on (one training window plus one fold)"
+  original: "none"
+  chosen_by: "Claude (Rerun 3 design, R3-3)"
+
+# ── the screen ─────────────────────────────────────────────────────────────────
+screen_start:
+  value: "2006-01-01"
+  does: "first day of the cointegration screen"
+  original: "your screen used every day of each pair table (2006 to 2024)"
+  chosen_by: "you (Rerun 3 instructions)"
+screen_end:
+  value: "2014-12-31"
+  does: "last day of the screen; nothing after it is used to choose pairs"
+  original: "2024-12-31 (look-ahead)"
+  chosen_by: "you (Rerun 3 instructions)"
+screen_eg_p:
+  value: 0.05
+  does: "Engle Granger p-value threshold, either direction (cointegration_screen.EG_PTHRESH)"
+  original: "0.05"
+  chosen_by: "you (cointegration_screen.py)"
+screen_halflife_max:
+  value: 252
+  does: "the spread's AR(1) half life must be below this many days (cointegration_screen.HL_MAX_DAYS)"
+  original: "252"
+  chosen_by: "you (cointegration_screen.py)"
+screen_logic:
+  value: (engle_granger or johansen) and halflife
+  does: "the pass rule; Johansen at its 5% critical value; the simplified PANIC test is reported, not used"
+  original: "the same (cointegration_screen.py)"
+  chosen_by: "you (cointegration_screen.py)"
+
+# ── drop rules (on the screen period only) ─────────────────────────────────────
+drop_hedge_ratio_below:
+  value: 0.3
+  does: "drop a pair whose screen hedge ratio is below this (|beta| or signed beta, see hedge_ratio_sign)"
+  original: "none"
+  chosen_by: "you (Rerun 3 instructions)"
+hedge_ratio_sign:
+  value: signed
+  does: "abs: drop if |beta| < drop_hedge_ratio_below (Rerun 3); signed: drop if beta < drop_hedge_ratio_below, so a negative hedge ratio (long or short both legs, not a pair trade) is dropped too"
+  original: "none"
+  chosen_by: "you (30 Nov: CRK/RRC passed with beta -0.45)"
+drop_stale_share_above:
+  value: 0.05
+  does: "drop a pair with a leg whose close is unchanged on more than this share of days"
+  original: "none"
+  chosen_by: "you (Rerun 3 instructions)"
+error_unreversed_jump:
+  value: 0.4
+  does: "a daily log move above this, less than half reversed within error_reversal_days, on a quiet industry day, is a data error"
+  original: "none"
+  chosen_by: "Claude (Rerun 3 design, R3-5)"
+error_reversal_days:
+  value: 5
+  does: "days within which an unreversed jump must not be half reversed"
+  original: "none"
+  chosen_by: "Claude (Rerun 3 design, R3-5)"
+error_spike_jump:
+  value: 0.25
+  does: "a daily log move above this, more than half reversed the next day, on a quiet industry day, is a bad tick"
+  original: "none"
+  chosen_by: "Claude (Rerun 3 design, R3-5)"
+error_quiet_industry:
+  value: 0.05
+  does: "a day is quiet if the median absolute move of the other tickers in the industry dataset is below this"
+  original: "none"
+  chosen_by: "Claude (Rerun 3 design, R3-5)"
+exclude_tickers:
+  value: [NGD]
+  does: "tickers whose pairs are always excluded"
+  original: "none"
+  chosen_by: "you (Rerun 3 instructions: handle NGD explicitly; Claude chose to exclude the pair)"
+
+# ── spreads, centring and the walk-forward ─────────────────────────────────────
+test_start:
+  value: "2015-01-01"
+  does: "models are trained and tested on data from this day on only"
+  original: "hmm_level.py used the whole pair table"
+  chosen_by: "you (Rerun 3 instructions)"
+spread_variants:
+  value: [b]
+  does: "a: log a - log b (hedge ratio 1); b: log a - alpha - beta log b with alpha, beta from hedge_ratio_b"
+  original: "only a (hedge ratio 1)"
+  chosen_by: "you (30 Nov: the hedge ratio is always fitted; hedge ratio 1 dropped); Rerun 3 ran a and b"
+hedge_ratio_b:
+  value: screen_ols_fixed
+  does: "how alpha, beta of spread b are estimated: screen_ols_fixed (OLS of log a on [1, log b] over the screen period, fixed) or per_fold_ols (on each fold's training days)"
+  original: "not used (hedge ratio 1)"
+  chosen_by: "you (Rerun 3 instructions)"
+centring:
+  value: training_mean
+  does: "each fold's spread is centred by its training mean before fitting"
+  original: "the same (run_walk_forward)"
+  chosen_by: "you (hmm_level.py)"
+train_days:
+  value: 504
+  does: "training window length in days"
+  original: "504 (TRAIN_SIZE)"
+  chosen_by: "you (hmm_level.py)"
+step_days:
+  value: 63
+  does: "test days per fold, and the step between folds"
+  original: "63 (STEP_SIZE)"
+  chosen_by: "you (hmm_level.py); confirmed in the Step 2 design (D-H1)"
+min_fold_days:
+  value: 3
+  does: "a last fold with fewer test days than this is skipped"
+  original: "the same rule in run_walk_forward"
+  chosen_by: "you (hmm_level.py)"
+
+# ── the HMM ───────────────────────────────────────────────────────────────────
+states:
+  value: [ou, rw, ou]
+  does: "the states in order: ou (free mu and phi) or rw (mu = 0, phi = 1, fixed)"
+  original: "3 states, state 1 the random walk, states 0 and 2 OU (N_STATES, RW_STATE, FREE_STATES)"
+  chosen_by: "you (hmm_level.py)"
+state_errors:
+  value: [gaussian, gaussian, gaussian]
+  does: "the error distribution per state: gaussian or student_t (degrees of freedom estimated per state)"
+  original: "Gaussian in every state"
+  chosen_by: "you (hmm_level.py)"
+t_nu_init:
+  value: 8.0
+  does: "starting degrees of freedom of a student_t state"
+  original: "not used"
+  chosen_by: "Claude (option added 30 November)"
+t_nu_bounds:
+  value: [2.1, 100.0]
+  does: "bounds of a student_t state's degrees of freedom"
+  original: "not used"
+  chosen_by: "Claude (the same bounds as the Student t baseline)"
+garch_form:
+  value: garch11_per_state
+  does: "each state has its own GARCH(1,1) variance, run over all days on that state's residuals (Haas et al. 2004)"
+  original: "the same (compute_all_garch_variances)"
+  chosen_by: "you (hmm_level.py)"
+garch_mstep_bounds:
+  value: [1.0e-8, 0.45, 0.9499]
+  does: "lower bound of omega, upper bounds of alpha and beta in the GARCH M step"
+  original: "the same (m_step_garch)"
+  chosen_by: "you (hmm_level.py)"
+garch_mstep_maxiter:
+  value: 40
+  does: "L-BFGS-B iterations per GARCH M step"
+  original: "40"
+  chosen_by: "you (hmm_level.py)"
+garch_mstep_ftol:
+  value: 1.0e-7
+  does: "L-BFGS-B tolerance per GARCH M step"
+  original: "1e-7"
+  chosen_by: "you (hmm_level.py)"
+garch_stationarity_rescale:
+  value: 0.97
+  does: "if alpha + beta reaches 1, both are rescaled so that they sum to this"
+  original: "0.97 (compute_garch_variance)"
+  chosen_by: "you (hmm_level.py)"
+phi_bounds:
+  value: [1.0e-4, 0.9999]
+  does: "clip range of an OU state's phi"
+  original: "PHI_MIN, PHI_MAX"
+  chosen_by: "you (hmm_level.py)"
+init_transition:
+  value: [0.5, 5.0]
+  does: "each row of the starting transition matrix is drawn from a Dirichlet with base 0.5 and 5.0 added on the diagonal"
+  original: "the same (init_params)"
+  chosen_by: "you (hmm_level.py)"
+init_phi_range:
+  value: [0.85, 0.97]
+  does: "starting phi of an OU state, uniform in this range"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+init_mu_sd_factor:
+  value: 0.1
+  does: "starting mu of an OU state, normal with this times the spread's sd"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+init_garch_alpha:
+  value: [0.03, 0.10]
+  does: "starting GARCH alpha, uniform"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+init_garch_beta:
+  value: [0.80, 0.86]
+  does: "starting GARCH beta, uniform"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+init_garch_omega_factor:
+  value: [0.05, 0.15]
+  does: "starting omega, uniform in this range times the state's residual variance"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+restarts:
+  value: 1
+  does: "number of EM restarts per fold; the best log likelihood wins"
+  original: "1 (N_RESTARTS)"
+  chosen_by: "you (hmm_level.py)"
+restart_seed:
+  value: [17, 3]
+  does: "restart r uses seed r * 17 + 3 for its starting values"
+  original: "the same"
+  chosen_by: "you (hmm_level.py)"
+em_max_iter:
+  value: 20
+  does: "EM iterations at most"
+  original: "20 (MAX_ITER)"
+  chosen_by: "you (hmm_level.py)"
+em_tol:
+  value: 1.0e-3
+  does: "EM stops when the log likelihood changes by less than this"
+  original: "1e-3 (TOL)"
+  chosen_by: "you (hmm_level.py)"
+label_order:
+  value: ou_by_mu
+  does: "after each M step the OU states are sorted by mu; random walk states are not moved"
+  original: "the same for two OU states (_enforce_label_order)"
+  chosen_by: "you (hmm_level.py)"
+eps:
+  value: 1.0e-8
+  does: "floor for variances and probabilities"
+  original: "1e-8 (EPS)"
+  chosen_by: "you (hmm_level.py)"
+
+# ── the forecast ──────────────────────────────────────────────────────────────
+forecast_variance:
+  value: [as_coded, corrected]
+  does: "the one step variance per state: as_coded = omega + (alpha + beta) h (your predict_one_step); corrected = h after the update; the first listed is the main model (hmm), the second is reported as hmm_corrected"
+  original: "as_coded"
+  chosen_by: "Claude (Step 2 design, D-H3); the main model is yours"
+forecast_density:
+  value: mixture_of_state_densities
+  does: "tomorrow's density is the mixture of the states' one step densities, weighted by the filtered state probabilities times the transition matrix"
+  original: "the same (predict_one_step)"
+  chosen_by: "you (hmm_level.py)"
+
+# ── baselines ─────────────────────────────────────────────────────────────────
+baselines:
+  value: [ar1_garch, ar1_trend_garch, ar1_localmean_garch, rw_garch, ar1_tgarch]
+  does: "the single regime baselines, run in this order (the order matters for the random numbers)"
+  original: "ar1_garch and rw_garch (and a single Gaussian)"
+  chosen_by: "Claude (Step 2 design: trend, local mean); you (Rerun 3: ar1_tgarch)"
+local_mean_days:
+  value: 63
+  does: "window of the causal local mean of ar1_localmean_garch"
+  original: "not used"
+  chosen_by: "Claude (Step 2 design, D-H2), approved by you"
+best_ar_from:
+  value: [ar1_garch, ar1_trend_garch, ar1_localmean_garch]
+  does: "the baselines among which the best is chosen per pair, on the first half of the folds, then scored on the second half"
+  original: "not used"
+  chosen_by: "Claude (Step 2 design)"
+baseline_garch_restarts:
+  value: 3
+  does: "restarts of the Gaussian GARCH fit of the baselines (fit_garch)"
+  original: "3 (fit_garch default)"
+  chosen_by: "you (hmm_level.py)"
+tgarch_restarts:
+  value: 3
+  does: "restarts of the Student t GARCH fit of ar1_tgarch"
+  original: "not used"
+  chosen_by: "Claude (Rerun 3 design, R3-6)"
+tgarch_nu_bounds:
+  value: [2.1, 100.0]
+  does: "bounds of the Student t baseline's degrees of freedom"
+  original: "not used"
+  chosen_by: "Claude (Rerun 3 design, R3-6)"
+tgarch_seed_offset:
+  value: 100000
+  does: "the Student t baseline's random starts use seed offset + fold"
+  original: "not used"
+  chosen_by: "Claude (Rerun 3)"
+fold_seed:
+  value: fold_index
+  does: "numpy's global random generator is seeded with the fold index before the baselines (fit_garch draws from it)"
+  original: "unseeded (fit_garch)"
+  chosen_by: "Claude (Step 2), so runs are reproducible"
+
+# ── scores and tests ──────────────────────────────────────────────────────────
+scores:
+  value: [log_score, crps]
+  does: "the daily scores; CRPS of a Gaussian mixture in its closed form (crps_mixture), of a Student t mixture by numerical integration"
+  original: "log score and a CRPS with a bug (Step 1)"
+  chosen_by: "Claude (Step 2 design)"
+dm_newey_west_lag:
+  value: floor(4 (n/100)^(2/9))
+  does: "the Newey West lag of the Diebold Mariano test (fixed in hmm_lib.dm_test; shown for reference)"
+  original: "not used"
+  chosen_by: "Claude (Step 2 design)"
+bh_q:
+  value: 0.10
+  does: "Benjamini Hochberg false discovery rate across pairs"
+  original: "not used"
+  chosen_by: "Claude (Step 2 design), approved by you"
+interval_level:
+  value: 0.90
+  does: "Wilson intervals for shares of pairs"
+  original: "not used"
+  chosen_by: "Claude (Step 2 design)"
+
+# ── decision rule (locked: R3-9) ──────────────────────────────────────────────
+rule_metric:
+  value: log_score
+  does: "the score the rule judges"
+  original: "not used"
+  chosen_by: "you (Rerun 3 rule); locked"
+rule_model:
+  value: hmm
+  does: "the HMM version the rule judges (hmm = the first forecast_variance form)"
+  original: "not used"
+  chosen_by: "you (Rerun 3 rule); locked"
+rule_baselines:
+  value: [ar1_garch, ar1_tgarch]
+  does: "a pair counts if the HMM is significantly better than all of these after BH"
+  original: "not used"
+  chosen_by: "you (Rerun 3 rule); locked"
+rule_share:
+  value: 0.5
+  does: "the claim survives in a spread variant if at least this share of pairs counts"
+  original: "not used"
+  chosen_by: "you (Rerun 3 rule); locked"
+rule_both_variants:
+  value: true
+  does: "the claim survives overall only if it survives in both spread variants"
+  original: "not used"
+  chosen_by: "Claude (Rerun 3 design, R3-9); locked"
+rule_min_pairs:
+  value: 15
+  does: "fewer pairs than this is too thin to conclude"
+  original: "not used"
+  chosen_by: "you (Rerun 3 instructions); locked"

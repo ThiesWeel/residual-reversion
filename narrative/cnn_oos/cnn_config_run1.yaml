@@ -1,0 +1,257 @@
+# Run 1, exactly as run on 30 November 2026 (READ ONLY reference copy of cnn_config.yaml; do not edit).
+# Each setting: value; does; original (what your PoC, Desktop/Never give up/never_give_up/train_phase3_C.py and the
+# window builders, did); chosen_by. These values are run 1's (cnn_config_run1.yaml, read only).
+# Read by narrative/cnn_oos/build.py, train.py and report.py, and by notebooks/cnn_procedure/cnn_procedure.ipynb.
+# Settings starting with rule_ are locked: the scripts refuse a config whose rule differs from run 1.
+
+# ── data and windows ──────────────────────────────────────────────────────────
+series:
+  value: [ff_portfolios, ff5_stock_residuals]
+  does: "the series: your 381 Fama-French portfolios (log indices of excess returns, ff_portfolio_series) and your 116 FF5 residual stock log indices (stock_series)"
+  original: "the same series, through your stored window files"
+  chosen_by: "you (the PoC)"
+window_days:
+  value: 126
+  does: "window length in days"
+  original: "the same (126, CNN_WINDOW)"
+  chosen_by: "you (the PoC)"
+window_step:
+  value: 5
+  does: "days between window starts"
+  original: "the same (5, WINDOW_STEP)"
+  chosen_by: "you (the PoC)"
+input_days:
+  value: 106
+  does: "days the network sees and the fit uses (days 1 to input_days); the rest are the target days"
+  original: "126: the network saw the whole window, and the label was computed on the same days"
+  chosen_by: "you (the out-of-sample instructions: 106 and 20)"
+target_days:
+  value: 20
+  does: "days after the input on which the target is scored (window_days minus input_days)"
+  original: "none: the label was in-window"
+  chosen_by: "you (the out-of-sample instructions)"
+input_scaling:
+  value: zscore_input_days
+  does: "the input is z-scored with the mean and sd of the input days only"
+  original: "z-scored over all 126 days (zscore_window)"
+  chosen_by: "you (the out-of-sample instructions)"
+input_channels:
+  value: [zscore, diff, diff_squared]
+  does: "the network's three input channels"
+  original: "the same (Phase3Dataset)"
+  chosen_by: "you (the PoC)"
+
+# ── the fit and the target ────────────────────────────────────────────────────
+phi_clip:
+  value: [0.01, 0.999]
+  does: "clip range of phi"
+  original: "the same (PHI_CLIP)"
+  chosen_by: "you (the PoC)"
+v1_detrend:
+  value: in_window_line
+  does: "V1: the least squares line on the input days, extended over the target days"
+  original: "the in-window line on all 126 days (compute_window_diagnostics)"
+  chosen_by: "you (the PoC detrending, on the input days)"
+v2_drift_cap:
+  value: 0.20
+  does: "V2: the annualized in-window drift |b| * 252 must be at most this"
+  original: "none (no filter)"
+  chosen_by: "you (the out-of-sample instructions)"
+v2_drift_multiple:
+  value: 2.0
+  does: "V2: ... and at most this times the series' own long-run drift before the window (the smaller bound wins)"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions); Claude's reading: both bounds apply to portfolios and stocks"
+v2_pre_min_days:
+  value: 252
+  does: "V2: days of history before the window needed for the long-run drift; windows with fewer are dropped"
+  original: "none"
+  chosen_by: "Claude (DESIGN.md)"
+v2_half_split:
+  value: 53
+  does: "V2: the input days are split here into two halves (1 to 53, 54 to 106) for the slope consistency check"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions)"
+v2_half_ratio_max:
+  value: 3.0
+  does: "V2: the two half slopes must have the same sign and differ by at most this factor"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions)"
+v2_sim_seed:
+  value: 7
+  does: "V2: seed of the matched random walks used for the filter's false pass rate"
+  original: "none"
+  chosen_by: "Claude (DESIGN.md)"
+v3_pre_days:
+  value: 756
+  does: "V3: days before the window over which the drift is estimated (3 years); windows without them are dropped"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions)"
+target_primary:
+  value: rel_mae_gain
+  does: "the target: relative MAE gain of the one step OU forecasts over the random walk on the target days, parameters frozen"
+  original: "the in-window relative MAE gain (rel_delta_mae)"
+  chosen_by: "you (the out-of-sample instructions)"
+target_secondary:
+  value: rel_crps_skill
+  does: "reported: 1 - sum CRPS_OU / sum CRPS_RW, Gaussian forecasts with sigmas frozen from the input days"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions)"
+target_clip_percentiles:
+  value: [1, 99]
+  does: "for training only, the target is clipped to these percentiles of the training windows"
+  original: "a fixed clip [-0.05, 0.30] (CLIP_LO, CLIP_HI) for the in-window label"
+  chosen_by: "Claude (DESIGN.md), because the out-of-sample target has a different range"
+
+# ── the split ─────────────────────────────────────────────────────────────────
+ticker_split:
+  value: poc_seed42_80_10_10
+  does: "your ticker split: the tickers of both window files shuffled with seed 42, 80% train, 10% validation, 10% test (poc_split_sets)"
+  original: "the same"
+  chosen_by: "you (the PoC)"
+cutoff:
+  value: "2020-01-01"
+  does: "the time cutoff between training and test"
+  original: "the same (2020-01-01, TEST_CUTOFF)"
+  chosen_by: "you (the PoC)"
+split_dates:
+  value: target_days
+  does: "train and validation windows need their last target day before the cutoff; test windows their first target day on or after it; windows crossing it are dropped"
+  original: "by the window midpoint (window_mid < cutoff for train and validation, >= for test)"
+  chosen_by: "you (the out-of-sample instructions)"
+
+# ── the network and its training ──────────────────────────────────────────────
+architecture:
+  value: poc_phase3cnn
+  does: "your Phase3CNN unchanged: Conv1d 3->32 (k4), 32->64 (k8), 64->128 (k16), 128->128 (k8, dilation 2), each with batch norm and ReLU; adaptive average pooling; dense 128->64->32->1 with dropout 0.2"
+  original: "the same"
+  chosen_by: "you (the PoC)"
+loss:
+  value: huber
+  does: "training loss"
+  original: "the same (nn.HuberLoss)"
+  chosen_by: "you (the PoC)"
+huber_delta:
+  value: 0.02
+  does: "Huber delta"
+  original: "the same (0.02, HUBER_D)"
+  chosen_by: "you (the PoC)"
+optimizer:
+  value: adam
+  does: "optimizer"
+  original: "the same (Adam)"
+  chosen_by: "you (the PoC)"
+lr_init:
+  value: 0.001
+  does: "starting learning rate"
+  original: "the same (1e-3, LR_INIT)"
+  chosen_by: "you (the PoC)"
+lr_min:
+  value: 1.0e-5
+  does: "end of the cosine schedule"
+  original: "the same (1e-5, LR_MIN)"
+  chosen_by: "you (the PoC)"
+schedule:
+  value: cosine
+  does: "learning rate schedule over max_epochs"
+  original: "the same (CosineAnnealingLR)"
+  chosen_by: "you (the PoC)"
+max_epochs:
+  value: 30
+  does: "epochs at most"
+  original: "the same (30, MAX_EPOCHS)"
+  chosen_by: "you (the PoC)"
+patience:
+  value: 5
+  does: "early stopping: epochs without a better validation loss"
+  original: "the same (5, PATIENCE)"
+  chosen_by: "you (the PoC)"
+early_stopping_on:
+  value: validation_tickers
+  does: "the validation loss for early stopping uses the validation tickers (before the cutoff), never the test set"
+  original: "the same"
+  chosen_by: "you (the PoC)"
+batch_size:
+  value: 512
+  does: "training batch size"
+  original: "the same (512, BATCH)"
+  chosen_by: "you (the PoC)"
+torch_seed:
+  value: 0
+  does: "torch and numpy seed of the training run"
+  original: "unseeded"
+  chosen_by: "Claude (run 1)"
+cpu_threads:
+  value: 2
+  does: "PyTorch CPU threads (the work runs on the GPU when there is one)"
+  original: "the default"
+  chosen_by: "you (memory and thread guards, 30 November)"
+deterministic:
+  value: false
+  does: "force deterministic GPU kernels (slower); run 1 did not"
+  original: "not set"
+  chosen_by: "Claude (run 1)"
+
+# ── baselines, null and evaluation ────────────────────────────────────────────
+baseline1:
+  value: in_window_gain
+  does: "Baseline 1: the in-window relative MAE gain of the same fit on the input days, used directly as the prediction"
+  original: "none (the label itself was in-window)"
+  chosen_by: "you (the out-of-sample instructions)"
+baseline2_features:
+  value: [phi_clipped, hit_rate, zero_crossings, trend_tstat_abs]
+  does: "Baseline 2: your four window features, on the input days"
+  original: "the same four features (the LR baseline)"
+  chosen_by: "you (the PoC)"
+baseline2_models:
+  value: [linear_regression, logistic_balanced]
+  does: "a linear regression for the rank correlation and R^2; a balanced logistic regression on target > 0 for the AUC"
+  original: "a balanced logistic regression on label > 0.03"
+  chosen_by: "Claude (DESIGN.md)"
+null_model:
+  value: sign_flip
+  does: "every daily increment of every series gets a random sign; windows rebuilt; everything repeated with its own CNN"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions)"
+null_seed_base:
+  value: 31000
+  does: "the sign flip seed of series i is this plus i"
+  original: "none"
+  chosen_by: "Claude (run 1)"
+bootstrap_draws:
+  value: 2000
+  does: "bootstrap draws of calendar months of the test windows' first target day"
+  original: "none"
+  chosen_by: "Claude (DESIGN.md)"
+bootstrap_seed:
+  value: 0
+  does: "seed of the month bootstrap"
+  original: "none"
+  chosen_by: "Claude (run 1)"
+interval_level:
+  value: 0.90
+  does: "interval level (percentiles 5 and 95)"
+  original: "none"
+  chosen_by: "Claude (DESIGN.md)"
+variants:
+  value: [v1, v2, v3]
+  does: "the trend variants run, in this order with real before null"
+  original: "V1 only (the in-window line)"
+  chosen_by: "you (the out-of-sample instructions)"
+
+# ── decision rule (locked) ────────────────────────────────────────────────────
+rule_metric:
+  value: spearman
+  does: "the rule judges the rank correlation with the primary target on test"
+  original: "none"
+  chosen_by: "you (DESIGN.md); locked"
+rule_main_variant:
+  value: v1
+  does: "the main verdict is this variant's"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions); locked"
+rule_conditions:
+  value: [beats_baseline1, beats_baseline2, beats_null]
+  does: "the CNN counts if all hold: the 90% interval of each difference (CNN minus baseline; real minus null) lies above 0"
+  original: "none"
+  chosen_by: "you (the out-of-sample instructions); locked"

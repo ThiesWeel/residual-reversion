@@ -1,0 +1,8 @@
+rule,k,note
+"one-SE decorrelation, daily, train",200,monotone up to the largest k tried; no turning point
+"one-SE decorrelation, 5-day, train",200,monotone up to the largest k tried; no turning point
+"largest eigengap, k in 2..40",2,2 to 4 in most months; beyond 4 the spectrum decays smoothly
+"Marchenko-Pastur count, median 2000-2025",18,"10% to 90% range 16 to 20, stable over time"
+chosen,18,every direction distinguishable from noise; fixed before any reversion result on the daily universe
+sensitivity,6,earlier choice on the 95-stock panel
+sensitivity,50,far beyond the noise edge

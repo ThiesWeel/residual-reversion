@@ -1,0 +1,59 @@
+{
+ "run": "r1",
+ "sample": "sign_flip",
+ "tag": "_smoke",
+ "H": 5,
+ "inputs": "vol",
+ "ctx": false,
+ "frac": 0.05,
+ "epochs_max": 3,
+ "shuffle": false,
+ "counts": {
+  "train": {
+   "windows": 2353,
+   "stocks": 67
+  },
+  "val": {
+   "windows": 1455,
+   "stocks": 104
+  },
+  "test": {
+   "windows": 6402,
+   "stocks": 112
+  },
+  "test_hl10": {
+   "windows": 2503,
+   "stocks": 102
+  }
+ },
+ "clip": [
+  -0.7532845466508898,
+  0.19600457067125507
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.0023459925161317605,
+   "val_loss": 0.0022185894194990396,
+   "seconds": 0.2
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0020875066590621666,
+   "val_loss": 0.002186474623158574,
+   "seconds": 0.2
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.00205229427295397,
+   "val_loss": 0.0021645210217684507,
+   "seconds": 0.2
+  }
+ ],
+ "val_spearman": 0.035420605934913446,
+ "ctx_missing_share": null,
+ "seconds": 1,
+ "peak_gb": 1.49,
+ "free_gb_end": 2.76,
+ "overfit": null
+}

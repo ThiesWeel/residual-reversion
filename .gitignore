@@ -1,0 +1,40 @@
+# Licensed CRSP data and everything derived from it per stock: never commit
+outputs/
+*.duckdb
+*.ddb
+*.pkl
+*.parquet
+.pgpass
+
+# Environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Logs
+*.log
+
+# Private notes, never published
+notebooks/private/
+
+# WRDS rule: no CRSP derived time series (one row per date or month)
+results/dependence_methods.csv
+results/dependence_pairs.csv
+results/dependence_spectrum.csv
+results/onatski_dynamic.csv
+results/onatski_dynamic_methods.csv
+results/residualization_scores.csv
+results/narrative/dependence_agreement_monthly.csv
+results/narrative/dependence_methods_detrended.csv
+# reproduction checks and working copies
+results/narrative/route/cfg_*/
+results/narrative/cnn_oos/run1_check/
+results/narrative/cnn_oos/run1_report_check/
+notebooks/hmm_procedure/_to_delete/
+notebooks/hmm_procedure/hmm_procedure_v1.ipynb
+# licence details and publishing notes
+narrative/PUBLISH_AUDIT.md
+narrative/PUBLISH_TODAY.md

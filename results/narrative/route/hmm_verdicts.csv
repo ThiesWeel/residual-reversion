@@ -1,0 +1,5 @@
+hmm,metric,robust_criterion_1,robust_criterion_2,robust_criterion_3,robust,drift_following_variant_a,drift_following_variant_b
+hmm,crps,False,False,not evaluable: the screened pairs have no sector field,False,False,True
+hmm,log_score,True,True,not evaluable: the screened pairs have no sector field,True,False,False
+hmm_corrected,crps,False,False,not evaluable: the screened pairs have no sector field,False,False,True
+hmm_corrected,log_score,True,True,not evaluable: the screened pairs have no sector field,True,False,False

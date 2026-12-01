@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "residual-reversion"
+version = "0.1.0"
+description = "When can we expect mean reversion in US equity factor residuals? A point-in-time CRSP study."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "duckdb>=1.0",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+tcn = ["torch>=2.2"]
+notebooks = ["nbconvert>=7", "nbformat>=5", "ipykernel>=6"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["residual_reversion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

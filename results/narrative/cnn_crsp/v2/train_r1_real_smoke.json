@@ -1,0 +1,64 @@
+{
+ "run": "r1",
+ "sample": "real",
+ "tag": "_smoke",
+ "H": 5,
+ "inputs": "vol",
+ "ctx": false,
+ "frac": 0.05,
+ "epochs_max": 3,
+ "shuffle": false,
+ "counts": {
+  "train": {
+   "windows": 2786,
+   "stocks": 67
+  },
+  "val": {
+   "windows": 1546,
+   "stocks": 102
+  },
+  "test": {
+   "windows": 6742,
+   "stocks": 112
+  },
+  "test_hl10": {
+   "windows": 3009,
+   "stocks": 106
+  }
+ },
+ "clip": [
+  -0.7726326802884703,
+  0.19888787813917
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.002295958140229155,
+   "val_loss": 0.0020846822299063206,
+   "seconds": 0.2
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0020178755640325704,
+   "val_loss": 0.0020227127242833376,
+   "seconds": 0.2
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.002003283052533405,
+   "val_loss": 0.002015964826568961,
+   "seconds": 0.2
+  }
+ ],
+ "val_spearman": 0.024221695025992585,
+ "ctx_missing_share": null,
+ "seconds": 18,
+ "peak_gb": 1.49,
+ "free_gb_end": 2.77,
+ "overfit": {
+  "first_loss": 0.0023625059984624386,
+  "last_loss": 0.000171344552654773,
+  "ratio": 0.07252661062714216,
+  "passes": true
+ }
+}

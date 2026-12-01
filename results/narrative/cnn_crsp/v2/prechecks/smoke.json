@@ -1,0 +1,58 @@
+{
+ "real": {
+  "counts": {
+   "train": {
+    "windows": 2786,
+    "stocks": 67
+   },
+   "val": {
+    "windows": 1546,
+    "stocks": 102
+   },
+   "test": {
+    "windows": 6742,
+    "stocks": 112
+   },
+   "test_hl10": {
+    "windows": 3009,
+    "stocks": 106
+   }
+  },
+  "seconds": 18,
+  "peak_gb": 1.49,
+  "free_gb_end": 2.77,
+  "val_spearman": 0.024221695025992585,
+  "overfit": {
+   "first_loss": 0.0023625059984624386,
+   "last_loss": 0.000171344552654773,
+   "ratio": 0.07252661062714216,
+   "passes": true
+  }
+ },
+ "sign_flip": {
+  "counts": {
+   "train": {
+    "windows": 2353,
+    "stocks": 67
+   },
+   "val": {
+    "windows": 1455,
+    "stocks": 104
+   },
+   "test": {
+    "windows": 6402,
+    "stocks": 112
+   },
+   "test_hl10": {
+    "windows": 2503,
+    "stocks": 102
+   }
+  },
+  "seconds": 1,
+  "peak_gb": 1.49,
+  "free_gb_end": 2.76,
+  "val_spearman": 0.035420605934913446,
+  "overfit": null
+ },
+ "passes": true
+}

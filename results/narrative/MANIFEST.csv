@@ -1,0 +1,58 @@
+file,source,what
+skill_diagnostics_none.csv,crsp/environment/skill_diagnostics_pca18.csv,"e8: pooled skill by period, persistence, median skill, share positive; real and null (one flip)"
+skill_diagnostics_d1c_d2a.csv,crsp/environment/skill_diagnostics_pca18_d1c_d2a.csv,"e8: pooled skill by period, persistence, median skill, share positive; real and null (one flip)"
+skill_diagnostics_d1c_d2b.csv,crsp/environment/skill_diagnostics_pca18_d1c_d2b.csv,"e8: pooled skill by period, persistence, median skill, share positive; real and null (one flip)"
+skill_diagnostics_d1a_d2a.csv,crsp/environment/skill_diagnostics_pca18_d1a_d2a.csv,"e8: pooled skill by period, persistence, median skill, share positive; real and null (one flip)"
+env_models_pca18.csv,crsp/environment/models_pca18.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18.csv,crsp/environment/univariate_pca18.csv,e6: univariate AUC of each |z|
+env_meta_pca18.csv,crsp/environment/meta_pca18.csv,"e2: threshold, counts"
+env_models_pca18_null.csv,crsp/environment/models_pca18_null.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18_null.csv,crsp/environment/univariate_pca18_null.csv,e6: univariate AUC of each |z|
+env_meta_pca18_null.csv,crsp/environment/meta_pca18_null.csv,"e2: threshold, counts"
+env_models_pca18_d1c_d2a.csv,crsp/environment/models_pca18_d1c_d2a.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18_d1c_d2a.csv,crsp/environment/univariate_pca18_d1c_d2a.csv,e6: univariate AUC of each |z|
+env_meta_pca18_d1c_d2a.csv,crsp/environment/meta_pca18_d1c_d2a.csv,"e2: threshold, counts"
+env_models_pca18_null_d1c_d2a.csv,crsp/environment/models_pca18_null_d1c_d2a.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18_null_d1c_d2a.csv,crsp/environment/univariate_pca18_null_d1c_d2a.csv,e6: univariate AUC of each |z|
+env_meta_pca18_null_d1c_d2a.csv,crsp/environment/meta_pca18_null_d1c_d2a.csv,"e2: threshold, counts"
+env_models_pca18_d1c_d2b.csv,crsp/environment/models_pca18_d1c_d2b.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18_d1c_d2b.csv,crsp/environment/univariate_pca18_d1c_d2b.csv,e6: univariate AUC of each |z|
+env_meta_pca18_d1c_d2b.csv,crsp/environment/meta_pca18_d1c_d2b.csv,"e2: threshold, counts"
+env_models_pca18_null_d1c_d2b.csv,crsp/environment/models_pca18_null_d1c_d2b.csv,"e6: nested models, validation AUC and log loss gain"
+env_univariate_pca18_null_d1c_d2b.csv,crsp/environment/univariate_pca18_null_d1c_d2b.csv,e6: univariate AUC of each |z|
+env_meta_pca18_null_d1c_d2b.csv,crsp/environment/meta_pca18_null_d1c_d2b.csv,"e2: threshold, counts"
+env_episodes_summary.csv,outputs/crsp/environment/episodes_*.parquet,"episodes per tag and period (counted, no per stock rows)"
+dependence_methods_detrended.csv,crsp/narrative/dependence_methods_detrended.csv,"per month, W, method and fit: cross section aggregates"
+dependence_methods_summary.csv,outputs/crsp/narrative/dependence_methods_detrended.csv,"means over months by W, fit, method and period"
+dependence_agreement_monthly.csv,outputs/crsp/narrative/dependence_pairs_detrended.csv,"per month: median agreement over method pairs, between methods and with against without detrending"
+dependence_pairs_summary.csv,outputs/crsp/narrative/dependence_pairs_detrended.csv,"agreement between residualizations (and with and without detrending), means over months"
+power_curve.csv,"outputs/crsp/narrative/power_summary_*.csv, power_crsp_*.csv",detection rate per planted strength (synthetic) and the same test on CRSP
+pairs_reversal_check.csv,narrative/pairs_reversal_check.py,written by the script (see its docstring)
+poc_beyond_deciles.csv,narrative/poc_beyond_window.py,written by the script (see its docstring)
+poc_beyond_deciles.png,narrative/poc_beyond_window.py,written by the script (see its docstring)
+poc_beyond_window.csv,narrative/poc_beyond_window.py,written by the script (see its docstring)
+poc_honest_label.csv,narrative/poc_honest_label.py,written by the script (see its docstring)
+poc_label_invariance.csv,narrative/poc_label_invariance.py,written by the script (see its docstring)
+poc_label_null.csv,narrative/poc_label_null.py,written by the script (see its docstring)
+poc_label_null.png,narrative/poc_label_null.py,written by the script (see its docstring)
+poc_label_null_hist.csv,narrative/poc_label_null.py,written by the script (see its docstring)
+poc_positive_control.csv,narrative/poc_positive_control.py,written by the script (see its docstring)
+resid_r0_summary.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_r1_crsp.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_r2_crsp.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_r3_r1_synthetic.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_r3_r2_synthetic.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_r3_regime_counts.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+resid_regime_counts_crsp.csv,narrative/residualization_consistency.py,written by the script (see its docstring)
+trend_t0_generator.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t1_alpha.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t1_drift.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t1_drift_seeds.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t2_phi.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t3_crsp.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t4_in_window.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t5_fixes.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t6a_factors.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t6b_excess.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t6c_fingerprint.csv,narrative/trend_analysis.py,written by the script (see its docstring)
+trend_t6d_calibration.csv,narrative/trend_analysis.py,written by the script (see its docstring)

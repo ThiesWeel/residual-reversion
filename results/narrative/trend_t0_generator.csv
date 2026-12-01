@@ -1,0 +1,4 @@
+switch,in_simulate_market,how
+(a) loadings that drift over time,True,"loading_drift: daily sd of a random walk in each nonzero loading (default 0, no drift)"
+(b) factor returns with a non-zero mean,False,"not available: f = standard normal times the factor vols, mean zero; added by narrative/trend_analysis.simulate(factor_mean=...), which adds B_t mu to the returns"
+(c) residualization through estimated (PCA) factors,False,"not a generator task: the generator returns the true idiosyncratic part (idio), and the panel goes through the pipeline's own two_stage_residuals (PCA) or, as a control, a rolling regression on the true factors (narrative/trend_analysis.residualize)"

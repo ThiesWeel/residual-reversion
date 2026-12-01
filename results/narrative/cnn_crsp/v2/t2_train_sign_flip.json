@@ -1,0 +1,116 @@
+{
+ "sample": "sign_flip",
+ "counts": {
+  "train": {
+   "windows": 25216,
+   "stocks": 1324
+  },
+  "val": {
+   "windows": 777,
+   "stocks": 102
+  },
+  "test": {
+   "windows": 1321,
+   "stocks": 100
+  },
+  "all": {
+   "windows": 251105,
+   "pass_jump": 221813,
+   "pass_jump_and_screen": 51690,
+   "stocks": 2095
+  }
+ },
+ "clip": [
+  -5.863786296852921,
+  2.5679754408724844
+ ],
+ "train_sd": 1.4289972596891432,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.3857045848357496,
+   "val_loss": 0.6107209324836731,
+   "seconds": 1.5
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.3636443031015735,
+   "val_loss": 0.41445037722587585,
+   "seconds": 1.2
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.35984474829005714,
+   "val_loss": 0.40369749069213867,
+   "seconds": 1.3
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.35679994939547505,
+   "val_loss": 0.4056911766529083,
+   "seconds": 1.4
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.35492566061503994,
+   "val_loss": 0.4040100872516632,
+   "seconds": 1.5
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.354897735536401,
+   "val_loss": 0.4024520814418793,
+   "seconds": 1.5
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.3534375096335629,
+   "val_loss": 0.4007704257965088,
+   "seconds": 1.2
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3533784114769873,
+   "val_loss": 0.40009474754333496,
+   "seconds": 1.4
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.3518746395401543,
+   "val_loss": 0.3993329703807831,
+   "seconds": 1.6
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.351257758999839,
+   "val_loss": 0.41182270646095276,
+   "seconds": 1.2
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.35114268149216166,
+   "val_loss": 0.40210890769958496,
+   "seconds": 1.2
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.3502130335962712,
+   "val_loss": 0.4044744670391083,
+   "seconds": 1.2
+  }
+ ],
+ "epochs_run": 12,
+ "best_epoch": 9,
+ "patience": 3,
+ "huber_delta": 1.0,
+ "val_spearman": 0.29050387870875277,
+ "seconds": 19,
+ "peak_gb": 1.4,
+ "free_gb_end": 2.63,
+ "baseline2_coef": {
+  "phi": 1.9561269730912627,
+  "hit_rate": -1.7097752505732793,
+  "zero_crossings": 0.0014372187014520873,
+  "tabs": 0.003538775762146482
+ }
+}

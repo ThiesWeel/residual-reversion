@@ -1,0 +1,51 @@
+{
+ "variant": "v2",
+ "sample": "null",
+ "train": 19301,
+ "val": 2522,
+ "test": 347,
+ "eligible": 27165,
+ "windows": 772085,
+ "clip": [
+  -1.3327979803613679,
+  0.11679579170572198
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "val_loss": 0.0030599741730839014,
+   "seconds": 3.5
+  },
+  {
+   "epoch": 2,
+   "val_loss": 0.0029687194619327784,
+   "seconds": 6.0
+  },
+  {
+   "epoch": 3,
+   "val_loss": 0.002991652814671397,
+   "seconds": 6.4
+  },
+  {
+   "epoch": 4,
+   "val_loss": 0.0029774392023682594,
+   "seconds": 6.9
+  },
+  {
+   "epoch": 5,
+   "val_loss": 0.0029831433203071356,
+   "seconds": 7.5
+  },
+  {
+   "epoch": 6,
+   "val_loss": 0.0030134853441268206,
+   "seconds": 7.9
+  },
+  {
+   "epoch": 7,
+   "val_loss": 0.003971585538238287,
+   "seconds": 8.2
+  }
+ ],
+ "seconds": 52
+}

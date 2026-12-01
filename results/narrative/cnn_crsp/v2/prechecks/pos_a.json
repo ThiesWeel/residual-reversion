@@ -1,0 +1,32 @@
+{
+ "real_counts": {
+  "train": 41405,
+  "val": 1434,
+  "test": 2597
+ },
+ "real_epochs": 6,
+ "sign_flip_counts": {
+  "train": 24378,
+  "val": 809,
+  "test": 1504
+ },
+ "sign_flip_epochs": 9,
+ "rho_real": 0.031166520539418884,
+ "rho_real_ci": [
+  -0.008180431273749546,
+  0.07390160933734681
+ ],
+ "rho_null": 0.12157963355116302,
+ "rho_null_ci": [
+  0.07281351170847458,
+  0.17559852287969563
+ ],
+ "real_minus_null": -0.09041311301174414,
+ "real_minus_null_ci": [
+  -0.16268722134369443,
+  -0.02439265101954133
+ ],
+ "seconds": 73,
+ "passes": false,
+ "null_alone_clearly_positive": true
+}

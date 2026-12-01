@@ -1,0 +1,3 @@
+pair,n_folds,ls_hmm,ls_nh,ls_lift,cr_hmm,cr_nh,cr_lift,bic_hmm,bic_nh,bic_diff,pct_nh_wins_ls,beta_norm_med
+CPT_MAA,202,3.4008,3.3945,-0.0063,-9.9e-05,-0.000115,1.6e-05,-3293.2,-2965.0,-328.1,0.441,1.477
+KIM_REG,202,3.2228,3.2222,-0.0006,0.000177,0.000179,-2e-06,-3154.6,-2827.0,-327.5,0.599,1.187

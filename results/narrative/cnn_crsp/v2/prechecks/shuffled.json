@@ -1,0 +1,8 @@
+{
+ "val_spearman": -0.01255438327751977,
+ "n_val": 1546,
+ "bound": 0.07629858959121927,
+ "passes": 1.0,
+ "train_windows": 11363,
+ "seconds": 12
+}

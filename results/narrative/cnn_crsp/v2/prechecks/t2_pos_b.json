@@ -1,0 +1,37 @@
+{
+ "counts": {
+  "windows": 96300,
+  "pass_jump": 96276,
+  "pass_jump_and_screen": 30039,
+  "train": 14125,
+  "val": 488,
+  "test": 763
+ },
+ "vol_epochs": {
+  "epochs_run": 7,
+  "best_epoch": 4
+ },
+ "shape_epochs": {
+  "epochs_run": 8,
+  "best_epoch": 5
+ },
+ "rho_vol": 0.3184286807321188,
+ "rho_vol_ci": [
+  0.2635681747732455,
+  0.3756670532331899
+ ],
+ "rho_shape": 0.3236172223272514,
+ "rho_shape_ci": [
+  0.27031361072225185,
+  0.37742511080669794
+ ],
+ "vol_minus_shape": -0.005188541595132601,
+ "vol_minus_shape_ci": [
+  -0.03144041383699923,
+  0.024118081589526958
+ ],
+ "closure_baseline_rho": 0.31338793936122317,
+ "mean_y_test": -0.6790446764927291,
+ "seconds": 18,
+ "passes": false
+}

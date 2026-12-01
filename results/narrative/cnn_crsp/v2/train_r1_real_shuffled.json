@@ -1,0 +1,71 @@
+{
+ "run": "r1",
+ "sample": "real",
+ "tag": "_shuffled",
+ "H": 5,
+ "inputs": "vol",
+ "ctx": false,
+ "frac": 0.2,
+ "epochs_max": 5,
+ "shuffle": true,
+ "counts": {
+  "train": {
+   "windows": 11363,
+   "stocks": 268
+  },
+  "val": {
+   "windows": 1546,
+   "stocks": 102
+  },
+  "test": {
+   "windows": 6742,
+   "stocks": 112
+  },
+  "test_hl10": {
+   "windows": 3009,
+   "stocks": 106
+  }
+ },
+ "clip": [
+  -0.7068534061787944,
+  0.19042410672921978
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.0020512688474213794,
+   "val_loss": 0.0020107715390622616,
+   "seconds": 1.5
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0019668075900775165,
+   "val_loss": 0.002010331256315112,
+   "seconds": 0.7
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.001961752498520106,
+   "val_loss": 0.0020124746952205896,
+   "seconds": 0.7
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.001961576203861291,
+   "val_loss": 0.00201262254267931,
+   "seconds": 0.7
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.0019606864484720253,
+   "val_loss": 0.002009431831538677,
+   "seconds": 0.7
+  }
+ ],
+ "val_spearman": -0.01255438327751977,
+ "ctx_missing_share": null,
+ "seconds": 12,
+ "peak_gb": 1.5,
+ "free_gb_end": 2.69,
+ "overfit": null
+}

@@ -1,0 +1,18 @@
+evidence,source,key_number
+"factor count rule k_mp over time (daily, 2000 to 2025)",results/dependence_spectrum.csv,"median 18, 10% to 90% range 16 to 20, min 14, max 24"
+"factor count rule k_gap over time (daily, 2000 to 2025)",results/dependence_spectrum.csv,"median 2, 10% to 90% range 2 to 3, min 2, max 4"
+"factor count rule k_ah over time (daily, 2000 to 2025)",results/dependence_spectrum.csv,"median 1, 10% to 90% range 1 to 1, min 1, max 2"
+"factor count rule k_bai_ng over time (daily, 2000 to 2025)",results/dependence_spectrum.csv,"median 4, 10% to 90% range 3 to 6, min 2, max 13"
+"factor count rule k_onatski over time (daily, 2000 to 2025)",results/dependence_spectrum.csv,"median 3, 10% to 90% range 1 to 4, min 1, max 16"
+"k choice: one-SE decorrelation, daily, train",results/k_choice.csv,k = 200 (monotone up to the largest k tried; no turning point)
+"k choice: one-SE decorrelation, 5-day, train",results/k_choice.csv,k = 200 (monotone up to the largest k tried; no turning point)
+"k choice: largest eigengap, k in 2..40",results/k_choice.csv,k = 2 (2 to 4 in most months; beyond 4 the spectrum decays smoothly)
+"k choice: Marchenko-Pastur count, median 2000-2025",results/k_choice.csv,"k = 18 (10% to 90% range 16 to 20, stable over time)"
+k choice: chosen,results/k_choice.csv,k = 18 (every direction distinguishable from noise; fixed before any reversion result on the daily universe)
+k choice: sensitivity,results/k_choice.csv,k = 6 (earlier choice on the 95-stock panel)
+k choice: sensitivity,results/k_choice.csv,k = 50 (far beyond the noise edge)
+"decorrelation (excess squared correlation of residuals), mean over months, daily",results/residualization_scores.csv,pca200 0.0021; pca150 0.0022; pca100 0.0023; pca80 0.0024; pca60 0.0025; pca50 0.0026; pca40 0.0026; pca30 0.0028; pca25 0.0028; pca20 0.0029; pca18 0.0030; pca15 0.0031; pca12 0.0033; pca10 0.0035; pca8 0.0038; pca6 0.0043; pca5 0.0047; pca4 0.0052; market+RMT 0.0052; pca3 0.0062; pca2 0.0085; market+FF12 0.0087; pca1 0.0127; market 0.0147; raw 0.1137
+"detrended rank correlation of phi between the 16 residualizations, W = 60",results/narrative/dependence_pairs_summary.csv,"median over pairs 0.75 (range 0.40 to 1.00); share of signals the same 0.50, opposite 0.001"
+"same method with and without detrending, W = 60",results/narrative/dependence_pairs_summary.csv,"rank correlation of phi, median over methods 0.47; share of signals the same 0.28"
+"detrended rank correlation of phi between the 16 residualizations, W = 126",results/narrative/dependence_pairs_summary.csv,"median over pairs 0.72 (range 0.35 to 1.00); share of signals the same 0.47, opposite 0.001"
+"same method with and without detrending, W = 126",results/narrative/dependence_pairs_summary.csv,"rank correlation of phi, median over methods 0.46; share of signals the same 0.29"

@@ -1,0 +1,2 @@
+stocks,stocks_counting,share,share_lo90,share_hi90,better_than_ar1_garch,better_than_ar1_tgarch,claim_survives
+30,0,0.0,0.0,0.08273781359856479,20,0,False

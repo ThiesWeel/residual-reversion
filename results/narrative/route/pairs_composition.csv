@@ -1,0 +1,56 @@
+pair,ticker_a,ticker_b,source_table,hmm,layer,beta,start_date,end_date,eg_pass,johansen_pass,halflife_days,coint_pass,industry_a,industry_b,shared_legs_hmm
+AEM_AU,AEM,AU,pp_cointegrated_AEM_AU_2006_2024,True,False,0.2124824730440666,2006-01-03,2024-12-31,False,True,185.2,True,Gold Miners,Gold Miners,2.0
+AEM_EGO,AEM,EGO,pp_cointegrated_AEM_EGO_2006_2024,True,False,-0.0400613085171251,2006-01-03,2024-12-31,False,True,160.1,True,Gold Miners,Gold Miners,1.0
+AEM_NEM,AEM,NEM,pp_cointegrated_AEM_NEM_2006_2024,True,False,0.7321284621561116,2006-01-03,2024-12-31,True,True,142.6,True,Gold Miners,Gold Miners,2.0
+AEM_NGD,AEM,NGD,pp_cointegrated_AEM_NGD_2006_2024,True,False,-0.1152034795403228,2006-01-03,2024-12-31,True,True,132.9,True,Gold Miners,Gold Miners,2.0
+AEP_NEE,AEP,NEE,pp_cointegrated_AEP_NEE_2006_2024,False,True,0.6724007879566617,2006-01-03,2024-12-31,False,False,170.6,False,Electric Utilities,Electric Utilities,
+ALE_IDA,ALE,IDA,pp_cointegrated_ALE_IDA_2006_2024,True,False,0.6948380659585209,2006-01-03,2024-12-31,True,False,126.3,True,Electric Utilities,Electric Utilities,2.0
+ALE_PNW,ALE,PNW,pp_cointegrated_ALE_PNW_2006_2024,True,False,0.8176888088115586,2006-01-03,2024-12-31,True,True,112.3,True,Electric Utilities,Electric Utilities,2.0
+AR_EQT,AR,EQT,pp_cointegrated_AR_EQT_2006_2024,True,False,1.7579293787755363,2013-10-10,2024-12-31,True,True,66.8,True,Natural Gas EandP,Natural Gas EandP,0.0
+ATO_SRE,ATO,SRE,pp_cointegrated_ATO_SRE_2006_2024,True,False,1.2324990474990156,2006-01-03,2024-12-31,False,True,112.8,True,Gas Distribution Utilities,Gas Distribution Utilities,0.0
+AU_KGC,AU,KGC,pp_cointegrated_AU_KGC_2006_2024,True,False,0.7500606223829664,2006-01-03,2024-12-31,True,True,143.7,True,Gold Miners,Gold Miners,1.0
+AVB_EQR,AVB,EQR,pp_cointegrated_AVB_EQR_2006_2024,True,False,0.9855846932140168,2006-01-03,2024-12-31,False,True,55.7,True,Residential REITs,Residential REITs,2.0
+AVB_ESS,AVB,ESS,pp_cointegrated_AVB_ESS_2006_2024,True,True,0.8454445873729454,2006-01-03,2024-12-31,False,True,81.6,True,Residential REITs,Residential REITs,2.0
+AVB_UDR,AVB,UDR,pp_cointegrated_AVB_UDR_2006_2024,True,False,0.9098789043548902,2006-01-03,2024-12-31,True,True,86.7,True,Residential REITs,Residential REITs,2.0
+BXP_DEI,BXP,DEI,pp_cointegrated_BXP_DEI_2006_2024,True,False,0.7212429560169605,2006-10-25,2024-12-31,False,True,79.2,True,Office REITs,Office REITs,2.0
+BXP_ESRT,BXP,ESRT,pp_cointegrated_BXP_ESRT_2006_2024,True,False,0.4087165621526686,2013-10-02,2024-12-31,False,True,179.5,True,Office REITs,Office REITs,1.0
+CL_KMB,CL,KMB,pp_cointegrated_CL_KMB_2006_2024,True,True,0.8616525209744655,2006-01-03,2024-12-31,True,False,116.1,True,Household Products,Household Products,0.0
+CMS_LNT,CMS,LNT,pp_cointegrated_CMS_LNT_2006_2024,True,False,1.1243643312146503,2006-01-03,2024-12-31,True,True,77.4,True,Multi Utilities,Multi Utilities,1.0
+CMS_WEC,CMS,WEC,pp_cointegrated_CMS_WEC_2006_2024,True,False,1.050120300700058,2006-01-03,2024-12-31,False,True,99.0,True,Multi Utilities,Multi Utilities,1.0
+COP_DVN,COP,DVN,pp_cointegrated_COP_DVN_2006_2024,False,True,0.1708710437445563,2006-01-03,2024-12-31,False,False,1178.3,False,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,
+CPT_MAA,CPT,MAA,pp_cointegrated_CPT_MAA_2006_2024,False,True,0.8788481920585014,2006-01-03,2024-12-31,False,False,155.3,False,Residential REITs,Residential REITs,
+CPT_UDR,CPT,UDR,pp_cointegrated_CPT_UDR_2006_2024,True,False,1.0579617639265655,2006-01-03,2024-12-31,False,True,92.9,True,Residential REITs,Residential REITs,1.0
+CRC_EOG,CRC,EOG,pp_cointegrated_CRC_EOG_2006_2024,True,False,0.8354567001245916,2020-10-28,2024-12-31,True,True,35.2,True,Exploration & Production,Exploration & Production,0.0
+CTRA_MTDR,CTRA,MTDR,pp_cointegrated_CTRA_MTDR_2006_2024,True,False,0.2054531884845231,2012-02-02,2024-12-31,False,True,130.2,True,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,1.0
+CUZ_DEI,CUZ,DEI,pp_cointegrated_CUZ_DEI_2006_2024,True,False,0.4112382728505013,2006-10-25,2024-12-31,False,True,225.8,True,Office REITs,Office REITs,1.0
+DUK_SO,DUK,SO,pp_cointegrated_DUK_SO_2006_2024,False,True,0.968951062338997,2006-01-03,2024-12-31,False,False,193.1,False,Electric Utilities,Electric Utilities,
+DVN_MUR,DVN,MUR,pp_cointegrated_DVN_MUR_2006_2024,True,False,1.1403507105582202,2006-01-03,2024-12-31,True,True,137.4,True,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,1.0
+EGP_TRNO,EGP,TRNO,pp_cointegrated_EGP_TRNO_2006_2024,True,False,0.9689301669137974,2010-02-10,2024-12-31,True,True,150.5,True,Industrial REITs,Industrial REITs,1.0
+EQR_ESS,EQR,ESS,pp_cointegrated_EQR_ESS_2006_2024,True,True,0.8522573793070459,2006-01-03,2024-12-31,False,True,63.5,True,Residential REITs,Residential REITs,2.0
+EQR_MAA,EQR,MAA,pp_cointegrated_EQR_MAA_2006_2024,False,True,0.7445964246956417,2006-01-03,2024-12-31,False,False,185.3,False,Residential REITs,Residential REITs,
+EQR_UDR,EQR,UDR,pp_cointegrated_EQR_UDR_2006_2024,True,False,0.915597164711573,2006-01-03,2024-12-31,False,True,94.3,True,Residential REITs,Residential REITs,2.0
+ESS_MAA,ESS,MAA,pp_cointegrated_ESS_MAA_2006_2024,False,True,0.8688055758332759,2006-01-03,2024-12-31,False,False,266.1,False,Residential REITs,Residential REITs,
+ESS_UDR,ESS,UDR,pp_cointegrated_ESS_UDR_2006_2024,True,False,1.0624543696944024,2006-01-03,2024-12-31,False,True,95.8,True,Residential REITs,Residential REITs,2.0
+EXC_FE,EXC,FE,pp_cointegrated_EXC_FE_2006_2024,True,False,1.232632130269096,2006-01-03,2024-12-31,True,True,145.0,True,Electric Utilities,Electric Utilities,0.0
+FANG_MTDR,FANG,MTDR,pp_cointegrated_FANG_MTDR_2006_2024,True,False,0.8279471136262679,2012-10-12,2024-12-31,False,True,130.9,True,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,1.0
+FRT_KIM,FRT,KIM,pp_cointegrated_FRT_KIM_2006_2024,False,True,0.668580413450516,2006-01-03,2024-12-31,False,False,581.9,False,Retail REITs,Retail REITs,
+FRT_SPG,FRT,SPG,pp_cointegrated_FRT_SPG_2006_2024,True,False,0.7526309793653126,2006-01-03,2024-12-31,False,True,95.8,True,Retail REITs,Retail REITs,0.0
+FR_STAG,FR,STAG,pp_cointegrated_FR_STAG_2006_2024,True,False,1.1246789970847255,2011-04-15,2024-12-31,False,True,91.4,True,Industrial REITs,Industrial REITs,1.0
+FR_TRNO,FR,TRNO,pp_cointegrated_FR_TRNO_2006_2024,True,False,1.0340059809017343,2010-02-10,2024-12-31,False,True,149.6,True,Industrial REITs,Industrial REITs,2.0
+FSM_HL,FSM,HL,pp_cointegrated_FSM_HL_2006_2024,True,False,0.3702536517024791,2007-01-08,2024-12-31,False,True,244.0,True,Silver Miners,Silver Miners,1.0
+GIS_K,GIS,K,pp_cointegrated_GIS_K_2006_2024,False,True,1.549733515709095,2006-01-03,2024-12-31,False,False,135.4,False,Packaged Foods,Packaged Foods,
+GOOG_GOOGL,GOOG,GOOGL,pp_cointegrated_GOOG_GOOGL_2014_2026,True,False,1.017297797153342,2014-04-03,2026-03-31,False,True,34.0,True,,,0.0
+HL_PAAS,HL,PAAS,pp_cointegrated_HL_PAAS_2006_2024,True,False,0.9119038598910728,2006-01-03,2024-12-31,False,True,159.7,True,Silver Miners,Silver Miners,1.0
+HSY_MDLZ,HSY,MDLZ,pp_cointegrated_HSY_MDLZ_2006_2024,True,True,1.156259384055473,2006-01-03,2024-12-31,True,True,100.8,True,Packaged Foods,Packaged Foods,0.0
+IDA_PNW,IDA,PNW,pp_cointegrated_IDA_PNW_2006_2024,True,False,1.1600696718203325,2006-01-03,2024-12-31,True,False,122.8,True,Electric Utilities,Electric Utilities,2.0
+KIM_REG,KIM,REG,pp_cointegrated_KIM_REG_2006_2024,False,True,0.8144031606999056,2006-01-03,2024-12-31,False,False,271.4,False,Retail REITs,Retail REITs,
+KO_PEP,KO,PEP,pp_cointegrated_KO_PEP_2006_2024,False,True,0.8807806253703034,2006-01-03,2024-12-31,False,False,190.6,False,Beverages Non Alcoholic,Beverages Non Alcoholic,
+MCD_YUM,MCD,YUM,pp_cointegrated_MCD_YUM_2006_2024,True,True,1.0281505743774089,2006-01-03,2024-12-30,True,True,87.5,True,Consumer Discretionary,Consumer Discretionary,0.0
+MUR_SM,MUR,SM,pp_cointegrated_MUR_SM_2006_2024,True,False,0.4300159940290046,2006-01-03,2024-12-31,False,True,113.0,True,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,2.0
+NEE_SO,NEE,SO,pp_cointegrated_NEE_SO_2006_2024,False,True,1.617020223666842,2006-01-03,2024-12-31,False,False,354.0,False,Electric Utilities,Electric Utilities,
+NEM_NGD,NEM,NGD,pp_cointegrated_NEM_NGD_2006_2024,True,False,-0.0523543598589505,2006-01-03,2024-12-31,False,True,240.9,True,Gold Miners,Gold Miners,2.0
+NI_SWX,NI,SWX,pp_cointegrated_NI_SWX_2006_2024,True,False,1.4602590993469995,2006-01-03,2024-12-31,True,True,79.1,True,Gas Distribution Utilities,Gas Distribution Utilities,1.0
+OGS_SWX,OGS,SWX,pp_cointegrated_OGS_SWX_2006_2024,True,False,1.4592729309508763,2014-01-16,2024-12-31,True,True,84.5,True,Gas Distribution Utilities,Gas Distribution Utilities,1.0
+OXY_SM,OXY,SM,pp_cointegrated_OXY_SM_2006_2024,True,False,0.3776722866739353,2006-01-03,2024-12-31,False,True,206.6,True,Oil and Gas Exploration and Production,Oil and Gas Exploration and Production,1.0
+PLD_TRNO,PLD,TRNO,pp_cointegrated_PLD_TRNO_2006_2024,True,False,0.9883724173546378,2010-02-10,2024-12-31,True,True,86.3,True,Industrial REITs,Industrial REITs,1.0
+PSX_VLO,PSX,VLO,pp_cointegrated_PSX_VLO_2006_2024,True,False,0.6445509101601145,2012-04-12,2024-12-31,True,True,79.2,True,Oil and Gas Refining and Marketing,Oil and Gas Refining and Marketing,0.0

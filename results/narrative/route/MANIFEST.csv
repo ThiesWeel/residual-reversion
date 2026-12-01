@@ -1,0 +1,17 @@
+file,source,what,how
+coint_summary.csv,MCMC simulation/Cointegration-Algorithm/results/coint_summary_20260410_2048.csv,"rolling Engle-Granger validity per pair (scripts/cointegration_scan.py), April 2026",copied
+cross_pair_summary.csv,MCMC simulation/Cointegration-Algorithm/results/cross_pair_summary_20260410_2113.csv,"pairs ML layer, mean fold AUC per pair and window (scripts/run_models_all_pairs.py)",copied
+validity_split_504d.csv,MCMC simulation/Cointegration-Algorithm/results/validity_split_504d_20260410_2148.csv,pairs ML layer AUC on cointegration valid and invalid folds (scripts/analyze_validity_split.py),copied
+hmm_level_summary.csv,MCMC simulation/Cointegration-Algorithm/results/hmm_level_summary_20260416_2149.csv,"3-state level HMM against single regime models, out of sample (scripts/hmm_level.py)",copied
+hmm_nh_level_summary.csv,MCMC simulation/Cointegration-Algorithm/results/hmm_nh_level_summary_20260416_2219.csv,non-homogeneous against plain level HMM (scripts/hmm_nh_level.py),copied
+walkforward_nh_summary.csv,MCMC simulation/Cointegration-Algorithm/results/walkforward_nh_summary_20260415_2335.csv,NH-HMM walk-forward (scripts/run_walkforward_nh.py),copied
+meta_gate_results.md,MCMC simulation/07_codebase/poc_meta_gate_results.md,"q_t gate and meta-gate results, April 2026 (scripts/qt_meta_gate.py)",copied
+gate_v4_summary.csv,MCMC simulation/Cointegration-Algorithm/results/qt_exp/gate_v4_summary_20260415_0421.csv,"q_t gate, summary",copied
+v6_bootstrap.csv,MCMC simulation/Cointegration-Algorithm/results/qt_exp/v6_bootstrap_20260415_1319.csv,"q_t feature set routing, bootstrap",copied
+poc_summary.md,Never give up/never_give_up/results/phase3_C/summary.md,PoC CNN against the logistic baseline (train_phase3_C.py),copied
+poc_history.json,Never give up/never_give_up/models/history_phase3_C.json,PoC training history,copied
+poc_eval.png,Never give up/never_give_up/figures/phase3_C/eval.png,"PoC calibration and score distribution, test set",copied
+poc_detrended_comparison.png,Never give up/never_give_up/phase3_detrended_comparison.png,PoC notebook figure: detrended windows check,copied
+poc_real_vs_synthetic.png,Never give up/never_give_up/phase3_real_vs_synthetic.png,PoC notebook figure: real against synthetic AR(1) diagnostics,copied
+coint_screen_counts.csv,Cointegration-Algorithm/data/parquets/coint_flags.csv,"static cointegration screen, pass counts",counted (per pair rows not copied)
+oos_results_summary.csv,Cointegration-Algorithm/data/parquets/oos_results.csv,"single regime against HMM families, out of sample",mean per pair and model
