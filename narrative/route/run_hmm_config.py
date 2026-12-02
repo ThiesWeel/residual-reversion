@@ -229,7 +229,7 @@ def main():
         cs.apply_config(cfg)
         cs.main(out_dir=res_dir, quiet=True)
         # read the test set back from the written file, as Rerun 3 did: the CSV round trip rounds alpha and beta in
-        # the last digit, and the fits are sensitive enough to that to change daily scores (see OVERNIGHT.md)
+        # the last digit, and the fits are sensitive enough to that to change daily scores
         pairs = pd.read_csv(res_dir / "clean_pairs.csv")
         if a.pairs:
             pairs = pairs[pairs.pair.isin(a.pairs.split(","))]

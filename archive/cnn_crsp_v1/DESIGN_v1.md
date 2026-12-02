@@ -76,7 +76,7 @@ The same pipeline (windows, fit, target, models, the sign flip null, evaluation)
 
 ## Output
 
-`narrative/cnn_crsp/REPORT.md` (selection, counts, the results table for the primary data, the secondary if run and the demo, the extra nulls if run, the verdict); a figure in `results/narrative/evidence/`; then the CNN sentences of `narrative/final_narrative.md` A0, A2 and A3 point 5.
+a report (selection, counts, the results table for the primary data, the secondary if run and the demo, the extra nulls if run, the verdict); a figure in `results/narrative/evidence/`; then the CNN sentences of the README.
 
 ## Changes after this note
 

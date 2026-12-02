@@ -112,6 +112,8 @@ def test_tau_and_half_life_hand_example():
 
 def test_cnn_is_phase3cnn_when_unadapted():
     import poc_lib as pl
+    if not pl.POC.exists():
+        pytest.skip("PoC folder not on this machine (set RR_POC_DIR)")
     a = c2.make_cnn(3, 0)
     b = pl.train_defs()["Phase3CNN"]()
     sa = [tuple(v.shape) for v in a.state_dict().values()]

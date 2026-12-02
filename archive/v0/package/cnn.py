@@ -18,7 +18,7 @@ import torch
 import torch.nn as nn
 from numpy.lib.stride_tricks import sliding_window_view
 
-POC = Path(os.environ.get("POC_DIR", "never_give_up"))  # set POC_DIR to the proof of concept folder
+POC = Path(os.environ.get("POC_DIR", "poc"))  # set POC_DIR to the proof of concept folder
 WEIGHTS = POC / "models" / "best_model_phase3_C.pt"
 CNN_WINDOW = 126
 THRESHOLD = 0.03

@@ -8,10 +8,10 @@ walkforward_nh_summary.csv,MCMC simulation/Cointegration-Algorithm/results/walkf
 meta_gate_results.md,MCMC simulation/07_codebase/poc_meta_gate_results.md,"q_t gate and meta-gate results, April 2026 (scripts/qt_meta_gate.py)",copied
 gate_v4_summary.csv,MCMC simulation/Cointegration-Algorithm/results/qt_exp/gate_v4_summary_20260415_0421.csv,"q_t gate, summary",copied
 v6_bootstrap.csv,MCMC simulation/Cointegration-Algorithm/results/qt_exp/v6_bootstrap_20260415_1319.csv,"q_t feature set routing, bootstrap",copied
-poc_summary.md,Never give up/never_give_up/results/phase3_C/summary.md,PoC CNN against the logistic baseline (train_phase3_C.py),copied
-poc_history.json,Never give up/never_give_up/models/history_phase3_C.json,PoC training history,copied
-poc_eval.png,Never give up/never_give_up/figures/phase3_C/eval.png,"PoC calibration and score distribution, test set",copied
-poc_detrended_comparison.png,Never give up/never_give_up/phase3_detrended_comparison.png,PoC notebook figure: detrended windows check,copied
-poc_real_vs_synthetic.png,Never give up/never_give_up/phase3_real_vs_synthetic.png,PoC notebook figure: real against synthetic AR(1) diagnostics,copied
+poc_summary.md,$RR_POC_DIR/results/phase3_C/summary.md,PoC CNN against the logistic baseline (train_phase3_C.py),copied
+poc_history.json,$RR_POC_DIR/models/history_phase3_C.json,PoC training history,copied
+poc_eval.png,$RR_POC_DIR/figures/phase3_C/eval.png,"PoC calibration and score distribution, test set",copied
+poc_detrended_comparison.png,$RR_POC_DIR/phase3_detrended_comparison.png,PoC notebook figure: detrended windows check,copied
+poc_real_vs_synthetic.png,$RR_POC_DIR/phase3_real_vs_synthetic.png,PoC notebook figure: real against synthetic AR(1) diagnostics,copied
 coint_screen_counts.csv,Cointegration-Algorithm/data/parquets/coint_flags.csv,"static cointegration screen, pass counts",counted (per pair rows not copied)
 oos_results_summary.csv,Cointegration-Algorithm/data/parquets/oos_results.csv,"single regime against HMM families, out of sample",mean per pair and model

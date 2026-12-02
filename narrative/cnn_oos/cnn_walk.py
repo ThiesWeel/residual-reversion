@@ -5,6 +5,7 @@ the run uses (build.py); results come from the stored predictions, histories and
 the quick retrain calls train.run on a small share of the training tickers.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ import cnn_cfg  # noqa: E402
 
 PRIVATE = ROOT / "outputs" / "narrative" / "cnn_oos"
 RES = ROOT / "results" / "narrative" / "cnn_oos"
-POC = ROOT.parent.parent / "Never give up" / "never_give_up"
+POC = Path(os.environ.get("RR_POC_DIR", ROOT.parent / "poc"))   # the PoC folder (not in this repo)
 
 
 def _plt():

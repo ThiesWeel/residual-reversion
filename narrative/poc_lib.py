@@ -1,4 +1,4 @@
-"""Shared pieces for the checks on your proof of concept (PoC), Desktop/Never give up/never_give_up.
+"""Shared pieces for the checks on your proof of concept (PoC); set RR_POC_DIR to its folder.
 
 Your PoC code is used, not rewritten: load_poc_defs takes functions and classes
 straight from your files (by parsing them, so that importing your scripts does not run their
@@ -16,6 +16,7 @@ Additions (all checked against your functions in narrative/test_poc.py):
   split_of           which of your train, validation and test sets a window belonged to
 """
 import ast
+import os
 import logging
 import pathlib
 from pathlib import Path
@@ -24,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-POC = HERE.parents[2] / "Never give up" / "never_give_up"
+POC = pathlib.Path(os.environ.get("RR_POC_DIR", HERE.parents[2] / "poc"))   # the PoC folder (not in this repo)
 COINT = HERE.parents[1] / "Cointegration-Algorithm"
 FF_DIR = POC / "data" / "train_gen_CNN" / "FF5_portfolios"
 FF_FACTORS = COINT / "notebooks" / "F-F_Research_Data_5_Factors_2x3_daily.csv"

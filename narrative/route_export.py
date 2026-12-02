@@ -8,6 +8,7 @@ A manifest lists every output with its source.
   python narrative/route_export.py
 """
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 COINT = HERE.parents[1] / "Cointegration-Algorithm"
-POC = HERE.parents[2] / "Never give up" / "never_give_up"
+POC = Path(os.environ.get("RR_POC_DIR", HERE.parents[2] / "poc"))   # the PoC folder (not in this repo)
 CODEBASE = HERE.parents[1] / "07_codebase"
 OUT = HERE.parent / "results" / "narrative" / "route"
 

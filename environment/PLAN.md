@@ -1,6 +1,6 @@
 # Plan: environment change as a warning for OU failure
 
-Definitions: `DEFINITION.md` (fixed before results). Every run and its outcome: `LOG.md`. Intermediate per stock files go to `outputs/crsp/environment/` (never published).
+Definitions: `DEFINITION.md` (fixed before results). Intermediate per stock files go to `outputs/crsp/environment/` (never published).
 
 ## Why this can work where the earlier attempts could not
 

@@ -43,7 +43,7 @@
 
 ## Results (1 December 2026, after the run)
 
-*Row: CNN, A&L screen ($\tau < 30$), the pick. Aggregates: `results/narrative/cnn_crsp/v2/checks/checks.json`, `fit_cnn_screen_al.json`. Runs: `narrative/RUNS.md`, 16:03 and 16:33.*
+*Row: CNN, A&L screen ($\tau < 30$), the pick. Aggregates: `results/narrative/cnn_crsp/v2/checks/checks.json`, `fit_cnn_screen_al.json`. Notebook: `notebooks/cnn_crsp/cnn_tcn_procedure.ipynb`.*
 
 **Reproduction.** The retrained fold rank correlations are within 0.01 of the exploration's (real 0.282 to 0.302 against 0.287 to 0.301; null 0.271 to 0.290 against 0.258 to 0.294). On the retrained folds: CNN real minus null +0.015 (+0.003 to +0.027), closure baseline real minus null +0.013 (+0.000 to +0.026), CNN minus closure +0.037 on real and +0.036 on the null. Mean over 5 folds, 90% interval from the fold spread.
 

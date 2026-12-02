@@ -48,4 +48,4 @@ Wharton Research Data Services (WRDS) was used in preparing this project. This s
 
 Fama-French factors and portfolios: Kenneth R. French Data Library. Pair prices: Yahoo Finance.
 
-Code: MIT licence (`LICENSE`). The previous README (26 November 2026) is kept as `docs/README_v0.md`.
+Code: MIT licence (`LICENSE`). The previous README (26 November 2026) is kept as `archive/market_level/docs/README_v0.md`.

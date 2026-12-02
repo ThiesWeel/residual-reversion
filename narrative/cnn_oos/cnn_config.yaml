@@ -1,5 +1,5 @@
 # The CNN on an out-of-sample target: every setting in one place (30 November 2026).
-# Each setting: value; does; original (what your PoC, Desktop/Never give up/never_give_up/train_phase3_C.py and the
+# Each setting: value; does; original (what your PoC, $RR_POC_DIR/train_phase3_C.py and the
 # window builders, did); chosen_by. These values are run 1's (cnn_config_run1.yaml, read only).
 # Read by narrative/cnn_oos/build.py, train.py and report.py, and by notebooks/cnn_procedure/cnn_procedure.ipynb.
 # Settings starting with rule_ are locked: the scripts refuse a config whose rule differs from run 1.

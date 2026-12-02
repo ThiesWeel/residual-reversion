@@ -50,7 +50,7 @@
   * the lift is the mean over all test days of $\text{LS}_{HMM} - \text{LS}_{base}$ (higher is better for the HMM), and of $\text{CRPS}_{base} - \text{CRPS}_{HMM}$;
   * a Diebold Mariano test: the mean daily difference over its Newey West standard error, with the lag $\lfloor 4 (n/100)^{2/9} \rfloor$, against a normal reference, two sided.
 * **Correction across pairs:** Benjamini Hochberg at $q = 0.10$ over the 45 pairs, separately for each variant, baseline and metric. The share of pairs where the HMM is significantly better gets a Wilson 90% interval. The distribution of lifts is reported as quantiles over pairs, with a bootstrap over pairs for the median.
-* **Run time:** at 21 day steps, about 200 folds per pair, so about 18,000 HMM fits for 45 pairs and two variants. At about 6 s per fit that is roughly 30 CPU hours, run unattended in 12 processes (about 3 hours). Logged in `narrative/RUNS.md`.
+* **Run time:** at 21 day steps, about 200 folds per pair, so about 18,000 HMM fits for 45 pairs and two variants. At about 6 s per fit that is roughly 30 CPU hours, run unattended in 12 processes (about 3 hours).
 
 ## What counts as "robust"
 
@@ -117,7 +117,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 ## Rerun CRSP: the HMM on CRSP residual spreads
 
-*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `narrative/route/HMM_CRSP.md`.*
+*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `notebooks/hmm_procedure/hmm_procedure.ipynb`, section 12.*
 
 **RC-1. Data.**
 * **The spreads:** the CRSP residuals of the main pipeline (point in time top 25% universe, delisted stocks included, two stage rolling PCA with $k = 18$), cumulated within a stretch of consecutive days in the universe: $Y_t = \sum_{s \le t} \Delta Y_s$.

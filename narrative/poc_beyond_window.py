@@ -1,6 +1,6 @@
 """Does your CNN's score, or the in-window label, say anything about OU performance after the window?
 
-Written on your PoC (Desktop/Never give up/never_give_up, May 2026): the Fama-French
+Written on your PoC (May 2026; RR_POC_DIR): the Fama-French
 portfolio windows are rebuilt with your build_log_index and compute_window_diagnostics (via
 narrative/poc_lib.py, checked to reproduce your ff_portfolio_windows.parquet exactly) and scored with
 your best_model_phase3_C.pt. Only the public Fama-French portfolio data is used.

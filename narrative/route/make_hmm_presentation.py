@@ -292,6 +292,80 @@ else:
     print("not saved (set SAVE = True); settings that would need a reason:", [k for k, _, _ in hmm_cfg.diff(cfg, REF)])
 """)
 
+md(r"""
+## 12. The HMM on CRSP residual spreads
+
+The same question on a second construction: CRSP residual spreads of single stocks instead of Yahoo pair spreads. This section only reads the stored aggregates (`results/narrative/route/hmm_crsp_*.csv`, `hmm_crsp_meta.json`); nothing is refitted here, and no stock is named. The design and the decision rule were fixed before any model was fitted (`narrative/route/HMM_DESIGN.md`, "Rerun CRSP", RC-1 to RC-8); the code is `narrative/route/hmm_crsp.py`.
+
+**Setup.**
+* **Spreads:** the CRSP residuals of the main pipeline (point in time top 25% universe, two stage rolling PCA with $k = 18$), cumulated into a spread $Y_t$; randomly drawn stocks of the CNN's test set, each with at least 756 consecutive days in the universe from 2015.
+* **Walk forward:** 504 training and 63 test days per fold, test days from 2017; each fold's spread centred on its training mean.
+* **Candidates per fold**, all with zero intercept (one equilibrium; the states differ only in $\phi$ and variance), Gaussian errors and GARCH(1,1) variance:
+  * **A:** one regime, AR(1)+GARCH;
+  * **B:** two OU states with state specific $\phi$ and one shared GARCH;
+  * **C:** two OU states and a random walk state ($\phi = 1$), GARCH per state.
+* **Estimation and choice:** EM with 5 restarts and at most 100 iterations; per fold the candidate with the lowest BIC, $-2\log L + k\ln n$, forecasts the test days one step ahead.
+* **Decision rule:** a stock counts if the chosen model beats both the Gaussian and the Student t AR(1)+GARCH in log score (Diebold Mariano per stock, Benjamini Hochberg at 10% across stocks); the claim that regimes add predictive value survives if at least half of the stocks count.
+""")
+
+code(r"""
+import json
+import matplotlib.pyplot as plt
+RC = ROOT / "results" / "narrative" / "route"
+CMETA = json.loads((RC / "hmm_crsp_meta.json").read_text(encoding="utf-8"))
+CHOICE = pd.read_csv(RC / "hmm_crsp_choice.csv").set_index("model")
+QUAL = pd.read_csv(RC / "hmm_crsp_quality.csv").set_index("model")
+CRULE = pd.read_csv(RC / "hmm_crsp_rule.csv").iloc[0]
+CSUM = pd.read_csv(RC / "hmm_crsp_summary.csv")
+display(Markdown(f"**Data:** {CMETA['stocks']} stocks, {CMETA['folds']:,} folds ({CMETA['failed_folds']} failed), "
+                 f"{CMETA['test_days']:,} test days."))
+
+NAMES = {"A": "A: one regime", "B": "B: two OU states", "C": "C: two OU + random walk"}
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.2))
+ms = list(NAMES)
+a1.barh([NAMES[m] for m in ms], [CHOICE.loc[m, "share"] for m in ms], color="#4a6fa5", height=0.5)
+for i, m in enumerate(ms):
+    a1.text(CHOICE.loc[m, "share"] + 0.01, i, f"{CHOICE.loc[m, 'share']:.0%}", va="center")
+a1.set_xlim(0, 1); a1.invert_yaxis(); a1.set_xlabel("share of folds where BIC chose it")
+a1.set_title("BIC choice", loc="left")
+y = np.arange(len(ms)); h = 0.38
+a2.barh(y - h / 2, [QUAL.loc[m, "not_converged_share"] for m in ms], h, color="#c8553d", label="EM not converged (best restart)")
+a2.barh(y + h / 2, [QUAL.loc[m, "at_bound_share"] for m in ms], h, color="#8a8a8a", label="a parameter on its bound")
+a2.set_yticks(y, [NAMES[m] for m in ms]); a2.invert_yaxis(); a2.set_xlim(0, 1)
+a2.set_xlabel("share of all folds, per candidate"); a2.set_title("Fit quality", loc="left")
+a2.legend(loc="upper right", frameon=False, fontsize=8)
+for a in (a1, a2):
+    a.spines[["top", "right"]].set_visible(False); a.set_axisbelow(True)
+plt.tight_layout(); plt.show()
+
+display(QUAL[["folds", "not_converged_share", "mean_restarts_converged", "at_bound_share", "unused_state_share", "median_iterations"]]
+        .rename(columns={"not_converged_share": "not converged", "mean_restarts_converged": "restarts converged (of 5)",
+                         "at_bound_share": "on a bound", "unused_state_share": "unused state", "median_iterations": "median EM iterations"})
+        .style.format({"not converged": "{:.0%}", "restarts converged (of 5)": "{:.1f}", "on a bound": "{:.0%}",
+                       "unused state": "{:.0%}", "median EM iterations": "{:.0f}"}, na_rep="n/a"))
+""")
+
+md(r"""
+**Reading the fit quality.** The most often chosen candidate is also the hardest to fit: when BIC picks the three state model, its EM often stops at the iteration limit or with a parameter on a bound. So, as on the pairs, the result is about this HMM as implemented, not about a perfectly estimated one.
+""")
+
+code(r"""
+def crsp(base):
+    r = CSUM[(CSUM.metric == "log_score") & (CSUM.baseline == base) & (CSUM.subset == "all folds")].iloc[0]
+    return int(r.better_bh), int(r.worse_bh), int(r.stocks)
+g_b, g_w, n = crsp("ar1_garch"); t_b, t_w, _ = crsp("ar1_tgarch")
+display(Markdown(
+    f"**Decision rule.** Against the Gaussian AR(1)+GARCH, the chosen model has a significantly better log score in "
+    f"**{g_b} of {n}** stocks (worse in {g_w}). Against the Student t AR(1)+GARCH it is better in **{t_b} of {n}** "
+    f"(worse in {t_w}). Stocks that count: **{int(CRULE.stocks_counting)} of {int(CRULE.stocks)}** "
+    f"({CRULE.share:.0%}, 90% interval {CRULE.share_lo90:.0%} to {CRULE.share_hi90:.0%}); the claim "
+    f"**{'survives' if CRULE.claim_survives else 'does not survive'}**."))
+""")
+
+md(r"""
+**Heavy tails, not regimes.** As on the pairs, the regimes beat a Gaussian single regime model only because they give the predictive distribution heavier tails, and a single regime model with Student t errors does that at least as well.
+""")
+
 
 def main():
     if OUT.exists() and "--force" not in sys.argv:

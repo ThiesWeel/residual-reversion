@@ -169,7 +169,7 @@ Each test has one or two primary statistics (P) and a rule for "positive".
   * the section "What this rules out, and what it leaves open".
 
   It includes everything that was run, also what did not work, and ends with one paragraph on which explanation the results favour, how strongly, and which single extra test would change that most.
-* Code in `narrative/heterogeneity/`, with tests. Long runs are logged in `narrative/RUNS.md`.
+* Code in `narrative/heterogeneity/`, with tests.
 
 ## 8. Run time
 
