@@ -1,4 +1,4 @@
-"""Helpers for the HMM procedure notebook (notebooks/hmm_procedure/hmm_procedure.ipynb). Written by Claude.
+"""Helpers for the HMM procedure notebook (notebooks/hmm_procedure/hmm_procedure.ipynb).
 
 Everything is recomputed from the config the notebook holds (cfg), on one pair, so that a changed setting
 shows its effect step by step. The heavy lifting is the same code as the full rerun: clean_screen

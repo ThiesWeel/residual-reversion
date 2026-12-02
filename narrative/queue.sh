@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The remaining runs, one after another (written by Claude). Appends to narrative/RUNS.md.
+# The remaining runs, one after another. Appends to narrative/RUNS.md.
 # Queue A waits for the detrended CRSP heterogeneity passes, then runs the rest in order, the HMM last.
 set -u
 cd "$(dirname "$0")/.."

@@ -1,6 +1,6 @@
 """Rerun 3 of the regime model episode: split sample, clean screen (HMM_DESIGN.md R3-1 to R3-10).
 
-Written by Claude. Pairs: results/narrative/route/clean_pairs.csv (clean_screen.py, screen on 2006 to
+Pairs: results/narrative/route/clean_pairs.csv (clean_screen.py, screen on 2006 to
 2014). Data from 2015-01-01 only. Per pair and spread variant ((a) hedge ratio 1; (b) log a - alpha -
 beta log b with alpha, beta from the screen period), walk-forward folds of 504 training days and 63 test
 days; every model of Step 2 through hmm_lib.fold_scores (your HMM and baselines unchanged), plus the

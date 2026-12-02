@@ -1,4 +1,4 @@
-"""Step 2 of HMM_DESIGN.md: the clean rerun. Written by Claude; the HMM and two baselines are yours
+"""Step 2 of HMM_DESIGN.md: the clean rerun. The HMM and two baselines are yours
 (hmm_level.py), via narrative/route/hmm_lib.py.
 
 Tasks (D-H1 as decided 2026-11-29): the 45 pairs that pass the static screen (coint_flags.csv,

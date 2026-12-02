@@ -1,6 +1,6 @@
 # Power against reversion that switches on in stress: design
 
-*Written by Claude on 30 November 2026, before any power run. Synthetic data only; no CRSP. Code: `residual_reversion/synthetic.py` (`simulate_market_regime`, new, next to `simulate_market`, which is unchanged), `narrative/power_regime/run_power_regime.py`, tests in `test_power_regime.py`. Before this note only the unit tests and a smoke test of the simulator ran (one small market: stress share, spell length, variance ratio; no test statistic computed).*
+*Written on 30 November 2026, before any power run. Synthetic data only; no CRSP. Code: `residual_reversion/synthetic.py` (`simulate_market_regime`, new, next to `simulate_market`, which is unchanged), `narrative/power_regime/run_power_regime.py`, tests in `test_power_regime.py`. Before this note only the unit tests and a smoke test of the simulator ran (one small market: stress share, spell length, variance ratio; no test statistic computed).*
 
 ## The question
 

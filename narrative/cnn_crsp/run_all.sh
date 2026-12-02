@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The CNN on residual spreads, every step in order (DESIGN.md). Claude, 30 November 2026.
+# The CNN on residual spreads, every step in order (DESIGN.md). 30 November 2026.
 # Waits until the regime power check has ended (no other heavy job at the same time), then runs one step at a
 # time, logs each in narrative/RUNS.md, and stops at the first failure. The demo goes first: it is small and
 # checks the code path before the CRSP runs.

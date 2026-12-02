@@ -1,4 +1,4 @@
-"""Tests for narrative/residualization_consistency.py (written by Claude). Run: pytest narrative"""
+"""Tests for narrative/residualization_consistency.py. Run: pytest narrative"""
 import sys
 from pathlib import Path
 

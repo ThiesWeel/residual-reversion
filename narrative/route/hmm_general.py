@@ -1,4 +1,4 @@
-"""A config driven version of your level HMM (Cointegration-Algorithm/scripts/hmm_level.py). Written by Claude.
+"""A config driven version of your level HMM (Cointegration-Algorithm/scripts/hmm_level.py).
 
 A line by line port of fit_hmm and its helpers, with every fixed choice turned into a setting: the
 number and types of states (OU or random walk), the error distribution per state (Gaussian or Student t),

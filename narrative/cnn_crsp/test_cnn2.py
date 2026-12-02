@@ -1,4 +1,4 @@
-"""Prechecks 1 and 2 of the second CNN design (DESIGN.md): leakage, target and null tests. Claude, 1 Dec 2026."""
+"""Prechecks 1 and 2 of the second CNN design (DESIGN.md): leakage, target and null tests. 1 Dec 2026."""
 import sys
 from pathlib import Path
 

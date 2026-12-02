@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 3 synthetic power curves (written by Claude); appends to narrative/RUNS.md.
+# Phase 3 synthetic power curves; appends to narrative/RUNS.md.
 set -u
 cd "$(dirname "$0")/.."
 for args in "--trend local --d2 a" "--trend local --d2 b"; do

@@ -1,6 +1,6 @@
 # The regime model episode, rerun as a clean experiment
 
-*Written by Claude, 2026-11-29, on the design approved the same day (`HMM_DESIGN.md`, decisions and changes logged there before any Step 2 result). Your model: `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026), used unchanged through `narrative/route/hmm_lib.py`. Aggregates in `results/narrative/route/hmm_*.csv`.*
+*Written 2026-11-29, on the design approved the same day (`HMM_DESIGN.md`, decisions and changes logged there before any Step 2 result). Your model: `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026), used unchanged through `narrative/route/hmm_lib.py`. Aggregates in `results/narrative/route/hmm_*.csv`.*
 
 **Scope:**
 * your Yahoo pair data, 2006 to 2024;

@@ -1,4 +1,4 @@
-"""Rerun 3 statistics (HMM_DESIGN.md R3-8 to R3-10). Written by Claude.
+"""Rerun 3 statistics (HMM_DESIGN.md R3-8 to R3-10).
 
 The per pair Diebold Mariano tests, BH across pairs, Wilson shares and lift distributions of
 hmm_summary.py (unchanged functions), with the Student t AR(1)+GARCH added as a baseline; then the

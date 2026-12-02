@@ -1,7 +1,7 @@
-"""Q7, as Claude read it from the evidence notebook brief (the Q7 message itself did not arrive):
+"""Q7, as read from the evidence notebook brief (the Q7 message itself did not arrive):
 was OU fitted on windows that were never mean reverting? OU skill on gated windows only.
 
-Written by Claude. e8 subsample (1,600 stocks), PCA k = 18 residuals, eligible stock days, W = 60,
+e8 subsample (1,600 stocks), PCA k = 18 residuals, eligible stock days, W = 60,
 H = 5, with and without detrending (D1 (c), D2 (a)). A forecast counts only if its window passes a
 mean reversion gate, fixed before looking at results:
   admissible   0 < phi < 1 and mean reversion time -1 / ln phi below W / 2 (dependence.py's rule)

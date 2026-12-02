@@ -1,4 +1,4 @@
-"""Tests for narrative/poc_drift_null.py (written by Claude)."""
+"""Tests for narrative/poc_drift_null.py."""
 import sys
 from pathlib import Path
 

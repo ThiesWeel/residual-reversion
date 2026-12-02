@@ -1,4 +1,4 @@
-"""The config driven rerun reproduces Rerun 3 exactly, and the config rules hold (Claude)."""
+"""The config driven rerun reproduces Rerun 3 exactly, and the config rules hold."""
 import sys
 from pathlib import Path
 

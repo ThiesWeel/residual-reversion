@@ -1,4 +1,4 @@
-"""Tests for narrative/power_check.py (written by Claude). Run: pytest narrative
+"""Tests for narrative/power_check.py. Run: pytest narrative
 
 Without planted skill the sign flip test detects at about its false positive rate; with strong
 planted skill it detects almost always. Small markets and 9 flips (alpha = 0.1) keep it fast.

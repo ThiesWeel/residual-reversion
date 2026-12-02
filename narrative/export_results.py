@@ -1,12 +1,12 @@
 """Export the aggregates of the phase 2 and phase 3 runs to results/narrative/.
 
-Written by Claude. Only aggregate tables leave outputs/: statistics pooled over stocks per period,
+Only aggregate tables leave outputs/: statistics pooled over stocks per period,
 model scores, counts and means. No per stock rows, nothing from which a CRSP return could be
 rebuilt. The sources are listed in results/narrative/MANIFEST.csv.
 
-  skill_diagnostics_<fit>.csv   environment/e8 (Claude): OU skill real against the sign flip null
+  skill_diagnostics_<fit>.csv   environment/e8: OU skill real against the sign flip null
   env_models_<tag>.csv, env_univariate_<tag>.csv, env_meta_<tag>.csv
-                                environment/e2 and e6 (Claude, on your idea): the operating conditions check
+                                environment/e2 and e6 (on your idea): the operating conditions check
   env_episodes_summary.csv      episodes per tag and period: count, share failing, median length
   dependence_methods_detrended.csv, dependence_methods_summary.csv, dependence_pairs_summary.csv
                                 narrative/run_dependence_detrended.py

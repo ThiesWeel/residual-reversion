@@ -1,6 +1,6 @@
 """Copy the aggregate results of your own earlier code into results/narrative/route/.
 
-Written by Claude. The results themselves are yours: Cointegration-Algorithm (2025 and 2026) and the
+The results themselves are yours: Cointegration-Algorithm (2025 and 2026) and the
 PoC (May 2026). Only aggregate tables and figures are copied or summarized: no prices, no spreads,
 no per day rows. Files with per pair parameters or per fold rows are reduced to counts and means.
 A manifest lists every output with its source.

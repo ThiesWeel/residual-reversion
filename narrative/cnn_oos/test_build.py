@@ -1,4 +1,4 @@
-"""The out-of-sample target and features agree with your PoC's functions (Claude)."""
+"""The out-of-sample target and features agree with your PoC's functions."""
 import sys
 from pathlib import Path
 

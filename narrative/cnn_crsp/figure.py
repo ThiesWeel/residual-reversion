@@ -1,4 +1,4 @@
-"""Figure of the CNN on residual spreads: results/narrative/evidence/E1_crsp.png (aggregates only). Claude, 30 Nov 2026.
+"""Figure of the CNN on residual spreads: results/narrative/evidence/E1_crsp.png (aggregates only). 30 Nov 2026.
 
 Left: rank correlation of each model's prediction with the target on the test windows, real against each null
 (CRSP, V1). Right: the CNN's real minus null difference, raw and given trend strength, for CRSP V1, CRSP V3 and

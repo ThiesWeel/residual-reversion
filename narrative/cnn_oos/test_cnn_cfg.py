@@ -1,4 +1,4 @@
-"""The CNN config rules hold, and run 1's config sets the run 1 values (Claude)."""
+"""The CNN config rules hold, and run 1's config sets the run 1 values."""
 import sys
 from pathlib import Path
 

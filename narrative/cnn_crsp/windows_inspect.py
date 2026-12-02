@@ -1,4 +1,4 @@
-"""What the windows look like under each detrending option, before any CNN training on CRSP. Claude, 30 Nov 2026.
+"""What the windows look like under each detrending option, before any CNN training on CRSP. 30 Nov 2026.
 
 No model. Used by make_windows_notebook.py, which writes notebooks/private/cnn_crsp_windows.ipynb (per stock CRSP
 spreads, gitignored). Only the aggregate table (aggregates.csv, per option, horizon and sample) is meant for

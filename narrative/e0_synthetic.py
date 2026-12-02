@@ -1,4 +1,4 @@
-"""E0's synthetic checks: does the pipeline recover a known residual and a planted reversion? (Claude)
+"""E0's synthetic checks: does the pipeline recover a known residual and a planted reversion?
 
 A small synthetic market (residual_reversion.synthetic.simulate_market, 14 true factors: market,
 10 industries, 3 styles; 600 days, 120 stocks) run through the pipeline's own residualization,

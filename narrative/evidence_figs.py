@@ -1,4 +1,4 @@
-"""Figures of the evidence notebooks (notebooks/evidence/). Written by Claude.
+"""Figures of the evidence notebooks (notebooks/evidence/).
 
 Every figure reads aggregate files in results/ only, has a title that states its conclusion, shows
 intervals, and uses one colour for real data (figstyle.REAL) and one for the null (figstyle.NULL)

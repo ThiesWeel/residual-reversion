@@ -1,4 +1,4 @@
-"""Example and definition figures of the evidence notebooks: the objects being tested (Claude).
+"""Example and definition figures of the evidence notebooks: the objects being tested.
 
 Public data only: your PoC's Fama-French portfolios (Ken French's library, public), your Yahoo pair
 prices, and synthetic series. Per stock CRSP series never appear here; the CRSP notebooks show

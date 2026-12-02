@@ -1,4 +1,4 @@
-"""Tests for narrative/heterogeneity/hetlib.py (written by Claude). Run: pytest narrative"""
+"""Tests for narrative/heterogeneity/hetlib.py. Run: pytest narrative"""
 import sys
 from pathlib import Path
 

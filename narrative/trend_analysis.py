@@ -1,6 +1,6 @@
 """Is detrending forced? Where the drift in a cumulative residual comes from, and what it does.
 
-Written by Claude, on your idea (detrending is needed, narrative section 1 layer 2 and section 8).
+Written on your idea (detrending is needed, narrative section 1 layer 2 and section 8).
 Uses the package unchanged: synthetic.simulate_market, factor_residuals.fit_window and
 two_stage_residuals, and narrative/detrend.py. All outputs are aggregates (trend_*.csv).
 

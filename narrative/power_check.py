@@ -1,7 +1,7 @@
 """Power check: would the real against null comparison have seen per stock OU skill if it existed?
 
-Written by Claude, on your idea (phase 3 of the build). It uses synthetic.simulate_market (Claude)
-and the skill diagnostics of environment/e8_skill_diagnostics.py (Claude): the same OU fit, the
+Written on your idea (phase 3 of the build). It uses synthetic.simulate_market
+and the skill diagnostics of environment/e8_skill_diagnostics.py: the same OU fit, the
 same skill S_L = 1 - sum e_ou / sum e_rw over the last L resolved forecasts, the same sign flip null.
 
 Design.

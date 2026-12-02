@@ -1,4 +1,4 @@
-"""Tests for narrative/trend_analysis.py (written by Claude). Run: pytest narrative"""
+"""Tests for narrative/trend_analysis.py. Run: pytest narrative"""
 import sys
 from pathlib import Path
 

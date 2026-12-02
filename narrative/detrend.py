@@ -1,8 +1,8 @@
 """Detrended OU fits of the cumulative residual, for the narrative notebooks.
 
-Written by Claude, on your idea: detrending is needed (narrative section 8), the main form is
+Written on your idea: detrending is needed (narrative section 8), the main form is
 D1 (c) and the forecast has the two D2 variants (01_research_direction/notebook_plans.md, D1, D2).
-It extends two existing fits (also Claude's) without changing them:
+It extends two existing fits without changing them:
 dependence.window_ou (one window, many stocks) and environment/envlib.ou_errors (rolling, daily).
 
 The spread is the cumulative residual Y. On each window of W levels the fit is one of

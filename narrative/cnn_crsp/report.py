@@ -1,6 +1,6 @@
 """Evaluate the CNN on residual spreads: metrics, month bootstrap intervals, partial correlation, the rule (DESIGN.md).
 
-Written by Claude, 30 November 2026. As cnn_oos/report.py (Spearman, R^2, AUC; 2,000 draws of test months, real
+Written 30 November 2026. As cnn_oos/report.py (Spearman, R^2, AUC; 2,000 draws of test months, real
 and null with the same months), plus the partial rank correlation given trend strength (|t| and drift in sd
 units, as cnn_oos/analysis.py) and the three conditions of the decision rule against each null present.
 

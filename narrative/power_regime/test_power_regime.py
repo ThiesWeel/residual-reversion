@@ -1,4 +1,4 @@
-"""The regime power check's pieces (Claude, 30 Nov 2026)."""
+"""The regime power check's pieces (30 Nov 2026)."""
 import itertools
 import sys
 from pathlib import Path

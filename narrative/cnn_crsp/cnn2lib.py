@@ -1,5 +1,5 @@
 """The CNN on CRSP residual spreads, second design (DESIGN.md): windows, filters, screen, target, inputs, model.
-Written by Claude, 1 December 2026. Pure functions; the CRSP specific reading is in build2.py and context2.py.
+Written 1 December 2026. Pure functions; the CRSP specific reading is in build2.py and context2.py.
 """
 import sys
 from pathlib import Path

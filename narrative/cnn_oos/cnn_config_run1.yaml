@@ -61,12 +61,12 @@ v2_drift_multiple:
   value: 2.0
   does: "V2: ... and at most this times the series' own long-run drift before the window (the smaller bound wins)"
   original: "none"
-  chosen_by: "you (the out-of-sample instructions); Claude's reading: both bounds apply to portfolios and stocks"
+  chosen_by: "you (the out-of-sample instructions); read as: both bounds apply to portfolios and stocks"
 v2_pre_min_days:
   value: 252
   does: "V2: days of history before the window needed for the long-run drift; windows with fewer are dropped"
   original: "none"
-  chosen_by: "Claude (DESIGN.md)"
+  chosen_by: "design (DESIGN.md)"
 v2_half_split:
   value: 53
   does: "V2: the input days are split here into two halves (1 to 53, 54 to 106) for the slope consistency check"
@@ -81,7 +81,7 @@ v2_sim_seed:
   value: 7
   does: "V2: seed of the matched random walks used for the filter's false pass rate"
   original: "none"
-  chosen_by: "Claude (DESIGN.md)"
+  chosen_by: "design (DESIGN.md)"
 v3_pre_days:
   value: 756
   does: "V3: days before the window over which the drift is estimated (3 years); windows without them are dropped"
@@ -101,7 +101,7 @@ target_clip_percentiles:
   value: [1, 99]
   does: "for training only, the target is clipped to these percentiles of the training windows"
   original: "a fixed clip [-0.05, 0.30] (CLIP_LO, CLIP_HI) for the in-window label"
-  chosen_by: "Claude (DESIGN.md), because the out-of-sample target has a different range"
+  chosen_by: "design (DESIGN.md), because the out-of-sample target has a different range"
 
 # ── the split ─────────────────────────────────────────────────────────────────
 ticker_split:
@@ -180,7 +180,7 @@ torch_seed:
   value: 0
   does: "torch and numpy seed of the training run"
   original: "unseeded"
-  chosen_by: "Claude (run 1)"
+  chosen_by: "design (run 1)"
 cpu_threads:
   value: 2
   does: "PyTorch CPU threads (the work runs on the GPU when there is one)"
@@ -190,7 +190,7 @@ deterministic:
   value: false
   does: "force deterministic GPU kernels (slower); run 1 did not"
   original: "not set"
-  chosen_by: "Claude (run 1)"
+  chosen_by: "design (run 1)"
 
 # ── baselines, null and evaluation ────────────────────────────────────────────
 baseline1:
@@ -207,7 +207,7 @@ baseline2_models:
   value: [linear_regression, logistic_balanced]
   does: "a linear regression for the rank correlation and R^2; a balanced logistic regression on target > 0 for the AUC"
   original: "a balanced logistic regression on label > 0.03"
-  chosen_by: "Claude (DESIGN.md)"
+  chosen_by: "design (DESIGN.md)"
 null_model:
   value: sign_flip
   does: "every daily increment of every series gets a random sign; windows rebuilt; everything repeated with its own CNN"
@@ -217,22 +217,22 @@ null_seed_base:
   value: 31000
   does: "the sign flip seed of series i is this plus i"
   original: "none"
-  chosen_by: "Claude (run 1)"
+  chosen_by: "design (run 1)"
 bootstrap_draws:
   value: 2000
   does: "bootstrap draws of calendar months of the test windows' first target day"
   original: "none"
-  chosen_by: "Claude (DESIGN.md)"
+  chosen_by: "design (DESIGN.md)"
 bootstrap_seed:
   value: 0
   does: "seed of the month bootstrap"
   original: "none"
-  chosen_by: "Claude (run 1)"
+  chosen_by: "design (run 1)"
 interval_level:
   value: 0.90
   does: "interval level (percentiles 5 and 95)"
   original: "none"
-  chosen_by: "Claude (DESIGN.md)"
+  chosen_by: "design (DESIGN.md)"
 variants:
   value: [v1, v2, v3]
   does: "the trend variants run, in this order with real before null"

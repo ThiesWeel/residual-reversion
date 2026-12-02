@@ -1,6 +1,6 @@
 # The CNN on an out-of-sample target: design
 
-*Written by Claude on 30 November 2026, on your instructions of the same day, before any code of this experiment ran. Changes after this point are logged at the end with their date, and before any result they could be tuned to.*
+*Written on 30 November 2026, on your instructions of the same day, before any code of this experiment ran. Changes after this point are logged at the end with their date, and before any result they could be tuned to.*
 
 ## Why this experiment
 

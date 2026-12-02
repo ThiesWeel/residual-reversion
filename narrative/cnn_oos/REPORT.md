@@ -1,6 +1,6 @@
 # The CNN on an out-of-sample target: report
 
-*Written by Claude, 30 November 2026, to the design in `DESIGN.md` (written before any run). Aggregates: `results/narrative/cnn_oos/metrics.csv`, `differences.csv`, `verdict.csv`, `filter.csv`, `train_*.json`. Run log: `narrative/RUNS.md`.*
+*Written 30 November 2026, to the design in `DESIGN.md` (written before any run). Aggregates: `results/narrative/cnn_oos/metrics.csv`, `differences.csv`, `verdict.csv`, `filter.csv`, `train_*.json`. Run log: `narrative/RUNS.md`.*
 
 ## The question
 

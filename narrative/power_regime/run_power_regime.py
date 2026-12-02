@@ -1,4 +1,4 @@
-"""Power of the per stock OU test against reversion that switches on in stress (design: DESIGN.md). Claude.
+"""Power of the per stock OU test against reversion that switches on in stress (design: DESIGN.md).
 
 Two arms, as in E0:
   true  CRSP size (6,791 days, 370 stocks), true residual; as narrative/power_check.py

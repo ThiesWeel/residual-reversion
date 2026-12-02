@@ -1,4 +1,4 @@
-"""Build the windows of the CNN on residual spreads (DESIGN.md). Written by Claude, 30 November 2026.
+"""Build the windows of the CNN on residual spreads (DESIGN.md). Written 30 November 2026.
 
   python narrative/cnn_crsp/build.py SOURCE SAMPLE
 SOURCE: crsp (primary: residuals_daily_k18.pkl, PCA k = 18) or demo (the PoC's 116 FF5 residual stocks, Yahoo).

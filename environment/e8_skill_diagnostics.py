@@ -6,7 +6,7 @@ its skill over the next L forecasts. If episodes of good OU performance are real
 higher in the real data than in the null. Writes outputs/crsp/environment/skill_diagnostics.csv.
   python environment/e8_skill_diagnostics.py pca18 [--detrend local|joint --d2 a|b]
 
---detrend and --d2 (added by Claude for the narrative reruns) use the detrended OU fit of
+--detrend and --d2 (added for the narrative reruns) use the detrended OU fit of
 narrative/detrend.py and write skill_diagnostics_<method>_d1c_d2a.csv etc. Default: as before.
 """
 import sys

@@ -1,4 +1,4 @@
-"""Load, compare and save configs of the CNN on an out-of-sample target (cnn_config.yaml). Written by Claude.
+"""Load, compare and save configs of the CNN on an out-of-sample target (cnn_config.yaml).
 
 Each setting maps to {value, does, original, chosen_by}. load() gives a flat dict of values and the comments;
 diff() compares with run 1 (cnn_config_run1.yaml, read only); save_run() writes a new config only with a reason

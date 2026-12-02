@@ -1,4 +1,4 @@
-"""Target 2 (closure): search for a setup where the CNN beats the closure baseline. Claude, 1 December 2026.
+"""Target 2 (closure): search for a setup where the CNN beats the closure baseline. 1 December 2026.
 
   python narrative/cnn_crsp/explore_t2.py run      (resumable: finished variants are skipped)
 Development data only for the comparison: training and validation stocks, windows whose last scored day is on or
@@ -33,6 +33,7 @@ MD = HERE / "EXPLORE.md"
 STATE = RES / "state.json"
 KFOLD, T95_4 = 5, 2.1318                     # t quantile for a 90% interval from 5 folds
 SKIP = {"screen_none"}                        # Thies, 1 December 2026: skipped
+SKIP_ROWS = {("tcn", "h5"): "dropped before running, for time (Thies, 1 December 2026: the CNN with H 5 was the weakest row)"}
 
 BASE = dict(N=126, H=10, screen="hl10", inputs="vol", scalars="none")
 VARIANTS = [
@@ -371,7 +372,7 @@ def pattern(state) -> str:
 def write_md(state: dict):
     P = state.get("params", {})
     L = ["# The CNN with target 2 (closure): search for a better setup", "",
-         f"*Written by `explore_t2.py` (Claude), updated {time.strftime('%d %B %Y %H:%M')} after each variant. Instructions: "
+         f"*Written by `explore_t2.py`, updated {time.strftime('%d %B %Y %H:%M')} after each variant. Instructions: "
          "Thies, 1 December 2026. Development data only for the comparison: training and validation stocks, windows whose "
          "last day is on or before 2018-12-31; 5 fold cross validation grouped by stock (seed 0), training on 4 folds with "
          "early stopping on 10% of their stocks, evaluation on the held out fold; real and sign flip null with the same "
@@ -382,7 +383,9 @@ def write_md(state: dict):
          "*Run history:* the first run (11:06) was stopped by Claude Code for low system memory after 4 variants. It was "
          "resumed with the memory stop disabled, 'screen: none' skipped, and a TCN added as a second architecture with "
          f"the same training settings: {P.get('tcn', 0):,} parameters against Phase3CNN's {P.get('cnn', 0):,}; dilations 1, "
-         "2, 4, 8, 16, kernel 3, two causal convolutions per residual block, receptive field 125 days.", "",
+         "2, 4, 8, 16, kernel 3, two causal convolutions per residual block, receptive field 125 days. The TCN with "
+         "$H = 5$ was dropped before running, for time (Thies: the CNN with $H = 5$ was the weakest row, so the TCN version "
+         "was unlikely to change the pick).", "",
          "## Summary", "",
          "Rank correlation with the target. \"Minus closure\" is the model's rank correlation minus the closure baseline's "
          "on the same windows; \"real minus null\" is the model's.", "",
@@ -400,9 +403,9 @@ def write_md(state: dict):
         S0 = r0["summary"]
         cells = [label, f"{r0['counts_real']['pass_jump_and_screen']:,} / {r0['counts_sign_flip']['pass_jump_and_screen']:,}",
                  f"{f0(S0['real_closure'])} / {f0(S0['sign_flip_closure'])}"]
-        for r in (c, tc):
+        for r, a in ((c, "cnn"), (tc, "tcn")):
             if r is None:
-                cells += ["not run yet", "", "", ""]
+                cells += [SKIP_ROWS.get((a, name), "not run yet"), "", "", ""]
                 continue
             S = r["summary"]
             cells += [f"{f0(S['real_cnn'])} / {f0(S['sign_flip_cnn'])}", f"**{fm(S['cnn_minus_closure_real'])}**",
@@ -455,6 +458,7 @@ def main():
     first = ["base", "closure_scalars", "n60", "h5"]          # the CNN rows of the first run
     order = [(n, a) for n, _, _ in VARIANTS if n not in SKIP and n not in first for a in ("cnn", "tcn")]
     order += [(n, "tcn") for n in first]
+    order = [x for x in order if (x[1], x[0]) not in SKIP_ROWS]
     for name, arch in order:
         if name in state[arch]:
             continue

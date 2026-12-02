@@ -1,5 +1,5 @@
 """Evaluate the second CNN design (DESIGN.md): metrics, month bootstrap, differences, the decision rule, counts and
-pass rates. Written by Claude, 1 December 2026.
+pass rates. Written 1 December 2026.
 
   python narrative/cnn_crsp/report2.py
 Reads outputs/narrative/cnn_crsp/v2/pred_<run>_<sample>.parquet and meta_*.npz; writes aggregates only to

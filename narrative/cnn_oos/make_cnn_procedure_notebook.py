@@ -1,4 +1,4 @@
-"""Create notebooks/cnn_procedure/cnn_procedure.ipynb ONCE. Written by Claude.
+"""Create notebooks/cnn_procedure/cnn_procedure.ipynb ONCE.
 
 The notebook is yours to edit: this script refuses to run if the notebook exists, and no other builder touches
 it. It is executed once after creation, so it opens with outputs.
@@ -16,7 +16,7 @@ NB = ROOT / "notebooks" / "cnn_procedure" / "cnn_procedure.ipynb"
 CELLS = [
     ("md", """# The CNN on an out-of-sample target: every step, from the config
 
-*Created once by Claude on 30 November 2026 (`narrative/cnn_oos/make_cnn_procedure_notebook.py`, which refuses to overwrite it). This notebook is yours to edit.*
+*Created once on 30 November 2026 (`narrative/cnn_oos/make_cnn_procedure_notebook.py`, which refuses to overwrite it). This notebook is yours to edit.*
 
 **What it is for.** Run 1 (`narrative/cnn_oos/`: `build.py`, `train.py`, `report.py`, `analysis.py`) takes every setting from one config. This notebook shows the config, lets you change settings in one cell, walks through the procedure step by step on one portfolio and one window, shows the stored results, offers a quick retrain on a small subset to see the effect of a change, and saves a config for a full rerun with a reason for every change. The decision rule is locked."""),
     ("code", """import sys

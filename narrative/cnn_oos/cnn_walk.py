@@ -1,4 +1,4 @@
-"""Helpers for the CNN procedure notebook (notebooks/cnn_procedure/cnn_procedure.ipynb). Written by Claude.
+"""Helpers for the CNN procedure notebook (notebooks/cnn_procedure/cnn_procedure.ipynb).
 
 The step by step figures recompute one series and one window from the current config with the same functions
 the run uses (build.py); results come from the stored predictions, histories and analysis files of run 1;
@@ -47,12 +47,12 @@ DECISIONS = [
     ("Detrending V1", "the least squares line on days 1 to 106, extended", "narrative/cnn_oos/build.py", r"^def v1_fit",
      "the line on all 126 days", "you (instructions)", "no detrending"),
     ("Detrending V2", "V1 on windows passing a drift cap and a slope consistency filter", "narrative/cnn_oos/build.py",
-     r"^def v2_pass", "none", "you (instructions; thresholds yours, reading of 'whichever is smaller' Claude's)",
+     r"^def v2_pass", "none", "you (instructions; thresholds yours, reading of 'whichever is smaller' from the design)",
      "other thresholds; filtering on the target days (look-ahead)"),
     ("Detrending V3", "the mean daily change over the 756 days before the window, no in-window line",
      "narrative/cnn_oos/build.py", r"^def v3_fit", "none", "you (instructions)", "1 or 5 years of history"),
     ("Target clip", "training targets clipped to their 1st and 99th percentiles", "narrative/cnn_oos/train.py",
-     r"lo, hi = np.percentile", "a fixed clip [-0.05, 0.30]", "Claude (DESIGN.md)", "your fixed clip, or no clip"),
+     r"lo, hi = np.percentile", "a fixed clip [-0.05, 0.30]", "design (DESIGN.md)", "your fixed clip, or no clip"),
     ("Split by dates", "train and validation need their last target day before 2020; test its first target day from 2020",
      "narrative/cnn_oos/train.py", r"^def split", "by the window midpoint", "you (instructions)", "a gap between the periods"),
     ("Ticker split", "your seed 42 split, 80/10/10", str(POC / "train_phase3_C.py"), r"rng = np.random.default_rng\(42\)",
@@ -63,16 +63,16 @@ DECISIONS = [
      "narrative/cnn_oos/train.py", r"^def train_cnn", "the same", "you (the PoC)", "a tuned schedule"),
     ("Early stopping", "on the validation tickers, before the cutoff; never on test", "narrative/cnn_oos/train.py",
      r"if vl < best", "the same", "you (the PoC)", "a time based validation fold"),
-    ("Training seed", "one seed (0)", "narrative/cnn_oos/train.py", r"^CLIP_PCT, SEED", "unseeded", "Claude (run 1)",
+    ("Training seed", "one seed (0)", "narrative/cnn_oos/train.py", r"^CLIP_PCT, SEED", "unseeded", "design (run 1)",
      "several seeds and their spread"),
     ("Baseline 1", "the in-window gain of the same fit as the prediction", "narrative/cnn_oos/train.py", r"\"baseline1\": b1",
      "none", "you (instructions)", "a fitted mapping from the in-window gain"),
     ("Baseline 2", "your four features; linear regression (rank, R^2), balanced logistic (AUC)", "narrative/cnn_oos/train.py",
-     r"lin = LinearRegression", "a balanced logistic regression", "Claude (DESIGN.md) on your features", "gradient boosting"),
+     r"lin = LinearRegression", "a balanced logistic regression", "design (DESIGN.md) on your features", "gradient boosting"),
     ("Null", "sign flip of every series, windows rebuilt, its own CNN", "narrative/cnn_oos/build.py", r"X = flipped\(X",
      "none", "you (instructions)", "a block bootstrap null"),
     ("Intervals", "2,000 draws of test months, real and null drawn together", "narrative/cnn_oos/report.py", r"^def boot",
-     "none", "Claude (DESIGN.md)", "a block bootstrap over tickers"),
+     "none", "design (DESIGN.md)", "a block bootstrap over tickers"),
     ("Decision rule", "CNN beats both baselines and the null (90% intervals of the differences above 0), on V1",
      "narrative/cnn_oos/report.py", r"\"cnn_counts\"", "none", "you (instructions); locked", "one sided tests with a correction"),
 ]

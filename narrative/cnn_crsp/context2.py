@@ -1,5 +1,5 @@
 """Daily context arrays for the second CNN design (DESIGN.md, Inputs), aligned to residuals_daily_k18.pkl's dates and
-PERMNOs. Written by Claude, 1 December 2026. Private (CRSP derived, per stock): outputs/narrative/cnn_crsp/v2/.
+PERMNOs. Written 1 December 2026. Private (CRSP derived, per stock): outputs/narrative/cnn_crsp/v2/.
 
   turnover.npy  (T, N) float32  dlyvol / shrout (dsf_v2), NaN where missing
   caprank.npy   (T, N) float32  percentile rank of dlycap at the day's close among the universe stocks that day

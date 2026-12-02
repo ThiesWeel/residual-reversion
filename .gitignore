@@ -38,3 +38,17 @@ notebooks/hmm_procedure/hmm_procedure_v1.ipynb
 # licence details and publishing notes
 narrative/PUBLISH_AUDIT.md
 narrative/PUBLISH_TODAY.md
+
+# Internal working files: run logs, drafts and reports written unattended (kept on disk)
+narrative/final_narrative.md
+narrative/narrative_draft_v2.md
+narrative/OVERNIGHT.md
+narrative/RUNS.md
+narrative/RUNS_NOTES.md
+narrative/STOP_REPORT.md
+narrative/STOP_REPORT_2.md
+environment/LOG.md
+narrative/cnn_crsp/PRECHECKS.md
+narrative/cnn_crsp/REPORT.md
+narrative/route/HMM_CRSP.md
+narrative/power_regime/REPORT.md

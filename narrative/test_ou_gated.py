@@ -1,4 +1,4 @@
-"""Tests for narrative/ou_gated.py (written by Claude)."""
+"""Tests for narrative/ou_gated.py."""
 import sys
 from pathlib import Path
 

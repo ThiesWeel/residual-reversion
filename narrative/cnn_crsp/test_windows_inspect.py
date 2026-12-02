@@ -1,4 +1,4 @@
-"""The window inspection's fits equal cnn_oos's at run 1's split (Claude, 30 Nov 2026)."""
+"""The window inspection's fits equal cnn_oos's at run 1's split (30 Nov 2026)."""
 import sys
 from pathlib import Path
 

@@ -1,6 +1,6 @@
 # The out-of-sample CNN on CRSP residual spreads: design
 
-*Written by Claude on 30 November 2026, on Thies's instructions of the same day, before any build, training or evaluation of this experiment ran. The only computation before this note: counting the windows the data allows (from which stock days have a residual; no values, targets or results were looked at), to fix the window step. Changes after this point are logged at the end with their date. Code: `narrative/cnn_crsp/`; `narrative/cnn_oos/` is not changed (its functions are imported).*
+*Written on 30 November 2026, on Thies's instructions of the same day, before any build, training or evaluation of this experiment ran. The only computation before this note: counting the windows the data allows (from which stock days have a residual; no values, targets or results were looked at), to fix the window step. Changes after this point are logged at the end with their date. Code: `narrative/cnn_crsp/`; `narrative/cnn_oos/` is not changed (its functions are imported).*
 
 ## Why
 
@@ -84,7 +84,7 @@ The same pipeline (windows, fit, target, models, the sign flip null, evaluation)
 
 ## Window inspection (before any training)
 
-*Added by Claude on 1 December 2026, from `notebooks/private/cnn_crsp_windows.ipynb` (built by `make_windows_notebook.py`; computations in `windows_inspect.py`). No model was trained. Aggregate numbers only.*
+*Added on 1 December 2026, from `notebooks/private/cnn_crsp_windows.ipynb` (built by `make_windows_notebook.py`; computations in `windows_inspect.py`). No model was trained. Aggregate numbers only.*
 
 **Setup.** 126 day windows every 5 days; for $H = 5$ the fit uses days 1 to 121 and days 122 to 126 are scored, for $H = 10$ days 1 to 116 and 117 to 126. Options: None (demean on the fit days), V1 (least squares line on the fit days, extended), V2 (V1 kept only if it passes `cnn_oos`'s trend filter), V3 (drift of the 756 days before the window removed, then demeaned). Target: CRPS skill of the one step OU forecast over the random walk on the scored days (as `cnn_oos`); also the share with MAE gain above 0. Real against the sign flip null. To keep the test period closed, all stocks come from the split's train and validation stocks and every window ends by 2018-12-31: 4 random stocks with at least 10 years plus 200 random stocks, of which 183 have such windows; 62,740 windows per sample and horizon. Real minus null intervals: 90%, 1,000 bootstrap draws of stocks.
 

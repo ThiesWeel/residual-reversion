@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 3 power check runs (written by Claude); appends to narrative/RUNS.md like reruns.sh.
+# Phase 3 power check runs; appends to narrative/RUNS.md like reruns.sh.
 set -u
 cd "$(dirname "$0")/.."
 LOG=narrative/RUNS.md

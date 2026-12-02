@@ -1,4 +1,4 @@
-"""Train the CNN and the baselines on residual spreads, per source, variant and sample (DESIGN.md). Claude, 30 Nov 2026.
+"""Train the CNN and the baselines on residual spreads, per source, variant and sample (DESIGN.md). 30 Nov 2026.
 
 The training loop is cnn_oos/train.train_cnn's (same settings, seed, early stopping), with one memory change:
 the channels (z, dz, dz^2) are computed per batch on the GPU instead of for the whole array (same values).

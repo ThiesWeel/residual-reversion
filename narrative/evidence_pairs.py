@@ -1,4 +1,4 @@
-"""E7's pair data figures: the data behind the pairs layer and the HMM, and one example per part (Claude).
+"""E7's pair data figures: the data behind the pairs layer and the HMM, and one example per part.
 
 Describes the data; fixes nothing. Prices come from your Yahoo DuckDB (public prices; allowed in the
 public notebooks), read through narrative/route/pairs_data.py; quality and composition tables from

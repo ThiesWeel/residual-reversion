@@ -1,6 +1,6 @@
 """Build the presentable HMM procedure notebook (notebooks/hmm_procedure/hmm_procedure.ipynb).
 
-Written by Claude (chat), 30 November 2026, replacing the first version (kept as hmm_procedure_v1.ipynb).
+Written 30 November 2026, replacing the first version (kept as hmm_procedure_v1.ipynb).
 The notebook is yours to edit; this script refuses to overwrite it unless --force is given.
   python narrative/route/make_hmm_presentation.py [--force]
 """
@@ -26,7 +26,7 @@ def code(t):
 md(r"""
 # Does a regime-switching model forecast pair spreads better than a single regime?
 
-*A step by step walk through of the HMM test, on one pair and then on all pairs. Built by Claude on 30 November 2026 from `narrative/route/make_hmm_presentation.py`; every number below is computed from the config in `narrative/route/hmm_config.yaml`.*
+*A step by step walk through of the HMM test, on one pair and then on all pairs. Built on 30 November 2026 from `narrative/route/make_hmm_presentation.py`; every number below is computed from the config in `narrative/route/hmm_config.yaml`.*
 
 **The question.** A pair spread (the log price of one stock minus a multiple of another) is the classic candidate for mean reversion. Real spreads do not behave the same all the time: calm periods, turbulent periods, and periods where the relation seems to break. A hidden Markov model (HMM) with several states should capture that better than a single model. Does it, out of sample, against fair baselines?
 

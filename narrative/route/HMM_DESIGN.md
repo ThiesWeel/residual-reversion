@@ -1,6 +1,6 @@
 # The regime model episode as a clean experiment: pre-registered design
 
-*Written by Claude on 2026-11-29, before any of the steps below was run. Your code is in `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026); it is imported or copied into `narrative/route/`, never changed. Once you approve this file it is frozen; later changes get a dated entry under "Changes after approval".*
+*Written on 2026-11-29, before any of the steps below was run. Your code is in `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026); it is imported or copied into `narrative/route/`, never changed. Once you approve this file it is frozen; later changes get a dated entry under "Changes after approval".*
 
 **Seen while reading the code for this design (not yet the Step 1 diagnosis):**
 * The stored HMM CRPS is negative in at least one fold (EQR/ESS fold 1: $-0.000689$). A CRPS cannot be negative. The mixture formula looks like the cause: it adds the per component CRPS, which already subtracts each component's own spread term, and then subtracts the full spread term again. Step 1 checks this.
@@ -75,7 +75,7 @@ Aggregates only: per pair numbers (lifts, test statistics), per fold aggregates 
 
 ## Changes after approval
 
-* 2026-11-29: approved by you ("run the queued work and the HMM rerun"), with Claude's proposals for the decisions: D-H1 a 21 day step for the clean rerun, plus a 63 day step on the three original pairs; D-H2 a 63 day local mean; D-H3 the HMM variance as coded for the main comparison, the corrected version next to it. Frozen from here.
+* 2026-11-29: approved by you ("run the queued work and the HMM rerun"), with the proposed decisions: D-H1 a 21 day step for the clean rerun, plus a 63 day step on the three original pairs; D-H2 a 63 day local mean; D-H3 the HMM variance as coded for the main comparison, the corrected version next to it. Frozen from here.
 * 2026-11-29, before any Step 2 result: robust criterion 3 (no sector supplies more than half the significant pairs) cannot be evaluated, because the 45 screened pairs carry no sector field. It is reported as not evaluable; criteria 1 and 2 are unchanged.
 * 2026-11-29, before any Step 2 result: the best AR(1) baseline per pair is chosen on the first half of that pair's folds and the comparison with it is evaluated on the second half only, so the choice does not use the days it is scored on.
 * 2026-11-29, your answers to Q3, before any Step 2 result (the 21 day run started earlier was stopped before any task finished, and its partial state is discarded):
@@ -85,7 +85,7 @@ Aggregates only: per pair numbers (lifts, test statistics), per fold aggregates 
 
 ## Rerun 3: split sample, after the look-ahead finding
 
-*Written by Claude on 30 November 2026, on your instructions of the same day, before the clean screen or any model in this rerun was run. Reason: the 44 pairs of Step 2 were chosen by a screen that used every test day (E7, part C), and the 295 candidates themselves came from a full period search (below).*
+*Written on 30 November 2026, on your instructions of the same day, before the clean screen or any model in this rerun was run. Reason: the 44 pairs of Step 2 were chosen by a screen that used every test day (E7, part C), and the 295 candidates themselves came from a full period search (below).*
 
 **R3-1. Candidates.** The 295 pair tables were made from `go_signals_summary.txt` (5 November 2025), written by `starting_dates_checker` in `Cointegration-Algorithm/models/hmm_datatset_builder.py`. That function kept a pair of tickers from the same industry dataset if, at any checked date from 2006 to 2024, their monthly correlation was at least 0.75 and the ADF and KPSS tests on their OLS residual passed in at least two of five windows (12 to 20 months). The list therefore used the whole period, test years included. Rerun 3 goes back to the list before it: **every pair of tickers within each of the 22 industry datasets** in `preprocessed_datasets` (its `tickers` column), alphabetical and without duplicates. Pairs that were added by hand outside an industry dataset (for example MCD/YUM, GOOG/GOOGL) are not candidates. Limitation: the tickers in each industry dataset were themselves chosen by hand in 2025 (well known names that still trade), which this rerun cannot undo.
 
@@ -117,7 +117,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 ## Rerun CRSP: the HMM on CRSP residual spreads
 
-*Recorded by Claude on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `narrative/route/HMM_CRSP.md`.*
+*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `narrative/route/HMM_CRSP.md`.*
 
 **RC-1. Data.**
 * **The spreads:** the CRSP residuals of the main pipeline (point in time top 25% universe, delisted stocks included, two stage rolling PCA with $k = 18$), cumulated within a stretch of consecutive days in the universe: $Y_t = \sum_{s \le t} \Delta Y_s$.

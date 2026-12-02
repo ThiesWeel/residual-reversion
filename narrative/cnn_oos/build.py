@@ -1,6 +1,6 @@
 """The CNN on an out-of-sample target: windows, inputs, targets, features and filters (DESIGN.md).
 
-Written by Claude. Series from your PoC functions (narrative/poc_lib.py, poc_drift_null.stock_series);
+Series from your PoC functions (narrative/poc_lib.py, poc_drift_null.stock_series);
 the sign flip null from poc_beyond_window.flipped. Every 126 day window every 5 days is split into days
 1 to 106 (input and fit) and days 107 to 126 (target).
 

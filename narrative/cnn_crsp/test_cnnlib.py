@@ -1,4 +1,4 @@
-"""Pieces of the CNN on residual spreads (Claude, 30 Nov 2026)."""
+"""Pieces of the CNN on residual spreads (30 Nov 2026)."""
 import sys
 from pathlib import Path
 

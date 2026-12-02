@@ -1,4 +1,4 @@
-"""Tests for the label checks 4b, 4c, 4d (written by Claude). Run: pytest narrative"""
+"""Tests for the label checks 4b, 4c, 4d. Run: pytest narrative"""
 import sys
 from pathlib import Path
 

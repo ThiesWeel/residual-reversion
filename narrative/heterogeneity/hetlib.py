@@ -1,6 +1,6 @@
 """Heterogeneity or no signal: the pieces (design: narrative/heterogeneity/DESIGN.md, approved 2026-11-29).
 
-Written by Claude, on your idea (research problem 3: "the scenarios were too varied to train on").
+Written on your idea (research problem 3: "the scenarios were too varied to train on").
 Your Bayesian GMM (Cointegration-Algorithm/models/break_detection.py, BayesianGMMRegimeDetector) is
 taken straight from the file with its defaults; nothing there is changed.
 

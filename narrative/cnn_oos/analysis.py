@@ -1,4 +1,4 @@
-"""How much of the CNN's predictability, and of the null's advantage, is trend strength? (Claude)
+"""How much of the CNN's predictability, and of the null's advantage, is trend strength?
 
 From the stored predictions and windows of a run only (no training, except a linear regression for Baseline 2
 without its trend feature). Per test window, trend strength on days 1 to 106: the absolute t-statistic of the

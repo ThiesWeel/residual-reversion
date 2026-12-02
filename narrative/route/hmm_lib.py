@@ -1,11 +1,11 @@
 """The regime model episode as a clean experiment: shared pieces (design: HMM_DESIGN.md).
 
-Written by Claude. The models are yours: Cointegration-Algorithm/scripts/hmm_level.py (16 April
+The models are yours: Cointegration-Algorithm/scripts/hmm_level.py (16 April
 2026). Its functions are taken straight from the file (by parsing it, so nothing of its module level
 code runs and the file is not changed): fit_hmm, predict_one_step, update_garch_one_step,
 compute_all_garch_variances, fit_garch, crps_gaussian, crps_gaussian_mixture and their helpers.
 
-Claude's additions:
+Additions:
   crps_mixture        the mixture CRPS in its standard closed form (the check of Step 1)
   fold_scores         one walk-forward fold, with the score of every test day for every model:
                       your HMM (predictive variance as coded, and corrected), your AR(1)+GARCH and

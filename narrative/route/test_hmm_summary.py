@@ -1,4 +1,4 @@
-"""Tests for narrative/route/hmm_summary.py (written by Claude)."""
+"""Tests for narrative/route/hmm_summary.py."""
 import sys
 from pathlib import Path
 

@@ -1,6 +1,6 @@
 # Heterogeneity or no signal: pre-registered design
 
-*Written by Claude on 2026-11-29, on your idea, before any of these tests was run. Nothing in this folder has been run yet. Once you approve this file, it is frozen: any later change gets a dated entry under "Changes after approval" with its reason, and the report lists every deviation.*
+*Written on 2026-11-29, on your idea, before any of these tests was run. Nothing in this folder has been run yet. Once you approve this file, it is frozen: any later change gets a dated entry under "Changes after approval" with its reason, and the report lists every deviation.*
 
 ## 1. The question and the four explanations
 

@@ -1,6 +1,6 @@
 """Shared pieces for the checks on your proof of concept (PoC), Desktop/Never give up/never_give_up.
 
-Written by Claude. Your PoC code is used, not rewritten: load_poc_defs takes functions and classes
+Your PoC code is used, not rewritten: load_poc_defs takes functions and classes
 straight from your files (by parsing them, so that importing your scripts does not run their
 logging setup, which would overwrite your log files). Used from your PoC:
   build_ff_portfolio_windows.py  load_rf, load_ff_portfolio_csv, build_log_index,
@@ -8,7 +8,7 @@ logging setup, which would overwrite your log files). Used from your PoC:
   train_phase3_C.py              Phase3CNN, Phase3Dataset (input channels), the split constants
 The weights are your models/best_model_phase3_C.pt.
 
-Claude's additions (all checked against your functions in narrative/test_poc.py):
+Additions (all checked against your functions in narrative/test_poc.py):
   diagnostics        compute_window_diagnostics for many windows at once (same numbers)
   beyond             OU against the random walk on the H days after each window, parameters frozen
   honest_label       the label fitted on the first part of a window, scored on the rest (4f)

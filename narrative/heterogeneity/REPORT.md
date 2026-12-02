@@ -1,6 +1,6 @@
 # Heterogeneity or no signal: report
 
-*Written by Claude, 2026-11-29, on the design approved the same day (`DESIGN.md`, with its "Changes after approval" log). Results files in `results/narrative/heterogeneity/`. The figures are in `notebooks/evidence/E6_heterogeneity.ipynb`.*
+*Written 2026-11-29, on the design approved the same day (`DESIGN.md`, with its "Changes after approval" log). Results files in `results/narrative/heterogeneity/`. The figures are in `notebooks/evidence/E6_heterogeneity.ipynb`.*
 
 ## Scope
 

@@ -2,7 +2,7 @@
 
   python environment/e6_models.py pca18 [pca18_null ...] [--detrend local|joint --d2 a|b]
 
---detrend and --d2 (added by Claude for the narrative reruns) add the tag suffix of the detrended
+--detrend and --d2 (added for the narrative reruns) add the tag suffix of the detrended
 run of e2_episodes.py, e.g. pca18_d1c_d2a. Default: no suffix, as before.
 
 For each rows_<tag>.parquet: univariate AUC of each |z| on train, then nested logistic models

@@ -1,4 +1,4 @@
-"""Shared figure style for the narrative figures (Claude). Colors from the validated reference
+"""Shared figure style for the narrative figures. Colors from the validated reference
 palette of the chart guidelines: slot 1 blue for real data, slot 2 orange for the null, slot 3 aqua
 for a third series; text in text inks, recessive grid, thin lines."""
 import sys

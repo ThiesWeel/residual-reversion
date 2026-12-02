@@ -1,6 +1,6 @@
 """Did the pairs ML layer learn more than a one day reversal?
 
-Written by Claude. The layer it checks is yours: Cointegration-Algorithm/scripts/run_models_all_pairs.py
+The layer it checks is yours: Cointegration-Algorithm/scripts/run_models_all_pairs.py
 (April 2026), walk-forward LightGBM and logistic regression on the direction of the next day's
 spread return, 16 pairs, training windows of 252 and 504 days, 21 day test folds.
 

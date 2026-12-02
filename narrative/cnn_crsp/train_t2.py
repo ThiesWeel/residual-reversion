@@ -1,4 +1,4 @@
-"""Target 2 (DESIGN.md, "Target 2"), step 2: train the volatility aware CNN on CRSP for one sample. Claude, 1 Dec 2026.
+"""Target 2 (DESIGN.md, "Target 2"), step 2: train the volatility aware CNN on CRSP for one sample. 1 Dec 2026.
 
   python narrative/cnn_crsp/train_t2.py SAMPLE        SAMPLE: real | sign_flip
 Training and validation windows: jump filter and half life screen (all stored windows). Target clipped to the

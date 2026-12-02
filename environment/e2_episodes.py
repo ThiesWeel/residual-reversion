@@ -6,7 +6,7 @@ method: pca18, pca6, pca50 (cached residuals) or market (60 day beta on the CRSP
 --null flips the sign of every residual at random (DEFINITION.md, Null).
 --detrend local|joint uses the detrended OU fit of narrative/detrend.py (D1 (c) or (a)), with --d2 a|b
 (trend not carried forward, or carried forward); the tag gets the suffix _d1c_d2a etc. Default: no
-detrending, as before. The flag was added by Claude for the narrative reruns.
+detrending, as before. The flag was added for the narrative reruns.
 Writes outputs/crsp/environment/rows_<tag>.parquet and episodes_<tag>.parquet. Per stock, so private.
 """
 import argparse

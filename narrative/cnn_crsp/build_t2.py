@@ -1,4 +1,4 @@
-"""Target 2 (DESIGN.md, "Target 2"), step 2: build the CRSP windows for one sample. Claude, 1 December 2026.
+"""Target 2 (DESIGN.md, "Target 2"), step 2: build the CRSP windows for one sample. 1 December 2026.
 
   python narrative/cnn_crsp/build_t2.py SAMPLE        SAMPLE: real | sign_flip
 Windows every 20 days, H = 10 (fit days 1 to 116), no detrending, the 8 sigma_pre jump filter and the half life

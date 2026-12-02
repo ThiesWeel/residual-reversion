@@ -1,6 +1,6 @@
 """Q6: why is OU's pooled skill on CRSP worse than under the sign flip null?
 
-Written by Claude. Uses the e8 statistics (power_check.diagnostics) on the e8 subsample of 1,600
+Uses the e8 statistics (power_check.diagnostics) on the e8 subsample of 1,600
 stocks, the pipeline's residuals (PCA k = 18), eligible stock days only, 1999 to 2025.
 
   (a) autocorrelation of daily residual returns at lags 1 to 5, pooled over stock days and by

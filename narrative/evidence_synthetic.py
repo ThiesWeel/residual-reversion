@@ -1,5 +1,5 @@
 """E0's figures: the synthetic market, recovery of the residual, planted signal in and out, the nulls,
-and power (Claude). Synthetic data only.
+and power. Synthetic data only.
 
 The light figures (decomposition, nulls) are computed here when the notebook runs; the pipeline runs
 come from narrative/e0_synthetic.py (results/narrative/e0_recovery.csv, e0_vr.csv) and the power

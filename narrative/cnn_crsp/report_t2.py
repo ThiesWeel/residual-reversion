@@ -1,4 +1,4 @@
-"""Target 2 (DESIGN.md, "Target 2"), step 2: evaluate the CRSP trainings. Claude, 1 December 2026.
+"""Target 2 (DESIGN.md, "Target 2"), step 2: evaluate the CRSP trainings. 1 December 2026.
 
   python narrative/cnn_crsp/report_t2.py
 Reads outputs/narrative/cnn_crsp/v2/t2_pred_{real,sign_flip}.parquet (private). Writes aggregates only:

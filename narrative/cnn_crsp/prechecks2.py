@@ -1,4 +1,4 @@
-"""Prechecks 3 to 5 of the second CNN design (DESIGN.md) and PRECHECKS.md. Written by Claude, 1 December 2026.
+"""Prechecks 3 to 5 of the second CNN design (DESIGN.md) and PRECHECKS.md. Written 1 December 2026.
 
   python narrative/cnn_crsp/prechecks2.py shuffled | smoke | pos_a | pos_b | pytest | write
 Each check writes results/narrative/cnn_crsp/v2/prechecks/<check>.json (aggregates only); `write` composes
@@ -201,7 +201,7 @@ def write():
     allpass = len(ok) == 5 and all(ok.values())
     f = lambda x: f"{x:+.3f}"
     L = ["# CNN on CRSP, second design: prechecks", "",
-         f"*Written by `prechecks2.py write` (Claude), {time.strftime('%d %B %Y %H:%M')}, before any full CNN training. "
+         f"*Written by `prechecks2.py write`, {time.strftime('%d %B %Y %H:%M')}, before any full CNN training. "
          "Criteria fixed in `DESIGN.md` (Prechecks). Results: `results/narrative/cnn_crsp/v2/prechecks/*.json`.*", "",
          f"**Overall: {'all prechecks pass; the CNN run goes ahead.' if allpass else 'NOT all prechecks pass; the CNN run is skipped.'}**", "",
          "| Precheck | Result | Passes |", "|---|---|---|"]

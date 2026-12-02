@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 2 reruns for the narrative (written by Claude). Appends each command and its run time to
+# Phase 2 reruns for the narrative. Appends each command and its run time to
 # narrative/RUNS.md. Run from residual-reversion/:  bash narrative/reruns.sh
 set -u
 cd "$(dirname "$0")/.."

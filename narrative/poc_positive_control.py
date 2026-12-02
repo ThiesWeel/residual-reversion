@@ -1,6 +1,6 @@
 """4d: positive control for the beyond-window check. Can it see reversion where there is some?
 
-Written by Claude, on your PoC. Windows are simulated from an AR(1) level with known phi (0.80,
+Written on your PoC. Windows are simulated from an AR(1) level with known phi (0.80,
 0.90, 0.95, 0.98, and 1.0, the random walk), 126 days plus H = 21 days after, with the daily noise
 scale and the drift of your Fama-French portfolio log indices (medians over the portfolios). Each
 goes through exactly the measurement of narrative/poc_beyond_window.py: your detrend and AR(1) fit

@@ -1,6 +1,6 @@
 """Q5: a drift preserving null for the PoC, and the trend test (T3) on the PoC's own windows.
 
-Written by Claude, on your PoC and your hypothesis: detrending was needed there because the
+Written on your PoC and your hypothesis: detrending was needed there because the
 Fama-French portfolios are excess returns, not residuals, and carry the equity premium, while on
 the CRSP PCA residuals it is not needed.
 

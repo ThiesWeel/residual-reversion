@@ -1,4 +1,4 @@
-"""The pair data behind E7's pairs layer and HMM parts: description and quality checks (Claude).
+"""The pair data behind E7's pairs layer and HMM parts: description and quality checks.
 
 Describes the data; changes nothing. Source: your Yahoo Finance DuckDB
 Cointegration-Algorithm/duckdb_database/market_data.ddb, one table per pair

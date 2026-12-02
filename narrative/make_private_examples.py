@@ -1,4 +1,4 @@
-"""The private evidence notebooks: real CRSP stock examples, one per evidence notebook (Claude).
+"""The private evidence notebooks: real CRSP stock examples, one per evidence notebook.
 
 notebooks/private/ is gitignored: these notebooks show real stocks' residual spreads, which may not be
 published (CRSP licence). Each matches the "What is being tested" part of its public notebook, where
@@ -128,7 +128,7 @@ CAPTIONS = {
 
 
 def build(nb_id: str) -> Path:
-    head = (f"# Private examples for {nb_id} (real CRSP stocks; not for publication)\n\n*Written by Claude. Gitignored "
+    head = (f"# Private examples for {nb_id} (real CRSP stocks; not for publication)\n\n*Gitignored "
             "(`notebooks/private/`). The public notebook shows the same plots on synthetic, CRSP-like series.*")
     cells = [nbformat.v4.new_markdown_cell(head), nbformat.v4.new_code_cell(SETUP), nbformat.v4.new_code_cell(BODIES[nb_id]), nbformat.v4.new_markdown_cell(CAPTIONS[nb_id])]
     nb = nbformat.v4.new_notebook(cells=cells)

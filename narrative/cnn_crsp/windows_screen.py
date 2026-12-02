@@ -1,5 +1,5 @@
 """Which spread windows would a desk consider for an OU trade, and among those, how should the trend be handled?
-Computations for make_windows_notebook.py (Claude, 1 December 2026). No model, no training.
+Computations for make_windows_notebook.py (1 December 2026). No model, no training.
 
 Windows: 126 days every 10 days from each stretch's first day, ending by 2018-12-31, train and validation stocks
 only. For a horizon H the fit uses days 1 to 126 - H, the target (CRPS skill of the one step OU forecast over the

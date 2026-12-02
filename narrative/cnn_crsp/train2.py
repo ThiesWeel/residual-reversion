@@ -1,4 +1,4 @@
-"""Train the CNN and the baselines of the second design (DESIGN.md) for one run and sample. Claude, 1 Dec 2026.
+"""Train the CNN and the baselines of the second design (DESIGN.md) for one run and sample. 1 Dec 2026.
 
   python narrative/cnn_crsp/train2.py RUN SAMPLE [--frac F] [--epochs E] [--shuffle] [--tag T]
 RUN: r1 (H 5, volatility aware; primary), r2 (H 5, shape only), r3 (H 5, without market), r4 (H 5, plus context),

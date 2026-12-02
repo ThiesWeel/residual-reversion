@@ -1,4 +1,4 @@
-"""Tests for narrative/route/hmm_lib.py (written by Claude). Run: pytest narrative"""
+"""Tests for narrative/route/hmm_lib.py. Run: pytest narrative"""
 import sys
 from pathlib import Path
 

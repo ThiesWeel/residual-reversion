@@ -1,4 +1,4 @@
-"""Build the windows of the second CNN design (DESIGN.md) for one sample and horizon. Written by Claude, 1 Dec 2026.
+"""Build the windows of the second CNN design (DESIGN.md) for one sample and horizon. Written 1 Dec 2026.
 
   python narrative/cnn_crsp/build2.py SAMPLE H        SAMPLE: real | sign_flip; H: 5 | 10
 Writes to outputs/narrative/cnn_crsp/v2/ (private, CRSP derived):

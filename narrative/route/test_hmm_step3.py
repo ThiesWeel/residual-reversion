@@ -1,4 +1,4 @@
-"""Tests of the Student t AR(1)+GARCH baseline of Rerun 3 (Claude)."""
+"""Tests of the Student t AR(1)+GARCH baseline of Rerun 3."""
 import sys
 from pathlib import Path
 

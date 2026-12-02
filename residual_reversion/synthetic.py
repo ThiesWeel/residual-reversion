@@ -87,7 +87,7 @@ def simulate_market_regime(T: int = 1500, N: int = 300, n_industries: int = 10, 
                            stress_share: float = 0.15, stress_len: float = 60.0,
                            garch_alpha: float = 0.06, garch_beta: float = 0.91, stress_var: float = 2.0,
                            idio_vol: float = 0.015, seed: int = 0) -> RegimeMarket:
-    """simulate_market with a market wide calm/stress regime in the idiosyncratic part (Claude, 30 Nov 2026).
+    """simulate_market with a market wide calm/stress regime in the idiosyncratic part (30 Nov 2026).
 
     Factors and loadings are those of simulate_market(ou_share=0, same seed); only u is replaced:
       * stress is a two state Markov chain with stationary share stress_share and mean stress spell

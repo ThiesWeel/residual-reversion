@@ -1,6 +1,6 @@
 """4f: an honest label. Does a label scored out of sample inside the window predict the window's future better?
 
-Written by Claude, on your PoC. For each Fama-French portfolio window, the PoC detrend and AR(1)
+Written on your PoC. For each Fama-French portfolio window, the PoC detrend and AR(1)
 fit use the first 100 of the 126 days; the one step forecasts on the remaining 26 days are scored
 with your label formula (poc_lib.honest_label). This label is out of sample inside the window,
 so it cannot be raised by fitting the noise of the days it scores.

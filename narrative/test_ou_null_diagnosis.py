@@ -1,4 +1,4 @@
-"""Tests for narrative/ou_null_diagnosis.py (written by Claude)."""
+"""Tests for narrative/ou_null_diagnosis.py."""
 import sys
 from pathlib import Path
 

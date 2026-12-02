@@ -1,5 +1,5 @@
 """Aggregate statistics of the CRSP residuals, so public notebooks can show synthetic series that look
-like them (written by Claude). Only cross sectional quantiles are written, no per stock values.
+like them. Only cross sectional quantiles are written, no per stock values.
   python narrative/crsp_residual_stats.py   ->  results/narrative/crsp_residual_stats.csv
 """
 from pathlib import Path

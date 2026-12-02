@@ -1,6 +1,6 @@
 """The CNN on an out-of-sample target: test metrics with month bootstrap intervals, and the decision rule.
 
-Written by Claude (DESIGN.md). Per variant, model and sample, on the test windows: Spearman rank
+Follows DESIGN.md. Per variant, model and sample, on the test windows: Spearman rank
 correlation and R^2 of the prediction with the primary target, AUC for target > 0, and the rank
 correlation with the secondary (CRPS) target. 90% intervals from 2,000 bootstrap draws of the calendar
 months of the windows' first target day; real and null use the same draws of months. The rule: the CNN

@@ -1,6 +1,6 @@
 """Rerun 3, the clean screen: candidates, eligibility, screen on 2006 to 2014, drops (HMM_DESIGN.md R3-1 to R3-5).
 
-Written by Claude. Your screen's functions are taken unchanged from
+Your screen's functions are taken unchanged from
 Cointegration-Algorithm/scripts/cointegration_screen.py (parsed, so its module code does not run).
 Prices from the per ticker tables of your Yahoo DuckDB; nothing is written there.
 

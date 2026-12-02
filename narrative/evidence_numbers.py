@@ -1,6 +1,6 @@
 """Every number quoted in the text of the evidence notebooks, computed from results files.
 
-Written by Claude. numbers(nb) returns {name: formatted string}. The notebooks render their text
+numbers(nb) returns {name: formatted string}. The notebooks render their text
 through these values, and narrative/test_evidence_numbers.py recomputes them from the files and
 checks that each one appears in the executed notebook's output, so no number is typed by hand.
 A notebook whose inputs are missing gets only the numbers whose files exist.

@@ -1,4 +1,4 @@
-"""Load, compare and save HMM configs (hmm_config.yaml). Written by Claude.
+"""Load, compare and save HMM configs (hmm_config.yaml).
 
 A config file maps each setting to {value, does, original, chosen_by}. load() returns the values (a flat
 dict: cfg["states"] = [...]) and the comments; diff() compares values with Rerun 3's

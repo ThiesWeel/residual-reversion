@@ -1,7 +1,7 @@
 """Is "OU worse than the null" a property of one residualization? Pooled OU skill, real against the
 sign flip null, for every residualization with a cached panel.
 
-Written by Claude. e8 subsample (1,600 stocks), eligible stock days, W = 60, H = 5, with and without
+e8 subsample (1,600 stocks), eligible stock days, W = 60, H = 5, with and without
 detrending, 3 sign flip draws. Methods: PCA with k = 6, 18 (chosen), 50 (the pipeline's cached
 residuals) and the 60 day market beta residual (as in environment/e2_episodes.py). A sector
 residualization has no cached panel and is not included.

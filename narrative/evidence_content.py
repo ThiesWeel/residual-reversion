@@ -1,4 +1,4 @@
-"""Content of the evidence notebooks E1 to E7 (Claude), in the structure of the overnight brief.
+"""Content of the evidence notebooks E1 to E7, in the structure of the overnight brief.
 
 Text with result numbers is rendered through say() from narrative/evidence_numbers.py: the {name}
 fields are filled from results files when the notebook runs. Plain markdown holds no result numbers,
@@ -179,7 +179,7 @@ A window is "admissible" if the label exceeds 0.03.
                    "short-lag autocorrelation; testable with the drift preserving null and a block sign flip); the CNN was not "
                    "applied to CRSP residuals.",
     "who": "The PoC (windows, label, CNN, training) is yours, built with an AI assistant (counts as yours). The checks "
-           "(`narrative/poc_*.py`) are Claude's, on your PoC; they call your functions unchanged.",
+           "(`narrative/poc_*.py`) run on your PoC; they call your functions unchanged.",
     "status": "**Changes.** §5 and §10 row D hold, sharper. §6: \"label on the detrended window, network on the raw window\" moves "
               "from safeguard to limitation (not a separation).",
     "appendix": "display(pd.read_csv(ef.NAR / 'poc_q5_summary.csv').round(4))",
@@ -218,7 +218,7 @@ NOTEBOOKS["E2"] = {
          "why": "most windows may not be OU-like at all; skill could exist on those that are.",
          "fig": "ef.e2_gated", "caption": "Compare blue and orange on the right panel: gating does not lift real above null.",
          "say": "*Evidence:* windows passing a Dickey Fuller test (a standard test of whether the window's level is stationary, at 5%): {adf_pass_real} real, {adf_pass_null} null; skill on them {adf_skill_real} "
-                "against {adf_skill_null}. *Verdict: ruled out.* (Q7 as Claude read it; that message did not arrive.)"},
+                "against {adf_skill_null}. *Verdict: ruled out.* (Q7 as read from the brief; that message did not arrive.)"},
         {"name": "The residualization was bad", "why": "with too few or too many factors, the residual may not be the stock's own move.",
          "fig": "ef.e2_methods", "caption": "Blue (real) never sits clearly above orange (null) for any residualization.",
          "say": "*Evidence:* real minus null from {method_gap_min} to {method_gap_max} over PCA $k$ = 6, 18, 50 and a market beta residual. "
@@ -237,8 +237,7 @@ NOTEBOOKS["E2"] = {
     "limitations": "Daily large caps; linear OU; the persistence statistic has no power; episodic skill is nearly undetectable "
                    "through the pipeline; the slow component behind the long window gap is not identified; sector residualizations "
                    "were not covered.",
-    "who": "The CRSP pipeline, the residualizations and the skill diagnostics are Claude's (several on your idea); the checks in "
-           "`narrative/` are Claude's.",
+    "who": "Several parts of the CRSP pipeline, the residualizations and the skill diagnostics were your ideas.",
     "status": "**Changes.** §1 obstacle 2: \"the same as the null\" becomes \"not better anywhere, worse at long windows\"; \"no per "
               "stock state\" becomes a limitation (no power for persistence or episodes).",
     "appendix": "display(pd.read_csv(ef.NAR / 'q6_null_grid.csv').round(4))",
@@ -287,7 +286,7 @@ NOTEBOOKS["E3"] = {
     "verdict": "**Verdict.** Within this scope, no rule picks $k$, defensible methods disagree per stock (median rank correlation of "
                "$\\phi$ {rank_median}), and the disagreement is as large on the null and does not grow after stress.",
     "limitations": "Sixteen residualizations from one family of ideas; no ground truth on real data; $k$ per period not tried.",
-    "who": "The residualizations, counting rules and agreement measures are Claude's, on your idea.",
+    "who": "The residualizations, counting rules and agreement measures follow your idea.",
     "status": "**Holds, narrowed.** §1 layer 1, §2 item 2, §10 \"Now\"; \"even one method shifts over time\" is not shown to depend on stress.",
     "appendix": "display(pd.read_csv(ef.NAR / 'resid_r0_summary.csv'))",
 }
@@ -335,7 +334,7 @@ NOTEBOOKS["E4"] = {
     "verdict": "**Verdict.** Within this scope, detrending changes $\\phi$ more than switching residualization; it was needed on your "
                "portfolio data (drift) and is not needed on the CRSP PCA residuals, where windows trend less than noise ({t3_60}).",
     "limitations": "\"No drift\" cannot be told from \"drift masked by reversion\"; the right detrending is not identified; slowly changing drift is untested.",
-    "who": "The detrended fit and the trend tests are Claude's, on your idea; the PoC data and its detrending are yours.",
+    "who": "The detrended fit and the trend tests follow your idea; the PoC data and its detrending are yours.",
     "status": "**Changes.** §1 layer 2, §6 first bullet, §8: \"almost always needed\" holds for your PoC portfolios, not the CRSP residuals.",
     "appendix": "display(pd.read_csv(ef.NAR / 'trend_t3_crsp.csv').round(4))",
 }
@@ -376,7 +375,7 @@ NOTEBOOKS["E5"] = {
     "verdict": "**Verdict.** Within this scope, the operating conditions add as much on the null as on real data: no warning signal "
                "specific to real reversion ({gain_real}% against {gain_null}%).",
     "limitations": "One formulation of the idea; no positive control for this design; after detrending episodes are relative.",
-    "who": "The idea is yours; the implementation in `environment/` is Claude's, on your idea.",
+    "who": "The idea is yours; the implementation is in `environment/`.",
     "status": "**Holds**, with a new limitation (episodes are relative after detrending).",
     "appendix": "display(pd.read_csv(ef.NAR / 'env_episodes_summary.csv'))",
 }
@@ -418,7 +417,7 @@ NOTEBOOKS["E6"] = {
     "verdict": "**Verdict: no signal in any group on CRSP**, within the size bound (a per group $R^2$ of about {h6_r2_d1}). On your "
                "pairs, a weak global relation ($R^2$ {pairs_p7_real}), not heterogeneity.",
     "limitations": "The control ran on a smaller market; smaller group effects are not excluded; on the pairs the null keeps the features fixed.",
-    "who": "Design and tests are Claude's on your idea, approved before the run; your GMM is used unchanged.",
+    "who": "Design and tests follow your idea and were approved before the run; your GMM is used unchanged.",
     "status": "**Holds, narrowed.** §1 \"My path\", §2, §10 \"Now\".",
     "appendix": "display(pd.read_csv(ef.NAR / 'heterogeneity' / 'crsp_primary_endpoints.csv').round(4))",
 }
@@ -435,7 +434,7 @@ NOTEBOOKS["E7"] = {
     "question": "Three earlier steps each looked promising on their own numbers: a cointegration screen, an ML layer on pairs, and a "
                 "regime switching model. Do they hold up against simple baselines?",
     "scope": "Your Cointegration-Algorithm data and results: Yahoo Finance prices (public), 2006 to 2024 (GOOG/GOOGL to March 2026). "
-             "Checks and the HMM rerun by Claude, November 2026.",
+             "Checks and the HMM rerun: November 2026.",
     "parts": [
         # ── Part A ──
         {"title": "Part A. The cointegration screen",
@@ -515,7 +514,7 @@ NOTEBOOKS["E7"] = {
                     "return, a one day reversal reaches {hedged_auc}."},
         # ── Part C ──
         {"title": "Part C. The regime model (HMM)",
-         "when": "Your HMM work: 10 April to early May 2026 (`hmm_level.py`, 16 April). Rerun by Claude on 29 and 30 November 2026 to the "
+         "when": "Your HMM work: 10 April to early May 2026 (`hmm_level.py`, 16 April). Rerun on 29 and 30 November 2026 to the "
                  "design fixed in advance in `narrative/route/HMM_DESIGN.md` (Step 2, on the 44 screened pairs), and again on 30 "
                  "November on pairs chosen without look-ahead (Rerun 3, the main result below).",
          "question": "Your 3-state level HMM beat a single regime AR(1)+GARCH model on three pairs. On a fixed set of pairs, against "
@@ -642,7 +641,7 @@ NOTEBOOKS["E7"] = {
                    "datasets were hand chosen in 2025 (well known names that still trade); Step 2's pairs were selected with "
                    "look-ahead (Rerun 3 repairs this, on 43 pairs and test years 2017 to 2024); a regime model with Student t states "
                    "was not tested; the original runs were repeated only for the HMM; the pairs layer was not retrained.",
-    "who": "All three steps, the data and the screen are yours; the HMM rerun, the checks and the data description are Claude's.",
+    "who": "All three steps, the data and the screen are yours; the HMM rerun, the checks and the data description came later, in November 2026.",
     "status": "**Changes** §10: the pairs ML layer gets its own row; row C changes from \"the fit did not hold consistently\" to \"a "
               "better density than Gaussian models, explained by heavy tails; no better point forecast\".",
     "appendix": "display(pd.read_csv(ef.NAR / 'pairs_reversal_check.csv').round(3))",
@@ -863,9 +862,8 @@ $$\text{VR}(q) = (1 - \pi) + \pi\, \frac{1 - b^q}{q\,(1 - b)}.$$
                    "universe. The recovery and VR checks use one market each, without repetition; the power at CRSP size was "
                    "computed on the true residual only, and through the pipeline only on a smaller market with 10 simulations per "
                    "level.",
-    "who": "The synthetic market, the pipeline and all checks are Claude's; the power check and the operating conditions design "
-           "were your ideas.",
-    "status": "**New.** It supports the size bounds in `STOP_REPORT_2.md` §1; nothing in narrative.md changes.",
+    "who": "The power check and the operating conditions design were your ideas.",
+    "status": "**New.** It supports the size bounds stated in the main README.",
     "appendix": "display(pd.read_csv(ef.NAR / 'e0_recovery.csv').round(3))\ndisplay(pd.read_csv(ef.NAR / 'e0_vr.csv').round(3))",
 }
 
@@ -931,8 +929,7 @@ CONTEXT = {
           "enough to train on (narrative.md §1, \"My path\"); its earliest form is the Bayesian GMM reliability attempt of "
           "November 2025. After E5 found nothing pooled, the open question was whether group effects cancel when pooled. This "
           "notebook runs a test designed and approved before the run (29 November 2026, H1 to H6) on CRSP and on your pairs. What "
-          "came next: this is the last check; the conclusions are collected in `narrative/STOP_REPORT_2.md` §7 and "
-          "`narrative/narrative_draft_v2.md`.",
+          "came next: this is the last check; the conclusions are collected in the main README (`../../README.md`).",
 }
 
 for _nb, _text in CONTEXT.items():
@@ -940,4 +937,4 @@ for _nb, _text in CONTEXT.items():
 for _a, _b in zip(READING_ORDER, READING_ORDER[1:] + [None]):
     NOTEBOOKS[_a]["next"] = (f"**Next:** [{NOTEBOOKS[_b]['title']}]({NOTEBOOKS[_b]['file']})" if _b else
                              "**End of the series.** The overview is in [README.md](README.md); the conclusions are in "
-                             "`narrative/STOP_REPORT_2.md` §7.")
+                             "the [main README](../../README.md).")

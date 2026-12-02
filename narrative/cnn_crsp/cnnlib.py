@@ -1,4 +1,4 @@
-"""Shared pieces of the CNN on CRSP residual spreads (DESIGN.md). Written by Claude, 30 November 2026.
+"""Shared pieces of the CNN on CRSP residual spreads (DESIGN.md). Written 30 November 2026.
 
 The window fit, target, input and baselines are imported from narrative/cnn_oos/build.py (run 1's constants),
 which is not changed. Private outputs (CRSP derived, per window): outputs/narrative/cnn_crsp/<source>/.

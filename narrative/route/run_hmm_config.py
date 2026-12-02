@@ -1,4 +1,4 @@
-"""The HMM rerun driven by a config file (hmm_config.yaml format). Written by Claude.
+"""The HMM rerun driven by a config file (hmm_config.yaml format).
 
 Every setting comes from the config: the clean screen (clean_screen.apply_config), the spreads, the
 walk-forward, the HMM (hmm_general.py, a port of your hmm_level.py that reproduces it exactly with the

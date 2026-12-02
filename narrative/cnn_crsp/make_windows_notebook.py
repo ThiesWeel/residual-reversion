@@ -1,5 +1,5 @@
 """Builds notebooks/private/cnn_crsp_windows.ipynb around one question: which spread windows would a desk consider
-for an OU trade, and among those, how should the trend be handled? No CNN, no training. Written by Claude,
+for an OU trade, and among those, how should the trend be handled? No CNN, no training. Written
 1 December 2026, on Thies's instructions of that day (the first version, of 30 November, is make_windows_notebook_v1.py).
 
 Per stock CRSP spreads, so the notebook goes to notebooks/private/ (gitignored); PNG and CSV copies of its figures
@@ -21,7 +21,7 @@ OUT = ROOT / "notebooks" / "private"
 
 HEAD = """# Which spread windows would a desk consider for an OU trade, and among those, how should the trend be handled?
 
-*Built by `narrative/cnn_crsp/make_windows_notebook.py` (Claude, 1 December 2026). No CNN, no training: only the window fit and the target formula. Per stock CRSP residual spreads, so this notebook stays in `notebooks/private/` (CRSP licence).*
+*Built by `narrative/cnn_crsp/make_windows_notebook.py` (1 December 2026). No CNN, no training: only the window fit and the target formula. Per stock CRSP residual spreads, so this notebook stays in `notebooks/private/` (CRSP licence).*
 
 **Data.** The primary residuals: point in time universe (top 25% by market cap at the previous close), two stage rolling PCA with $k = 18$. The spread $Y_{i,t} = \\sum_{s \\le t} \\Delta Y_{i,s}$ restarts at 0 in each stretch of consecutive days with a residual.
 
@@ -234,7 +234,7 @@ S5 = """cand = ws.candidates(summ, diff, df); cand.to_csv(FIGS / "candidates.csv
 cand"""
 
 TEXT = {
-    "grids": """**What each screen lets through** (written by Claude after the run, from the grids and the table above; real, None fit, $H = 5$).
+    "grids": """**What each screen lets through** (after the run, from the grids and the table above; real, None fit, $H = 5$).
 
 * **No screen** and **half life at least 1 day** are the same set (1 of 219,703 windows fails the floor): mostly slow, wandering or trending spreads with long excursions from the mean (median half life 16.8 days, median $|t_b|$ 9.0, 71% of windows with $|t_b| > 5$).
 * **A&L** still lets through mostly trending windows (median half life 11.1 days, $|t_b|$ 6.1, 58% above 5).
@@ -242,7 +242,7 @@ TEXT = {
 * **Half life under 5 days:** choppy spreads that cross their mean often (4.1 days, $|t_b|$ 3.1, 27%).
 * **No screen selects jump driven windows:** under every screen the median largest fit day move is 3.8 to 3.9 $\sigma_{\text{pre}}$, about 47% of windows have a move above 4 $\sigma_{\text{pre}}$, and the sd of the moves is about 0.9 $\sigma_{\text{pre}}$.
 * **The null's passing windows look the same** by these measures (median $|t_b|$ 9.7, 6.1, 4.2, 2.9), but fewer of them pass: 54.5% against 60.0% for A&L, 3.6% against 4.6% for the 5 day screen.""",
-    "says": """*Written by Claude after the run. $H = 5$ unless stated; "mean" is the winsorized mean CRPS skill; intervals 90%.*
+    "says": """*Written after the run. $H = 5$ unless stated; "mean" is the winsorized mean CRPS skill; intervals 90%.*
 
 * **Does the screen raise the target above the null?** The gap to the null widens as the screen tightens, but the target itself falls. Real minus null (None): $+0.0006$ ($+0.0001$, $+0.0010$) with no screen, $+0.0023$ ($+0.0015$, $+0.0030$) under A&L, $+0.0039$ ($+0.0024$, $+0.0054$) at half life under 10 days, $+0.0022$ ($-0.0022$, $+0.0067$) at under 5 days; at $H = 10$: $+0.0006$, $+0.0028$, $+0.0041$, $+0.0056$ ($+0.0016$, $+0.0096$). The real mean itself: $-0.021$, $-0.031$, $-0.044$, $-0.070$; the share above 0: 52.8%, 53.2%, 52.3%, 49.3%. In every screened set OU still loses to the random walk on average; the null loses more.
 * **Within the screened windows, does any detrending option beat None?** Not in the target itself (common screen): V1 is about 0.03 lower at every screen ($-0.062$ against $-0.031$ under A&L, $-0.099$ against $-0.070$ at 5 days); V3 is within 0.003 of None. Against the null, V3 gains in the share above 0 (common screen: $+2.1$, $+2.3$, $+2.2$ points under A&L, 10 and 5 days, against None's $+1.2$, $+1.4$, $+0.7$) but not in the mean ($+0.0024$, $+0.0021$, $-0.0001$). Screened by its own fit, V3's mean gap is the largest: $+0.0029$, $+0.0035$, $+0.0076$ ($+0.0028$, $+0.0123$).

@@ -1,4 +1,4 @@
-"""Generate and execute the evidence notebooks (notebooks/evidence/E0 to E7). Written by Claude.
+"""Generate and execute the evidence notebooks (notebooks/evidence/E0 to E7).
 
 Structure of every notebook (your overnight brief, and the 30 November rework):
   the question; where this sits in the project (when, what came before, what was believed and on

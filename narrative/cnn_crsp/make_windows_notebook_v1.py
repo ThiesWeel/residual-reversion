@@ -1,5 +1,5 @@
 """(v1, kept for the record; superseded by make_windows_notebook.py on 1 Dec 2026) Builds notebooks/private/cnn_crsp_windows_v1.ipynb: what the CRSP windows look like under each detrending option,
-before any CNN training (no model). Written by Claude, 30 November 2026, on Thies's instructions of that day.
+before any CNN training (no model). Written 30 November 2026, on Thies's instructions of that day.
 
 Per stock CRSP spreads, so the notebook goes to notebooks/private/ (gitignored), with PNG copies of its figures in
 notebooks/private/cnn_crsp_windows_files/. The residual file is read once; only the 206 stocks used are kept.
@@ -21,7 +21,7 @@ OUT = ROOT / "notebooks" / "private"
 
 HEAD = """# The CRSP windows under each detrending option (private)
 
-*Built by `narrative/cnn_crsp/make_windows_notebook.py` (Claude, 30 November 2026). Before any CNN training on CRSP: no model is trained or evaluated here. Per stock CRSP residual spreads, so this notebook stays in `notebooks/private/` (CRSP licence).*
+*Built by `narrative/cnn_crsp/make_windows_notebook.py` (30 November 2026). Before any CNN training on CRSP: no model is trained or evaluated here. Per stock CRSP residual spreads, so this notebook stays in `notebooks/private/` (CRSP licence).*
 
 **Data.** The primary residuals: point in time universe (top 25% by market cap at the previous close), two stage rolling PCA with $k = 18$ (`outputs/crsp/residuals_daily_k18.pkl`). The spread is $Y_{i,t} = \\sum_{s \\le t} \\Delta Y_{i,s}$; in the windows it restarts at 0 in each stretch of consecutive days with a residual (as `cnnlib`).
 
@@ -274,11 +274,11 @@ CHOICE_MD = """## 7. What this says about the choice
 {choice}"""
 
 TEXT = {
-    "inputs": """**What the two windows look like** (written by Claude after the run, from the figure above).
+    "inputs": """**What the two windows look like** (after the run, from the figure above).
 
 * **Old, shape only:** the calm and the volatile window look alike. Both $z$ series stay within about $\pm 2$ to $\pm 4$, and the volatile window differs only by one large jump (day 95). Its daily moves are about 30 times the calm window's (904 bp against 29 bp), and none of that is visible after z-scoring.
 * **Volatility aware:** the volatile window looks clearly different. $(Y - \bar Y)/\sigma_{\text{pre}}$ spans about $-38$ to $+18$ against about $\pm 4$ for the calm one, and $\Delta Y/\sigma_{\text{pre}}$ reaches $-41$. The market wide volatility ratio sits near 1 in the calm window (2017) and rises to about 2.2 in the volatile one (autumn 2008).""",
-    "choice": """*Written by Claude after the run; aggregates over 183 of the 204 stocks (21 have no window ending by 2018), 62,740 windows per sample and horizon.*
+    "choice": """*Written after the run; aggregates over 183 of the 204 stocks (21 have no window ending by 2018), 62,740 windows per sample and horizon.*
 
 * **The target is below 0 on average under every option, real and null alike.** The mean CRPS skill (winsorized) is about $-0.02$ for None and V3 and about $-0.06$ for V1 and V2 at $H = 5$ ($-0.03$ and $-0.08$ at $H = 10$); about half the windows have a target above 0. Out of window, the one step OU forecast loses to the random walk on average.
 * **Which option gives a target that differs from the null at all.** Only **V3**, on all three statistics and at both horizons, and only by a little: at $H = 5$ real minus null is $+0.0016$ in mean CRPS skill (90% interval $0.0006$ to $0.0026$), $+1.4$ points in the share above 0 ($0.8$ to $2.0$), and $+1.0$ point in the share where OU beats the random walk on MAE ($0.3$ to $1.6$); about the same at $H = 10$. **None** differs only in the share above 0 ($+1.1$ points at $H = 5$, $+1.0$ at $H = 10$), not in the mean or in MAE. **V1** does not differ on any statistic. **V2** keeps too few windows to tell (intervals of $\pm 2$ to $3$ points), and its MAE share is lower on real than on null.

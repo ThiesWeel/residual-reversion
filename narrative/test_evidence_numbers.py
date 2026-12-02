@@ -1,4 +1,4 @@
-"""Every number in the evidence notebooks' text comes from a results file (written by Claude).
+"""Every number in the evidence notebooks' text comes from a results file.
 
 For each executed notebook in notebooks/evidence/: the {name} fields its say() calls use are
 recomputed from the results files (narrative/evidence_numbers.py) and must appear in the

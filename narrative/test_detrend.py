@@ -1,4 +1,4 @@
-"""Tests for narrative/detrend.py (written by Claude). Run: pytest narrative
+"""Tests for narrative/detrend.py. Run: pytest narrative
 
 1. Without a trend, the new code reproduces dependence.window_ou and envlib.ou_errors exactly.
 2. The rolling fit equals the direct window fit, and both equal a plain least squares solve.

@@ -1,4 +1,4 @@
-# The HMM procedure, every setting in one place (Claude, 30 November 2026).
+# The HMM procedure, every setting in one place (30 November 2026).
 # Each setting: value; does (what it does); original (what Cointegration-Algorithm/scripts/hmm_level.py did);
 # chosen_by (who chose the current value). These values are Rerun 3's (see hmm_config_rerun3.yaml, read only).
 # Read by narrative/route/run_hmm_config.py and the notebook notebooks/hmm_procedure/hmm_procedure.ipynb.
@@ -14,7 +14,7 @@ price_table:
   value: "{ticker}_daily"
   does: "the table per ticker; the column read is Close_<TICKER>"
   original: "the pair tables, built from these per ticker tables (identical to within 3e-7 in log)"
-  chosen_by: "Claude (Rerun 3), because the candidate set needs tickers outside the 295 pair tables"
+  chosen_by: "design (Rerun 3), because the candidate set needs tickers outside the 295 pair tables"
 log_prices:
   value: true
   does: "take the log of the close"
@@ -24,7 +24,7 @@ holiday_rows:
   value: drop_nonpositive
   does: "drop rows with a close of 0 or below (placeholders on US market holidays from 2018 on)"
   original: "the pair tables did not contain them"
-  chosen_by: "Claude (Rerun 3, logged in HMM_DESIGN.md before any model ran)"
+  chosen_by: "design (Rerun 3, logged in HMM_DESIGN.md before any model ran)"
 candidate_set:
   value: within_industry_datasets
   does: "every pair of tickers within each industry dataset in preprocessed_datasets"
@@ -34,12 +34,12 @@ min_screen_days:
   value: 504
   does: "the least number of common days in the screen period for a candidate to be eligible"
   original: "none (the pair tables were complete)"
-  chosen_by: "Claude (Rerun 3 design, R3-3)"
+  chosen_by: "design (Rerun 3 design, R3-3)"
 min_test_days:
   value: 567
   does: "the least number of common days from test_start on (one training window plus one fold)"
   original: "none"
-  chosen_by: "Claude (Rerun 3 design, R3-3)"
+  chosen_by: "design (Rerun 3 design, R3-3)"
 
 # ── the screen ─────────────────────────────────────────────────────────────────
 screen_start:
@@ -88,27 +88,27 @@ error_unreversed_jump:
   value: 0.4
   does: "a daily log move above this, less than half reversed within error_reversal_days, on a quiet industry day, is a data error"
   original: "none"
-  chosen_by: "Claude (Rerun 3 design, R3-5)"
+  chosen_by: "design (Rerun 3 design, R3-5)"
 error_reversal_days:
   value: 5
   does: "days within which an unreversed jump must not be half reversed"
   original: "none"
-  chosen_by: "Claude (Rerun 3 design, R3-5)"
+  chosen_by: "design (Rerun 3 design, R3-5)"
 error_spike_jump:
   value: 0.25
   does: "a daily log move above this, more than half reversed the next day, on a quiet industry day, is a bad tick"
   original: "none"
-  chosen_by: "Claude (Rerun 3 design, R3-5)"
+  chosen_by: "design (Rerun 3 design, R3-5)"
 error_quiet_industry:
   value: 0.05
   does: "a day is quiet if the median absolute move of the other tickers in the industry dataset is below this"
   original: "none"
-  chosen_by: "Claude (Rerun 3 design, R3-5)"
+  chosen_by: "design (Rerun 3 design, R3-5)"
 exclude_tickers:
   value: [NGD]
   does: "tickers whose pairs are always excluded"
   original: "none"
-  chosen_by: "you (Rerun 3 instructions: handle NGD explicitly; Claude chose to exclude the pair)"
+  chosen_by: "you (Rerun 3 instructions: handle NGD explicitly; the pair is excluded)"
 
 # ── spreads, centring and the walk-forward ─────────────────────────────────────
 test_start:
@@ -162,12 +162,12 @@ t_nu_init:
   value: 8.0
   does: "starting degrees of freedom of a student_t state"
   original: "not used"
-  chosen_by: "Claude (option added 30 November)"
+  chosen_by: "design (option added 30 November)"
 t_nu_bounds:
   value: [2.1, 100.0]
   does: "bounds of a student_t state's degrees of freedom"
   original: "not used"
-  chosen_by: "Claude (the same bounds as the Student t baseline)"
+  chosen_by: "design (the same bounds as the Student t baseline)"
 garch_form:
   value: garch11_per_state
   does: "each state has its own GARCH(1,1) variance, run over all days on that state's residuals (Haas et al. 2004)"
@@ -264,7 +264,7 @@ forecast_variance:
   value: [as_coded, corrected]
   does: "the one step variance per state: as_coded = omega + (alpha + beta) h (your predict_one_step); corrected = h after the update; the first listed is the main model (hmm), the second is reported as hmm_corrected"
   original: "as_coded"
-  chosen_by: "Claude (Step 2 design, D-H3); the main model is yours"
+  chosen_by: "design (Step 2 design, D-H3); the main model is yours"
 forecast_density:
   value: mixture_of_state_densities
   does: "tomorrow's density is the mixture of the states' one step densities, weighted by the filtered state probabilities times the transition matrix"
@@ -276,17 +276,17 @@ baselines:
   value: [ar1_garch, ar1_trend_garch, ar1_localmean_garch, rw_garch, ar1_tgarch]
   does: "the single regime baselines, run in this order (the order matters for the random numbers)"
   original: "ar1_garch and rw_garch (and a single Gaussian)"
-  chosen_by: "Claude (Step 2 design: trend, local mean); you (Rerun 3: ar1_tgarch)"
+  chosen_by: "design (Step 2 design: trend, local mean); you (Rerun 3: ar1_tgarch)"
 local_mean_days:
   value: 63
   does: "window of the causal local mean of ar1_localmean_garch"
   original: "not used"
-  chosen_by: "Claude (Step 2 design, D-H2), approved by you"
+  chosen_by: "design (Step 2 design, D-H2), approved by you"
 best_ar_from:
   value: [ar1_garch, ar1_trend_garch, ar1_localmean_garch]
   does: "the baselines among which the best is chosen per pair, on the first half of the folds, then scored on the second half"
   original: "not used"
-  chosen_by: "Claude (Step 2 design)"
+  chosen_by: "design (Step 2 design)"
 baseline_garch_restarts:
   value: 3
   does: "restarts of the Gaussian GARCH fit of the baselines (fit_garch)"
@@ -296,44 +296,44 @@ tgarch_restarts:
   value: 3
   does: "restarts of the Student t GARCH fit of ar1_tgarch"
   original: "not used"
-  chosen_by: "Claude (Rerun 3 design, R3-6)"
+  chosen_by: "design (Rerun 3 design, R3-6)"
 tgarch_nu_bounds:
   value: [2.1, 100.0]
   does: "bounds of the Student t baseline's degrees of freedom"
   original: "not used"
-  chosen_by: "Claude (Rerun 3 design, R3-6)"
+  chosen_by: "design (Rerun 3 design, R3-6)"
 tgarch_seed_offset:
   value: 100000
   does: "the Student t baseline's random starts use seed offset + fold"
   original: "not used"
-  chosen_by: "Claude (Rerun 3)"
+  chosen_by: "design (Rerun 3)"
 fold_seed:
   value: fold_index
   does: "numpy's global random generator is seeded with the fold index before the baselines (fit_garch draws from it)"
   original: "unseeded (fit_garch)"
-  chosen_by: "Claude (Step 2), so runs are reproducible"
+  chosen_by: "design (Step 2), so runs are reproducible"
 
 # ── scores and tests ──────────────────────────────────────────────────────────
 scores:
   value: [log_score, crps]
   does: "the daily scores; CRPS of a Gaussian mixture in its closed form (crps_mixture), of a Student t mixture by numerical integration"
   original: "log score and a CRPS with a bug (Step 1)"
-  chosen_by: "Claude (Step 2 design)"
+  chosen_by: "design (Step 2 design)"
 dm_newey_west_lag:
   value: floor(4 (n/100)^(2/9))
   does: "the Newey West lag of the Diebold Mariano test (fixed in hmm_lib.dm_test; shown for reference)"
   original: "not used"
-  chosen_by: "Claude (Step 2 design)"
+  chosen_by: "design (Step 2 design)"
 bh_q:
   value: 0.10
   does: "Benjamini Hochberg false discovery rate across pairs"
   original: "not used"
-  chosen_by: "Claude (Step 2 design), approved by you"
+  chosen_by: "design (Step 2 design), approved by you"
 interval_level:
   value: 0.90
   does: "Wilson intervals for shares of pairs"
   original: "not used"
-  chosen_by: "Claude (Step 2 design)"
+  chosen_by: "design (Step 2 design)"
 
 # ── decision rule (locked: R3-9) ──────────────────────────────────────────────
 rule_metric:
@@ -360,7 +360,7 @@ rule_both_variants:
   value: true
   does: "the claim survives overall only if it survives in both spread variants"
   original: "not used"
-  chosen_by: "Claude (Rerun 3 design, R3-9); locked"
+  chosen_by: "design (Rerun 3 design, R3-9); locked"
 rule_min_pairs:
   value: 15
   does: "fewer pairs than this is too thin to conclude"

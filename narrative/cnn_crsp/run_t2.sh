@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Target 2, step 2 (DESIGN.md "Target 2"): build, train and report, one job at a time. Claude, 1 December 2026.
+# Target 2, step 2 (DESIGN.md "Target 2"): build, train and report, one job at a time. 1 December 2026.
 # Each step is retried after 120 s when it pauses for low memory (exit 3), up to 30 times; every step is logged in RUNS.md.
 cd "$(dirname "$0")/../.."
 step () {

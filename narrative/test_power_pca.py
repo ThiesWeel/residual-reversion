@@ -1,4 +1,4 @@
-"""Tests for narrative/power_pca.py (written by Claude)."""
+"""Tests for narrative/power_pca.py."""
 import sys
 from pathlib import Path
 

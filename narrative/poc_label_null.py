@@ -1,6 +1,6 @@
 """4c: your PoC label on pure noise.
 
-Written by Claude, on your PoC. Random walks of 60, 126 and 252 days, without and with a planted
+Written on your PoC. Random walks of 60, 126 and 252 days, without and with a planted
 linear trend (a drift of 0.1 daily standard deviations per day), 10,000 windows per setting, put
 through exactly your pipeline: zscore_window, then compute_window_diagnostics (local linear
 detrend, demeaning, the AR(1) coefficient without intercept, clipped to [0.01, 0.999], the label),

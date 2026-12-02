@@ -1,4 +1,4 @@
-"""Create notebooks/hmm_procedure/hmm_procedure.ipynb ONCE. Written by Claude.
+"""Create notebooks/hmm_procedure/hmm_procedure.ipynb ONCE.
 
 The notebook is yours to edit: this script refuses to run if the notebook exists, and no other builder
 touches it. It is executed once after creation, so it opens with outputs.
@@ -16,7 +16,7 @@ NB = ROOT / "notebooks" / "hmm_procedure" / "hmm_procedure.ipynb"
 CELLS = [
     ("md", """# The HMM procedure: every step on one pair, from the config
 
-*Created once by Claude on 30 November 2026 (`narrative/route/make_hmm_procedure_notebook.py`, which refuses to overwrite it). This notebook is yours to edit.*
+*Created once on 30 November 2026 (`narrative/route/make_hmm_procedure_notebook.py`, which refuses to overwrite it). This notebook is yours to edit.*
 
 **What it is for.** The full rerun (`narrative/route/run_hmm_config.py`) takes every setting from one config file. This notebook shows that config, lets you change settings in one cell, walks through the whole procedure on one pair with your settings, and saves a config for a full rerun, with a reason for every change.
 

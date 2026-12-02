@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Light runs after queue B (written by Claude): waits for Q7, then the per method check.
+# Light runs after queue B: waits for Q7, then the per method check.
 set -u
 cd "$(dirname "$0")/.."
 until [ -f results/narrative/q7_gated.csv ]; do sleep 30; done

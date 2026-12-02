@@ -1,6 +1,6 @@
 """Step 1 of HMM_DESIGN.md: diagnose the original run of hmm_level.py (16 April 2026), no rerun.
 
-Written by Claude, on your code and your result files. Writes aggregates to results/narrative/route/:
+Written on your code and your result files. Writes aggregates to results/narrative/route/:
   hmm_step1_hedge.csv            hedge ratios of the three original pairs: the screen's, Engle Granger
                                  full period, and rolling 504 day windows (median, 10th, 90th percentile)
   hmm_step1_level_following.csv  per pair: correlations of the OU states' unconditional means with the

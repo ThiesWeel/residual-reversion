@@ -1,4 +1,4 @@
-"""Target 2 (DESIGN.md, "Target 2"), step 1: positive controls 4a and 4b with the closure target. Claude, 1 Dec 2026.
+"""Target 2 (DESIGN.md, "Target 2"), step 1: positive controls 4a and 4b with the closure target. 1 Dec 2026.
 
   python narrative/cnn_crsp/prechecks_t2.py pos_a | pos_b | write
 Synthetic only (no CRSP data). Writes results/narrative/cnn_crsp/v2/prechecks/t2_pos_a.json, t2_pos_b.json (aggregates)
@@ -154,7 +154,7 @@ def write():
     f = lambda x: f"{x:+.3f}"
     iv = lambda v: f"({f(v[0])} to {f(v[1])})"
     L = ["", "## Target 2", "",
-         f"*Written by `prechecks_t2.py write` (Claude), {time.strftime('%d %B %Y %H:%M')}. Design: `DESIGN.md`, \"Target 2\" "
+         f"*Written by `prechecks_t2.py write`, {time.strftime('%d %B %Y %H:%M')}. Design: `DESIGN.md`, \"Target 2\" "
          "(closure over 10 days in $\\sigma_{\\text{pre}}$ units, windows every 20 days, half life under 10 days, Huber on the "
          "target scaled by its training sd, patience 3). Same synthetic setups and pass criteria as 4a and 4b above. Results: "
          "`results/narrative/cnn_crsp/v2/prechecks/t2_*.json`.*", "",

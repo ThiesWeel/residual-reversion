@@ -1,6 +1,6 @@
 """Step 3 statistics of HMM_DESIGN.md: per pair Diebold Mariano tests, BH across pairs, shares with
 Wilson intervals, lift distributions, and the pre-registered "robust" and "drift following" rules.
-Written by Claude. Reads the daily scores of run_hmm_step2.py; writes aggregates only to
+Reads the daily scores of run_hmm_step2.py; writes aggregates only to
 results/narrative/route/hmm_*.csv.
 
   python narrative/route/hmm_summary.py

@@ -1,4 +1,4 @@
-"""The HMM on CRSP residual spreads ("Rerun CRSP", HMM_DESIGN.md). Written by Claude, 1 December 2026.
+"""The HMM on CRSP residual spreads ("Rerun CRSP", HMM_DESIGN.md). Written 1 December 2026.
 
 Candidates per fold, fitted on the fold's training days only, all with zero intercept (one equilibrium; states
 differ only in phi and variance), Gaussian emissions, GARCH(1,1) variance:

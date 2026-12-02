@@ -1,6 +1,6 @@
 """4b: your PoC label is a function of the CNN's input.
 
-Written by Claude, on your PoC. The label (relative MAE gain of the one step AR(1) forecast over the
+Written on your PoC. The label (relative MAE gain of the one step AR(1) forecast over the
 random walk on the detrended window) is recomputed with your own compute_window_diagnostics after
 random transformations of the raw window:
   shift          raw + a                       (a random level)
