@@ -267,7 +267,7 @@ md(r"""
 
 * **What held:** on pairs chosen without look-ahead, the HMM's next day distribution is better shaped than a Gaussian single regime model's in about half of the pairs.
 * **What dissolved:** a single regime model with Student t errors matches or beats it in every pair, and neither forecasts where the spread goes better than a random walk (CRPS). The regimes captured heavy tails and changing volatility, not a usable pull back to equilibrium.
-* **What stays open:** a better estimated HMM (more restarts, converged EM, looser bounds) and states with Student t errors. Given the rest of the project (no out of sample reversion in the CNN or on CRSP), the prior is that it would not change the picture, but that is a prior, not evidence.
+* **What stays open:** a better estimated HMM (more restarts, converged EM, looser bounds) and states with Student t errors. The rest of the project makes a large change unlikely: on CRSP residual spreads the same comparison gives the same answer (section 12), and the reversion that does exist there is small and already captured by plain OU (see the [CNN and TCN notebook](../cnn_crsp/cnn_tcn_procedure.ipynb)). That is a prior, not evidence.
 * **Scope:** 42 pairs within your industry datasets (tickers hand chosen in 2025), Yahoo prices, daily data, tests 2017 to 2024.
 """)
 

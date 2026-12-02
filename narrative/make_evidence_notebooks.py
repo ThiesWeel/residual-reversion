@@ -143,8 +143,7 @@ def build(nb_id: str) -> nbformat.NotebookNode:
     if c.get("claims"):
         md("## Claims in later notebooks, and what in E0 supports them")
         code(f"say({c['claims']!r})")
-    md(f"## Limitations{NL}{NL}{c['limitations']}{NL}{NL}## Who built what{NL}{NL}{c['who']}{NL}{NL}"
-       f"## Status for the narrative{NL}{NL}{c['status']}")
+    md(f"## Limitations{NL}{NL}{c['limitations']}")
     if c.get("appendix"):
         md("## Appendix: the numbers behind the plots")
         code(c["appendix"])

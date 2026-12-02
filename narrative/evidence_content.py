@@ -172,16 +172,12 @@ A window is "admissible" if the label exceeds 0.03.
     "verdict": "**Verdict.** Within this scope, a better in-window score (CNN or label) goes with a *worse* OU after the window, as it "
                "does on spreads without reversion; your windows look like random walks to the label ({ff_pass} pass against {rw126_pass} "
                "for random walks); the measurement would have seen reversion of $\\phi \\le 0.9$; and trained on the out-of-sample "
-               "target itself, the CNN does no better on real windows than on the null ({oos_v1_r_cnn} against {oos_v1_n_cnn}).",
+               "target itself, the CNN does no better on real windows than on the null ({oos_v1_r_cnn} against {oos_v1_n_cnn}).\n\n**Later, on CRSP.** The question was then asked again on CRSP residual spreads, with a target the window cannot contain: how far a stretched spread closes over the next 10 days, compared with what plain OU predicts. A CNN and a TCN beat OU there, but by no more on real data than on the null, and the network picked in advance failed its rule on the test period. See the [CNN and TCN notebook](../cnn_crsp/cnn_tcn_procedure.ipynb).",
     "limitations": "Daily data, 126 day windows, 21 days after (20 in the out-of-sample experiment); one label definition (a "
                    "likelihood or a score function were not tested); a small unexplained difference between real portfolios and the "
                    "nulls at high scores; why real windows are less predictable than null windows was not examined (hypothesis: the sign flip removes drift and "
                    "short-lag autocorrelation; testable with the drift preserving null and a block sign flip); the CNN was not "
                    "applied to CRSP residuals.",
-    "who": "The PoC (windows, label, CNN, training) is yours, built with an AI assistant (counts as yours). The checks "
-           "(`narrative/poc_*.py`) run on your PoC; they call your functions unchanged.",
-    "status": "**Changes.** §5 and §10 row D hold, sharper. §6: \"label on the detrended window, network on the raw window\" moves "
-              "from safeguard to limitation (not a separation).",
     "appendix": "display(pd.read_csv(ef.NAR / 'poc_q5_summary.csv').round(4))",
 }
 
@@ -233,13 +229,10 @@ NOTEBOOKS["E2"] = {
                 "small or episodic ones not."},
     ],
     "verdict": "**Verdict.** Within this scope, per stock OU forecasts never beat spreads without reversion, and fall behind them at "
-               "long windows and horizons; a constant OU share of about 0.4 in a fifth of stocks would have been seen (CRSP pooled skill sits {crsp_z} null standard deviations from the null).",
+               "long windows and horizons; a constant OU share of about 0.4 in a fifth of stocks would have been seen (CRSP pooled skill sits {crsp_z} null standard deviations from the null).\n\n**What this does not rule out.** This verdict is about forecasting where a spread goes next. A narrower question has a different answer: ranking how far a spread that is already stretched will close over the next 10 days. There plain OU does better on real data than on the null, by a small margin that is larger from 2019 on, and a CNN or TCN adds nothing to it that it does not add equally on the null. See the [CNN and TCN notebook](../cnn_crsp/cnn_tcn_procedure.ipynb).",
     "limitations": "Daily large caps; linear OU; the persistence statistic has no power; episodic skill is nearly undetectable "
                    "through the pipeline; the slow component behind the long window gap is not identified; sector residualizations "
                    "were not covered.",
-    "who": "Several parts of the CRSP pipeline, the residualizations and the skill diagnostics were your ideas.",
-    "status": "**Changes.** §1 obstacle 2: \"the same as the null\" becomes \"not better anywhere, worse at long windows\"; \"no per "
-              "stock state\" becomes a limitation (no power for persistence or episodes).",
     "appendix": "display(pd.read_csv(ef.NAR / 'q6_null_grid.csv').round(4))",
 }
 
@@ -286,8 +279,6 @@ NOTEBOOKS["E3"] = {
     "verdict": "**Verdict.** Within this scope, no rule picks $k$, defensible methods disagree per stock (median rank correlation of "
                "$\\phi$ {rank_median}), and the disagreement is as large on the null and does not grow after stress.",
     "limitations": "Sixteen residualizations from one family of ideas; no ground truth on real data; $k$ per period not tried.",
-    "who": "The residualizations, counting rules and agreement measures follow your idea.",
-    "status": "**Holds, narrowed.** §1 layer 1, §2 item 2, §10 \"Now\"; \"even one method shifts over time\" is not shown to depend on stress.",
     "appendix": "display(pd.read_csv(ef.NAR / 'resid_r0_summary.csv'))",
 }
 
@@ -334,8 +325,6 @@ NOTEBOOKS["E4"] = {
     "verdict": "**Verdict.** Within this scope, detrending changes $\\phi$ more than switching residualization; it was needed on your "
                "portfolio data (drift) and is not needed on the CRSP PCA residuals, where windows trend less than noise ({t3_60}).",
     "limitations": "\"No drift\" cannot be told from \"drift masked by reversion\"; the right detrending is not identified; slowly changing drift is untested.",
-    "who": "The detrended fit and the trend tests follow your idea; the PoC data and its detrending are yours.",
-    "status": "**Changes.** §1 layer 2, §6 first bullet, §8: \"almost always needed\" holds for your PoC portfolios, not the CRSP residuals.",
     "appendix": "display(pd.read_csv(ef.NAR / 'trend_t3_crsp.csv').round(4))",
 }
 
@@ -375,8 +364,6 @@ NOTEBOOKS["E5"] = {
     "verdict": "**Verdict.** Within this scope, the operating conditions add as much on the null as on real data: no warning signal "
                "specific to real reversion ({gain_real}% against {gain_null}%).",
     "limitations": "One formulation of the idea; no positive control for this design; after detrending episodes are relative.",
-    "who": "The idea is yours; the implementation is in `environment/`.",
-    "status": "**Holds**, with a new limitation (episodes are relative after detrending).",
     "appendix": "display(pd.read_csv(ef.NAR / 'env_episodes_summary.csv'))",
 }
 
@@ -417,8 +404,6 @@ NOTEBOOKS["E6"] = {
     "verdict": "**Verdict: no signal in any group on CRSP**, within the size bound (a per group $R^2$ of about {h6_r2_d1}). On your "
                "pairs, a weak global relation ($R^2$ {pairs_p7_real}), not heterogeneity.",
     "limitations": "The control ran on a smaller market; smaller group effects are not excluded; on the pairs the null keeps the features fixed.",
-    "who": "Design and tests follow your idea and were approved before the run; your GMM is used unchanged.",
-    "status": "**Holds, narrowed.** §1 \"My path\", §2, §10 \"Now\".",
     "appendix": "display(pd.read_csv(ef.NAR / 'heterogeneity' / 'crsp_primary_endpoints.csv').round(4))",
 }
 
@@ -641,9 +626,6 @@ NOTEBOOKS["E7"] = {
                    "datasets were hand chosen in 2025 (well known names that still trade); Step 2's pairs were selected with "
                    "look-ahead (Rerun 3 repairs this, on 43 pairs and test years 2017 to 2024); a regime model with Student t states "
                    "was not tested; the original runs were repeated only for the HMM; the pairs layer was not retrained.",
-    "who": "All three steps, the data and the screen are yours; the HMM rerun, the checks and the data description came later, in November 2026.",
-    "status": "**Changes** §10: the pairs ML layer gets its own row; row C changes from \"the fit did not hold consistently\" to \"a "
-              "better density than Gaussian models, explained by heavy tails; no better point forecast\".",
     "appendix": "display(pd.read_csv(ef.NAR / 'pairs_reversal_check.csv').round(3))",
 }
 
@@ -862,8 +844,6 @@ $$\text{VR}(q) = (1 - \pi) + \pi\, \frac{1 - b^q}{q\,(1 - b)}.$$
                    "universe. The recovery and VR checks use one market each, without repetition; the power at CRSP size was "
                    "computed on the true residual only, and through the pipeline only on a smaller market with 10 simulations per "
                    "level.",
-    "who": "The power check and the operating conditions design were your ideas.",
-    "status": "**New.** It supports the size bounds stated in the main README.",
     "appendix": "display(pd.read_csv(ef.NAR / 'e0_recovery.csv').round(3))\ndisplay(pd.read_csv(ef.NAR / 'e0_vr.csv').round(3))",
 }
 
