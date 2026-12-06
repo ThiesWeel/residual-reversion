@@ -17,6 +17,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 BUILDERS = {"hmm": ("narrative/route", "make_hmm_presentation")}   # cnn_tcn merged into 02_assessing_ou by hand
 LOCAL_PATH = re.compile(r"[A-Za-z]:(\\\\|\\|/)Users(\\\\|\\|/)")
+# The HMM numbers use the models of a private repository next to this one (narrative/route/hmm_lib.py), so the
+# check that recomputes them runs only where that repository is present, not on GitHub's runners.
+NEEDS = {"hmm": ROOT.parent / "Cointegration-Algorithm" / "scripts" / "hmm_level.py"}
 
 
 def builder(name):
@@ -39,6 +42,8 @@ def strip_math(t):
 
 @pytest.mark.parametrize("name", list(BUILDERS))
 def test_markdown_matches_the_current_numbers(name):
+    if name in NEEDS and not NEEDS[name].exists():
+        pytest.skip(f"needs {NEEDS[name].relative_to(ROOT.parent).as_posix()}, a private repository")
     b = builder(name)
     N = numbers(b)
     expected = [b.render(s, N) for kind, s in b.CELLS if kind == "md"]

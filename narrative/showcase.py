@@ -270,8 +270,12 @@ def _plt():
 
 def _source(fig, text):
     """A source line under the figure, wrapped to the figure's width so nothing is cut off."""
-    width = int(fig.get_figwidth() * 15)
-    fig.text(0.01, -0.01, "\n".join(textwrap.wrap("Source: " + text, width)), fontsize=8, color=TEXT2,
+    import re
+    text = re.sub(r"\s*\([^()]*(?:results/|narrative/|outputs/|\.csv|\.json)[^()]*\)", "", text)   # no file paths in the picture
+    text = re.sub(r"\s*(?:results|narrative|outputs)/\S+", "", text)
+    text = text.replace("the sign flip null", "the null").replace("sign flip null", "null")
+    width = int(fig.get_figwidth() * 13)
+    fig.text(0.01, -0.01, "\n".join(textwrap.wrap("Source: " + text, width)), fontsize=9, color=TEXT2,
              va="top", ha="left")
 
 
@@ -308,8 +312,8 @@ def _thresholds(ax):
     ax.axhline(0.8, color=TEXT2, linewidth=0.9, linestyle="--")
     ax.axhline(0.05, color=NULL, linewidth=0.9, linestyle="--")
     tr = ax.get_yaxis_transform()
-    ax.text(1.01, 0.8, "found 80%\nof the time", transform=tr, color=TEXT2, fontsize=8, va="center")
-    ax.text(1.01, 0.05, "false alarms\n5%", transform=tr, color=NULL, fontsize=8, va="center")
+    ax.text(1.01, 0.8, "found 80%\nof the time", transform=tr, color=TEXT2, fontsize=10, va="center")
+    ax.text(1.01, 0.05, "false alarms\n5%", transform=tr, color=NULL, fontsize=10, va="center")
 
 
 def _out(fig, save):
@@ -420,14 +424,14 @@ def hero(save=None):
         a1.errorbar(x + (j - 0.5) * 0.22, s.gap, yerr=s.sign_flip_pooled_spread / 2, fmt=mk, color=c, capsize=2,
                     markersize=5, label=lab)
     a1.axhline(0, color=NULL, linewidth=1.3, label="the null (no reversion)")
-    a1.set_xticks(x, [f"{w}/{h}" for w, h in combos], fontsize=8)
+    a1.set_xticks(x, [f"{w}/{h}" for w, h in combos], fontsize=10)
     a1.set_xlabel("fit window / forecast horizon (trading days)")
     a1.set_ylabel("forecast skill, real minus null")
     a1.set_title("Forecasting where a spread goes:\nclose to the null, worse at long windows", loc="left")
-    a1.legend(fontsize=8, loc="lower left")
+    a1.legend(fontsize=10, loc="lower left")
     rows = (("OU", "closure_spearman"), ("CNN", "cnn_spearman"))
     for i, (name, key) in enumerate(rows):
-        for k, (kind, c, lab) in enumerate((("real", REAL, "real CRSP"), ("sign_flip", NULL, "null (signs flipped)"))):
+        for k, (kind, c, lab) in enumerate((("real", REAL, "real data"), ("sign_flip", NULL, "null"))):
             v = m[kind][key]
             a2.errorbar(v[0], i + (k - 0.5) * 0.28, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt="o", color=c, capsize=3,
                         markersize=7, label=lab if i == 0 else None)
@@ -435,7 +439,7 @@ def hero(save=None):
     a2.set_ylim(1.6, -0.6)
     a2.set_xlabel("rank correlation with how far the gap closes\n(test period, 90% interval)")
     a2.set_title("Ranking how far a stretched spread closes:\nOU beats the null; the CNN adds no more on real data", loc="left")
-    a2.legend(fontsize=8, loc="lower right")
+    a2.legend(fontsize=10, loc="lower right")
     plt.tight_layout()
     _source(fig, "CRSP daily data, aggregate results only. Left: pooled skill of per stock OU forecasts against a random "
                  "walk, real minus the sign flip null (results/narrative/q6_null_grid.csv); bars: spread of the null "
@@ -485,9 +489,9 @@ def plan(save=None):
             ax.annotate("", xy=(xs[i + 1] - w / 2 - 0.06, y), xytext=(x + w / 2 + 0.06, y),
                         arrowprops=dict(arrowstyle="->", color=TEXT2, lw=1.3))
     ax.text(xs[1], 0.62, f"choice 1: what is \"common\"?\ncounting rules say k = {int(k['k_mp'])}, {int(k['k_gap'])} or "
-                         f"{int(k['k_ah'])}", ha="center", va="center", fontsize=8.5, color=TEXT, style="italic")
-    ax.text(xs[3], 0.62, "choice 2: fit a trend\nor not?", ha="center", va="center", fontsize=8.5, color=TEXT, style="italic")
-    ax.text(xs[5], 0.75, "the goal of\nthe proposal", ha="center", va="center", fontsize=8.5, color=FOURTH)
+                         f"{int(k['k_ah'])}", ha="center", va="center", fontsize=10.5, color=TEXT, style="italic")
+    ax.text(xs[3], 0.62, "choice 2: fit a trend\nor not?", ha="center", va="center", fontsize=10.5, color=TEXT, style="italic")
+    ax.text(xs[5], 0.75, "the goal of\nthe proposal", ha="center", va="center", fontsize=10.5, color=FOURTH)
     fig.suptitle("The plan was a chain, and its first links are choices with no ground truth", x=0.01, ha="left", fontsize=11)
     _source(fig, "the construction of Avellaneda and Lee (2010), plus the ML layer of my proposal; k from "
                  "results/narrative/k_rules_summary.csv (CRSP, median over days).")
@@ -505,7 +509,7 @@ def residuals(save=None):
         a1.plot(ex.day, ex[f"k{kk}"], color=c, linewidth=1.3, label=f"estimated with k = {kk}" + (" (the true count)" if kk == 13 else ""))
     a1.set_xlabel("trading day")
     a1.set_ylabel("spread (cumulative log residual)")
-    a1.legend(fontsize=8, loc="upper left")
+    a1.legend(fontsize=10, loc="upper left")
     a1.set_title("One synthetic stock, three choices of k: three spreads", loc="left")
     y = np.arange(len(k))
     a2.errorbar(k["median"], y, xerr=[k["median"] - k.p10, k.p90 - k["median"]], fmt="o", color=REAL, capsize=3, markersize=7)
@@ -513,7 +517,7 @@ def residuals(save=None):
     a2.invert_yaxis()
     a2.set_xlabel("number of factors k\n(median day; bar: 10th to 90th percentile)")
     a2.xaxis.get_major_locator().set_params(integer=True)
-    a2.set_title("Five counting rules on CRSP disagree", loc="left")
+    a2.set_title("Five counting rules on real data disagree", loc="left")
     plt.tight_layout()
     _source(fig, "left: synthetic market with 13 known factors, residual volatility calibrated to CRSP residual statistics "
                  "(results/narrative/showcase/residual_example.csv); right: CRSP, the rules applied each day from 2000 to "
@@ -527,7 +531,7 @@ def _real_vs_flip(ax_top, ax_bot, x, dY, source_dates=False, seed=1):
     lo, hi = min(Y.min(), F.min()), max(Y.max(), F.max())
     pad = 0.06 * (hi - lo)
     m = np.abs(dY).max() * 1.05
-    for j, (S, d, c, name) in enumerate(((Y, dY, REAL, "Real"), (F, dF, NULL, "Sign flipped"))):
+    for j, (S, d, c, name) in enumerate(((Y, dY, REAL, "Real"), (F, dF, NULL, "Null"))):
         ax_top[j].plot(x, S, color=c, linewidth=1.3)
         ax_top[j].set_ylim(lo - pad, hi + pad)
         ax_top[j].set_title(f"{name}: {hl_text(half_life(S))}", loc="left", fontsize=10)
@@ -548,7 +552,7 @@ def null_example(save=None):
     ax[1, 0].set_ylabel("daily move")
     for j in (0, 1):
         ax[1, j].set_xlabel("trading day")
-    fig.suptitle("The same spread, real and sign flipped: same volatility, no pull back", x=0.01, ha="left", fontsize=11)
+    fig.suptitle("The same spread and its null: same volatility, no pull back", x=0.01, ha="left", fontsize=11)
     plt.tight_layout()
     _source(fig, f"{SYN}: daily residuals with the median CRSP residual's volatility, heavy tails and volatility "
                  f"clustering (results/narrative/crsp_residual_stats.csv), plus a planted pull back with a half life of "
@@ -564,7 +568,7 @@ def power(save=None):
     pc = pc[(pc.source == "synthetic") & (pc.fit == "d1c_d2a")].sort_values("pi")
     pp = pd.read_csv(NAR / "power_pca.csv").query("kind == 'constant' and residual == 'pca'").sort_values("pi")
     fig, ax = plt.subplots(figsize=(9.5, 3.9))
-    ax.plot(pc.pi, pc.pooled_detect_rate, "o-", color=REAL, label="true residual, market of CRSP size")
+    ax.plot(pc.pi, pc.pooled_detect_rate, "o-", color=REAL, label="true residual, market of real-data size")
     ax.plot(pp.pi, pp.pooled_detect_rate, "s-", color=FOURTH, label="after my PCA pipeline (smaller market)")
     _thresholds(ax)
     ax.set_xlim(-0.02, 0.63)
@@ -572,7 +576,7 @@ def power(save=None):
     ax.set_xlabel("strength of the planted reversion (OU share of the residual, in a fifth of the stocks)")
     ax.set_ylabel("share of simulated markets\nwhere real beats the null")
     ax.set_title("How strong reversion must be before my test sees it", loc="left")
-    ax.legend(fontsize=8, loc="lower right", bbox_to_anchor=(1.0, 0.1))
+    ax.legend(fontsize=10, loc="lower right", bbox_to_anchor=(1.0, 0.1))
     plt.tight_layout()
     _source(fig, "synthetic markets with planted OU reversion of known strength (results/narrative/power_curve.csv, "
                  "detrended fit; power_pca.csv).")
@@ -594,7 +598,7 @@ def regime_history(save=None):
     ax.set_xlabel("300 synthetic stocks, sorted by their true residual's half life")
     ax.set_ylabel("fitted half life (days)")
     ax.set_title("Each stock's OU fit under 243 histories", loc="left")
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=10, loc="upper left")
     ax = axes[1]
     for seed in sorted(B.seed.unique()):
         v = B[B.seed == seed].skill.to_numpy()
@@ -606,7 +610,7 @@ def regime_history(save=None):
     ax.set_xlabel("OU's skill: rank correlation of\npredicted with realised closure")
     ax.set_title("OU's skill after each history", loc="left")
     ax.set_ylim(-0.6, B.seed.max() + 1.4)
-    ax.legend(fontsize=8, loc="upper left", ncol=2)
+    ax.legend(fontsize=10, loc="upper left", ncol=2)
     plt.tight_layout()
     _source(fig, "synthetic market, 300 stocks, 18 factors, planted OU; five spells of calm, stress or rotation in every "
                  "order; the same shocks in every history (narrative/regime_history; results/narrative/regime_history).")
@@ -635,7 +639,7 @@ def judge(save=None):
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), gridspec_kw={"width_ratios": [1.2, 1]})
     ax = axes[0]
     for i, (lab, ctl, crsp) in enumerate(std):
-        for dy, v, col, name in ((-0.15, ctl, THIRD, "synthetic control"), (0.15, crsp, REAL, "CRSP")):
+        for dy, v, col, name in ((-0.15, ctl, THIRD, "synthetic control"), (0.15, crsp, REAL, "real data")):
             ax.plot(v[1:], [i + dy] * 2, color=GREY, lw=2)
             ax.plot(v[0], i + dy, "o", color=col, ms=6, mec="white", label=name if i == 0 else None)
     ax.axvline(0, color=TEXT2, lw=0.9, ls="--")
@@ -643,7 +647,7 @@ def judge(save=None):
     ax.set_ylim(len(std) - 0.5, -1.3)
     ax.set_xlabel("real minus null (90% interval)")
     ax.set_title("Standard test: each judge on its own windows", loc="left")
-    ax.legend(fontsize=8, loc="upper left", ncol=2)
+    ax.legend(fontsize=10, loc="upper left", ncol=2)
     ax = axes[1]
     for i, (lab, v) in enumerate(paired):
         ax.plot(v[1:], [i] * 2, color=GREY, lw=2)
@@ -651,7 +655,7 @@ def judge(save=None):
     ax.axvline(0, color=TEXT2, lw=0.9, ls="--")
     ax.set_yticks(range(len(paired)), [p[0] for p in paired])
     ax.set_ylim(len(paired) - 0.5, -0.5)
-    ax.set_xlabel("real trained minus null trained CNN\non the same CRSP windows (90% interval)")
+    ax.set_xlabel("real trained minus null trained CNN\non the same real windows (90% interval)")
     ax.set_title("Paired test", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP development data and three untouched sets; synthetic control with a visible switch in OU's accuracy "
@@ -677,7 +681,7 @@ def _spreads(ax, ex):
         ax.plot(ex.day, ex[f"k{k}"], color=col, linewidth=1.3, label=f"k = {k}" + (" (true count)" if k == K_TRUE else ""))
     ax.set_xlabel("trading day")
     ax.set_ylabel("spread (cumulative log residual)")
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=10, loc="upper left")
     ax.set_title("One synthetic stock: the spread depends on k", loc="left")
 
 
@@ -696,7 +700,7 @@ def half_life_panel(ax, hl, true_hl, title, ylabel="fitted half life of the spre
     ax.set_xlabel("number of factors removed, k (log scale)")
     ax.set_ylabel(ylabel)
     ax.set_title(title, loc="left")
-    ax.legend(fontsize=8, loc="lower right")
+    ax.legend(fontsize=10, loc="lower right")
 
 
 def residual_detail():
@@ -732,7 +736,7 @@ def k_grid_figure(corr, hl, true_hl):
     a1.set_xlabel("number of factors removed, k (log scale)")
     a1.set_ylabel("correlation with the true residual\n(mean over stocks)")
     a1.set_title("All stocks: closest to the true residual at the true k", loc="left")
-    a1.legend(fontsize=8, loc="lower right")
+    a1.legend(fontsize=10, loc="lower right")
     half_life_panel(a2, hl, true_hl, "All stocks: median fitted half life against k",
                     ylabel="median fitted half life (days)")
     plt.tight_layout()
@@ -756,7 +760,7 @@ def residual_detail_over_time():
         a1.plot(ex.day, ex[c], color=col, linewidth=lw, label=n)
     a1.set_xlabel("trading day")
     a1.set_ylabel("spread (cumulative log residual)")
-    a1.legend(fontsize=8, loc="upper left")
+    a1.legend(fontsize=10, loc="upper left")
     a1.set_title("One synthetic stock: the spread depends on k", loc="left")
     days = ex.day.values[FIT_WINDOW - 1:]
     for c, n, col, lw in zip(cols, names, colors, widths):
@@ -766,10 +770,10 @@ def residual_detail_over_time():
     a2.minorticks_off()
     a2.axvspan(ex.day.min(), days[0], color=GREY, alpha=0.12, linewidth=0)
     a2.text(ex.day.min() + 6, 0.97, f"first {FIT_WINDOW} days\nfill the window", transform=a2.get_xaxis_transform(),
-            va="top", fontsize=8, color=TEXT2)
+            va="top", fontsize=10, color=TEXT2)
     a2.set_xlabel("trading day")
     a2.set_ylabel(f"fitted half life (days, log scale)\nover the past {FIT_WINDOW} days")
-    a2.legend(fontsize=8, loc="lower left")
+    a2.legend(fontsize=10, loc="lower left")
     a2.set_title("...and so does its fitted half life over time", loc="left")
     plt.tight_layout()
     _source(fig, f"synthetic market with 13 known factors, residual volatility calibrated to CRSP residual statistics "
@@ -814,18 +818,18 @@ def disagreement():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 3.9), gridspec_kw={"width_ratios": [1.4, 1]})
     a1.plot(np.arange(len(s)), s, "o", color=REAL, markersize=3)
     a1.axhline(np.median(s), color=TEXT2, linewidth=0.9, linestyle="--")
-    a1.text(1, np.median(s) + 0.02, f"median {np.median(s):.2f}", fontsize=8, color=TEXT2)
+    a1.text(1, np.median(s) + 0.02, f"median {np.median(s):.2f}", fontsize=10, color=TEXT2)
     a1.set_xlabel(f"pairs of methods ({n_methods} methods, {len(s)} pairs), sorted by correlation")
     a1.set_ylabel("rank correlation of the fitted $\\hat\\phi$\nacross stocks")
     a1.set_title("Real data: methods rank stocks differently", loc="left")
-    for k, (kind, c, lab) in enumerate((("crsp real", REAL, "real returns"), ("crsp sign_flip", NULL, "flipped returns"))):
+    for k, (kind, c, lab) in enumerate((("crsp real", REAL, "real data"), ("crsp sign_flip", NULL, "null"))):
         g = r[r.data == kind].set_index("pair").reindex(pairs)
         a2.plot(g.level, np.arange(len(pairs)) + (k - 0.5) * 0.22, "o", color=c, label=lab)
-    a2.set_yticks(np.arange(len(pairs)), pairs, fontsize=8)
+    a2.set_yticks(np.arange(len(pairs)), pairs, fontsize=10)
     a2.invert_yaxis()
     a2.set_xlabel("rank correlation of the fitted $\\hat\\phi$ across stocks")
-    a2.set_title("Six of these pairs: the same on flipped returns", loc="left")
-    a2.legend(fontsize=8, loc="lower left")
+    a2.set_title("Six of these pairs: the same on the null", loc="left")
+    a2.legend(fontsize=10, loc="lower left")
     plt.tight_layout()
     _source(fig, f"CRSP, aggregates over stocks: OU fitted on 60 day windows, detrended. Left: each pair's rank "
                  f"correlation is computed every month across stocks and averaged over {months} months "
@@ -848,18 +852,18 @@ def recovery():
         a1.plot(g.k, g.corr_median, "o-", color=c, label=lab)
         a1.fill_between(g.k, g.corr_q10, g.corr_q90, color=c, alpha=0.12, linewidth=0)
     a1.axvline(k0, color=TEXT2, linewidth=0.9, linestyle="--")
-    a1.text(k0 + 0.5, 0.05, f"true count: {k0}", fontsize=8, color=TEXT2, transform=a1.get_xaxis_transform())
+    a1.text(k0 + 0.5, 0.05, f"true count: {k0}", fontsize=10, color=TEXT2, transform=a1.get_xaxis_transform())
     a1.set_xlabel("number of PCA factors removed (k)")
     a1.set_ylabel("correlation with the true residual\n(median stock; band: 10th to 90th pct.)")
     a1.set_title("The PCA residual tracks the true one", loc="left")
-    a1.legend(fontsize=8, loc="lower right")
+    a1.legend(fontsize=10, loc="lower right")
     base, g = v[v.ou_share == 0].set_index("q"), v[v.ou_share == 0.4].set_index("q")
     for col, c, lab in (("vr_theory", GREY, "in theory"), ("vr_true", REAL, "true residual"), ("vr_pipeline", FOURTH, "after the PCA pipeline")):
         a2.plot(g.index, 1 - g[col] / base[col if col != "vr_theory" else "vr_true"], "o-", color=c, label=lab)
     a2.set_xlabel("horizon q (days)")
     a2.set_ylabel("reversion: drop in the variance\nratio against no planted OU")
     a2.set_title("Most of a planted reversion survives the pipeline", loc="left")
-    a2.legend(fontsize=8, loc="upper left")
+    a2.legend(fontsize=10, loc="upper left")
     plt.tight_layout()
     _source(fig, "synthetic markets with known factors and planted OU (OU share 0.4 on the right) "
                  "(results/narrative/e0_recovery.csv, e0_vr.csv).")
@@ -878,9 +882,9 @@ def detrending():
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13, 3.7))
     a1.bar(names, [o.loc[f, "mean_phi"] for f in fits], color=[REAL, FOURTH, NULL], width=0.6)
     a1.axhline(o.true_phi.iloc[0], color=TEXT2, linestyle="--", linewidth=0.9)
-    a1.text(-0.4, o.true_phi.iloc[0] + 0.005, f"true value {o.true_phi.iloc[0]:.1f}", fontsize=8, color=TEXT2)
+    a1.text(-0.4, o.true_phi.iloc[0] + 0.005, f"true value {o.true_phi.iloc[0]:.1f}", fontsize=10, color=TEXT2)
     a1.set_ylim(0.7, 0.93)
-    a1.set_ylabel("mean fitted pull back coefficient")
+    a1.set_ylabel("mean fitted φ")
     a1.set_title("A trend term biases the fit", loc="left")
     a1.tick_params(axis="x", labelsize=8)
     a2.bar(names, [rw.loc[f, "share_admissible"] for f in fits], color=[REAL, FOURTH, NULL], width=0.6)
@@ -889,13 +893,13 @@ def detrending():
     a2.set_title("...and makes random walks look reverting", loc="left")
     a2.tick_params(axis="x", labelsize=8)
     z = t3[(t3.stat == "z_gamma") & (t3["null"] == "sign_flip") & (t3.W == 60)].set_index("data")
-    for i, (kind, c, lab) in enumerate((("real", REAL, "real CRSP"), ("sign_flip", NULL, "null"))):
+    for i, (kind, c, lab) in enumerate((("real", REAL, "real data"), ("sign_flip", NULL, "null"))):
         a3.bar(i, z.loc[kind, "share_above"], color=c, width=0.6)
         a3.errorbar(i, z.loc[kind, "share_above"], yerr=[[z.loc[kind, "share_above"] - z.loc[kind, "lo90"]],
                                                           [z.loc[kind, "hi90"] - z.loc[kind, "share_above"]]], color=TEXT, capsize=3)
-    a3.set_xticks([0, 1], ["real CRSP", "null"])
+    a3.set_xticks([0, 1], ["real data", "null"])
     a3.set_ylabel("share of 60 day windows with a\ntrend beyond the null's 95th pct.")
-    a3.set_title("CRSP windows trend no more than noise", loc="left")
+    a3.set_title("Real windows trend no more than noise", loc="left")
     plt.tight_layout()
     _source(fig, "left and middle: synthetic windows (true pull back 0.9, and pure random walks) "
                  "(results/narrative/trend_t2_phi.csv); right: CRSP residual windows against the sign flip null "
@@ -915,7 +919,7 @@ def nulls():
     ax.plot(np.cumsum(q6.block_flip(x, 21, 3)), color=NULL, linestyle=":", label="block sign flip: one sign per 21 days")
     ax.set_xlabel("trading day")
     ax.set_ylabel("spread (cumulative log residual)")
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=10, loc="upper left")
     ax.set_title("Three nulls: the same daily sizes, reversion removed beyond the block length", loc="left")
     plt.tight_layout()
     _source(fig, f"{SYN} (results/narrative/showcase/nulls_example.csv).")
@@ -977,7 +981,7 @@ def one_window_spread():
     ax.set_xlabel("fitted φ on a 126-day window (1 = no pull back)")
     ax.set_ylabel("windows")
     ax.set_title(f"{len(real)} windows of one pair: real and null overlap, only the pooled comparison separates them", loc="left")
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=10, loc="upper left")
     plt.tight_layout()
     _source(fig, f"Yahoo Finance daily prices of {row['ticker_a']} and {row['ticker_b']}, 2006 to 2024, windows every 21 "
                  f"days (our HMM data, not in this repo); dashed lines: medians.")
@@ -999,14 +1003,14 @@ def power_detail():
     a1.set_xlabel("planted OU share (in a fifth of the stocks)")
     a1.set_ylabel("share of simulated markets\nwhere real beats the null")
     a1.set_title("Constant reversion is found; episodes much less", loc="left")
-    a1.legend(fontsize=8, loc="upper left")
+    a1.legend(fontsize=10, loc="upper left")
     for arm, c, lab in (("true", REAL, "true residual"), ("pca", FOURTH, "after PCA")):
         g = reg[(reg.kind == "switching") & (reg.arm == arm)].sort_values("pi_stress")
         a2.errorbar(g.pi_stress, g.pooled_detect, yerr=[g.pooled_detect - g.pooled_lo90, g.pooled_hi90 - g.pooled_detect],
                     fmt="o-", color=c, capsize=3, label=lab)
     a2.set_xlabel("OU share in stressed periods (15% of days)")
     a2.set_title("Reversion that switches on in stress: lost through PCA", loc="left")
-    a2.legend(fontsize=8, loc="upper left")
+    a2.legend(fontsize=10, loc="upper left")
     for a in (a1, a2):
         a.set_ylim(-0.03, 1.05)
     _thresholds(a2)
@@ -1076,11 +1080,11 @@ def _found_methods(a1):
         a1.plot([lo, hi], [i, i], color=NULL, linewidth=5, alpha=0.5, solid_capstyle="round", label="null (range of draws)" if i == 0 else None)
         a1.plot(real, i, "o", color=REAL, markersize=7, label="real" if i == 0 else None)
     a1.axhline(len(m) - 0.5, color=GREY, linewidth=0.8)
-    a1.set_yticks(y, [r[0] for r in rows], fontsize=8)
+    a1.set_yticks(y, [r[0] for r in rows], fontsize=10)
     a1.invert_yaxis()
     a1.set_xlabel("pooled OU skill against a random walk\n(60-day windows, 5 days ahead)")
     a1.set_title("Residualizations and filters", loc="left")
-    a1.legend(fontsize=8, loc="upper left")
+    a1.legend(fontsize=10, loc="upper left")
 
 
 def _found_conditions(a2):
@@ -1095,11 +1099,11 @@ def _found_conditions(a2):
             labels.append(f"{mname}, {fname}")
             i += 1
     a2.axvline(0, color=GREY, linewidth=0.8)
-    a2.set_yticks(range(len(labels)), labels, fontsize=8)
+    a2.set_yticks(range(len(labels)), labels, fontsize=10)
     a2.invert_yaxis()
     a2.set_xlabel("gain in log loss over OU's own statistics, %\n(90% interval)")
     a2.set_title("Market conditions as a warning", loc="left")
-    a2.legend(fontsize=8, loc="upper right")
+    a2.legend(fontsize=10, loc="upper right")
 
 
 def _found_subgroups(a3):
@@ -1108,11 +1112,11 @@ def _found_subgroups(a3):
         a3.plot(e.z, np.arange(len(e)), mk, color=REAL, markersize=6, mfc="white" if mk == "s" else REAL, label=lab)
     a3.axvspan(-1.645, 1.645, color=NULL, alpha=0.15, linewidth=0, label="null: 90% band")
     a3.axvline(0, color=NULL, linewidth=1)
-    a3.set_yticks(range(len(e)), [ENDPOINTS[x.split("_")[0]] for x in e.endpoint], fontsize=8)
+    a3.set_yticks(range(len(e)), [ENDPOINTS[x.split("_")[0]] for x in e.endpoint], fontsize=10)
     a3.invert_yaxis()
     a3.set_xlabel("real against the null\n(null standard deviations)")
     a3.set_title("Subgroups (fixed before the run)", loc="left")
-    a3.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False)
+    a3.legend(fontsize=10, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False)
 
 
 if __name__ == "__main__":

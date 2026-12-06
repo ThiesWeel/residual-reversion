@@ -224,7 +224,7 @@ def exploration_forest():
         for v in vs:
             r = STATE[a].get(v)
             if r is None:
-                axes[0].text(XLIM[0] + 0.002, ypos[v] + off[a], "TCN dropped before running", va="center", fontsize=7,
+                axes[0].text(XLIM[0] + 0.002, ypos[v] + off[a], "TCN dropped before running", va="center", fontsize=9,
                              color=COLORS["closure"])
                 continue
             s = r["summary"]
@@ -242,7 +242,7 @@ def exploration_forest():
                         offscale.append(f"{'null' if k.endswith('null') else 'real'} {d['mean']:+.3f}")
                 if offscale:
                     ax.text(XLIM[0] + 0.002, y, f"{a.upper()} off scale: " + ", ".join(offscale), va="center", ha="left",
-                            fontsize=7, color=COLORS[a], bbox=dict(facecolor="white", edgecolor="none", pad=1))
+                            fontsize=9, color=COLORS[a], bbox=dict(facecolor="white", edgecolor="none", pad=1))
     for ax in axes:
         ax.axvline(0, color=COLORS["closure"], lw=1)
         ax.set_xlim(*XLIM)
