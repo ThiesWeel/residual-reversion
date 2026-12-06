@@ -1,51 +1,117 @@
-# Mean reversion in US equity residuals: is it there, and can a neural network time it?
+# Machine learning on top of local mean-reversion models for US equity residuals
 
-**TL;DR.** Plain OU captures a small but real reversion in US equity residuals. Its forecast of how far a stretched residual spread closes ranks windows better on real data than on a sign-flip null: by +0.059 in rank correlation on the test period from 2019 (90% interval +0.021 to +0.094), against +0.013 on the development data to 2018. CNNs and TCNs add nothing reliable on top. Their extra signal over OU is as large on the sign-flip null as on real data, and the network picked on development data failed the pre-registered rule on the test period.
+**TL;DR.** Can a machine learning layer tell in advance when a mean reversion model (OU) on US stock residuals will be wrong? A little. A network trained on real residuals ranks OU's errors better than the same network trained on a null without reversion, by 0.004 to 0.006 on a rank correlation of about 0.25, in three data sets the search never touched. That is too small, so far, to help pick trades.
 
-![Test period: rank correlation with the closure target for the picked CNN and the OU closure baseline, real CRSP data against the sign-flip null](results/narrative/evidence/E1_cnn_tcn_test.png)
+**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. We asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market we show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge. We built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null. Plain OU finds a small but real reversion. A network that predicts closure beats OU, but by as much on the null. A judge of OU's error trained on real data knows a little more than one trained on the null, confirmed on unseen stocks and in two unseen periods.
 
-*Test period (windows from 2019, 110 test stocks). Black: real CRSP residual spreads; orange: the same series with every daily move given a random sign. OU (closure baseline) separates real from null; the CNN's margin over OU is larger on the null. Bars are 90% intervals over months.*
+*Scope.* Daily CRSP data, 1999 to 2025, the largest 25% of US common stocks each day. Residuals from rolling PCA ($k = 18$). A test period from 2019, kept closed until the end. The years 1985 to 1998 were built only for one final check of the judge.
 
-## What was tested
+**The notebooks**
 
-* **Data.** CRSP daily, a point-in-time universe: the top 25% of US common stocks by market cap at the previous close, delisted stocks included, 1999 to 2025. Splits by time only: development to 2018, test from 2019.
-* **Residuals.** Two stage rolling PCA that handles stocks entering and leaving, with $k = 18$ factors (the Marchenko Pastur edge). Residuals are cumulated into a spread per stock.
-* **The null, and its power.** Every daily residual move gets a random sign: volatility clustering and fat tails stay, the direction (and with it any reversion) goes. On synthetic markets of CRSP size, a constant OU share of about 0.3 in a fifth of stocks is detected 80% of the time on the true residual, and about 0.5 through the PCA pipeline. As a forecaster of the spread's level, per stock OU does not beat this null (skill gap −0.051 at 252 day windows, 21 days ahead); as a ranker of how much a stretched spread closes, it does (above).
-* **CNN and TCN.** Input: 126 days of a residual spread, its daily moves and market volatility. Target: how much the gap closes over the next $H = 10$ days, against the OU closure baseline
-$$y = \frac{|\tilde Y_M| - \frac{1}{H}\sum_{k=1}^{H}|\tilde Y_{M+k}|}{\sigma_{\text{pre}}}, \qquad \hat y_{\text{OU}} = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \frac{1}{H}\sum_{k=1}^{H}\hat\phi^{k}\right).$$
-A search over window length, horizon, screens and inputs, 5 fold cross validation grouped by stock, for a CNN and a TCN of equal size. Pick rule, fixed before the test run: the gap over OU is larger on real data than on the null, and real minus null is above 0. The pick, a CNN with the Avellaneda Lee screen, beat OU by +0.038 on real data and +0.033 on the null (the TCN with the same setup: +0.032 and +0.030). On the test period it beat OU by +0.021 on real data and +0.044 on the null, and once trend strength is controlled for its real minus null is +0.033 (−0.004 to +0.069): **it does not count**.
-* **HMM.** A regime model on 30 CRSP residual spreads has a better predictive density than a Gaussian single regime model in 20 of 30 stocks, and than a Student t single regime model in 0 of 30. On 42 stock pairs (Yahoo prices): 52% and 0% (interval up to 6%). Heavy tails, not regimes.
+* **This page (5 minutes).** The question, how we tested it without a ground truth, and the answer.
+* **[Methods](notebooks/01_methods.ipynb).** How the residuals are built and why $k = 18$, the null and how much reversion it can detect, and where we looked for stronger reversion without finding it.
+* **[The effect of regime history](notebooks/01b_effect_of_regime_history.ipynb).** On a synthetic market, how the path before a window moves OU's fit on days that are identical in every history.
+* **[Assessing OU with networks](notebooks/02_assessing_ou.ipynb).** A network that predicts closure against OU, and a judge that predicts OU's error, with a synthetic control and a paired test.
 
-## Three checks on the CNN pick (development data)
+## 1. Where the question comes from
 
-* **Part of the edge is a one-day bounce.** With the first day after the window left out of the target, real minus null falls from +0.015 to +0.009 (−0.002 to +0.019), for the CNN and for OU alike.
-* **Half of the CNN's extra over OU comes from ranking dates.** With the target demeaned by date, the CNN's gap over OU halves (+0.037 to +0.017), on real and null alike; real minus null is unchanged (+0.016).
-* **The real and null models attribute to the same part of the window.** Their integrated gradients profiles over lags correlate 0.96; the last 5 days carry 42% of the attribution on real data and 38% on the null.
+Can a neural network tell, from a window of a spread (a stock's residual returns added up over time), when OU can be trusted? That was my master's thesis proposal from May 2026, accepted by the Time Series Intelligence group at the Pattern Recognition Lab, FAU. I continued it as an independent project.
+
+The universe is, each day, the largest 25% of US common stocks by market value at the previous close, about 1,000 stocks. Stocks that later fail stay in, so no result is flattered by survivors.
+
+![The universe: how many stocks qualify each day, and how many former members left the data each year](figures/universe.png)
+
+## 2. Why OU cannot simply be trusted
+
+The plan is a chain from returns to an ML layer on top of OU, and every link is a choice.
+
+![The plan as a chain: daily returns, residuals, spread, OU fit, signal, and an ML layer on top](figures/plan.png)
+
+The first choice is what counts as common to all stocks. Standard counting rules disagree. Rules that count only factors moving nearly all stocks give 1 to 4, and the noise edge of random matrix theory, which also counts industry and style factors, gives 18. Reasonable choices also disagree on which stocks revert fastest (rank correlation 0.75).
+
+![One simulated stock under three choices of k gives three spreads; five counting rules disagree on k](figures/residuals.png)
+
+We estimate the factors by principal component analysis (PCA) over the past 252 days, in two stages so that stocks can enter and leave the universe, and keep $k = 18$ factors, close to the 15 eigenportfolios of Avellaneda and Lee. No rule finds the right $k$, and the results do not hang on it. OU's forecast skill is never above the null with $k$ = 6, 18 or 50, or with the market alone.
+
+The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market we let histories start with random blocks of calm, stress and rotation, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a quarter of the fit's own noise, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
+
+![Left: one synthetic stock's fitted phi after 40 histories, on identical days. Right: how far a stock's fit moves between histories, fading as the blocks leave the PCA windows](figures/regime_history.png)
+
+**Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, judge OU against a null, and need a judge on top of it.
+
+## 3. How we tested without a ground truth
+
+We run the same pipeline on the real residuals and on the null, the same residuals with a random sign on every daily move. The null keeps the size of every move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
+
+![A simulated spread and its null: same volatility, no pull back](figures/null_example.png)
+
+Whatever a model finds in the null is not reversion, so only real minus null counts. To check the test's strength, we planted reversion of known strength in simulated markets. The test finds it 80% of the time once a fifth of the stocks have an OU share (the part of the residual that reverts) of 0.3, or 0.5 after our PCA step.
+
+![How often the test finds planted reversion, by its strength](figures/power.png)
+
+**Verdict.** Real minus null measures what the null cannot explain, which is reversion together with anything else that lives in the signs of the moves, such as momentum, skew and the leverage effect. Weaker reversion, or reversion only in stressed periods, could hide.
+
+## 4. Does OU find real reversion?
+
+As a forecast of the next moves, OU barely differs from the null. Real minus null in forecast skill stays between −0.003 and +0.008 up to 60-day windows, and falls to −0.051 at 252 days (left).
+
+As a prediction of how much a stretched spread closes over the next 10 days, it does better, 0.292 against 0.234 on the null in the test period (right), on windows screened the same way. The difference, +0.059 (90% interval +0.021 to +0.094), is what the null cannot explain. On other stocks before 2019 it was only +0.013.
+
+![Left: OU's forecast skill, real minus null, by window and horizon. Right: how well OU and the CNN rank how far stretched spreads close, real against the null, in the test period](figures/hero.png)
+
+**Verdict.** Plain OU finds a small effect that the null cannot explain.
+
+## 5. Can a network predict closure better than OU?
+
+We trained a CNN and a TCN to predict how much of a stretched spread closes over the next 10 days, from 126-day windows of the spread, its daily moves and market volatility, against OU's own prediction,
+
+$$y = \frac{|\tilde Y_M| - \frac{1}{H}\sum_{k=1}^{H}|\tilde Y_{M+k}|}{\sigma_{\text{pre}}}, \qquad \hat c = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \frac{1}{H}\sum_{k=1}^{H}\hat\phi^{k}\right),$$
+
+with $|\tilde Y_M|$ the gap at the end of the fit days, $\sigma_{\text{pre}}$ the stock's daily residual volatility over the year before the window, and $\hat\phi$ the share of a gap that OU expects to remain after one day.
+
+A rule fixed before the test run picked one setup on the development data, a CNN on windows that pass Avellaneda and Lee's filter. On the test period it beat OU by +0.021 on real data but by +0.044 on the null, so it fails the rule. About half of its edge ranks dates rather than stocks, on real data and on the null alike.
+
+**Verdict.** A network beats OU's prediction, but what it adds is not reversion.
+
+## 6. Can a layer above OU judge the fit?
+
+A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat c|$, from the spread and from signals outside the model (volatility, liquidity), from the residualization (how the factor structure moved) and from OU's own fit.
+
+* **The standard test finds nothing.** CNN, TCN, GRU, transformer and boosting judges rank OU's error about as well on the null as on real data.
+* **The judges work.** On a synthetic market where OU's accuracy switches and market volatility shows it, they pass. On real data OU's accuracy barely changes beyond noise, so there is little to judge.
+* **What the judge reads.** Most of the CNN judge's output follows OU's own bet, its predicted closure, the gap and $\hat\phi$, on real data and on the null alike ([notebook 2](notebooks/02_assessing_ou.ipynb), section 7).
+* **A paired test finds a small real signal.** Scored on the same windows, the CNN trained on real data ranks OU's error better than the CNN trained on the null. It held at +0.006 (+0.003 to +0.010) on 192 stocks no model had seen, +0.005 (+0.004 to +0.006) on 124,782 windows of 2,505 stocks from 1985 to 1998, and +0.004 (+0.003 to +0.006) on 61,440 windows of 1,020 stocks from 2019 to 2025. Neither set of years had been built before. Only the judge with the base inputs held.
+
+![Left: real minus null for each judge, on the synthetic control and on real data. Right: the paired test on unseen stocks and unseen years](figures/judge.png)
+
+**Verdict.** A judge above OU learns a small, real part of when OU will be wrong. It does not yet help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
+
+## 7. What we do not claim
+
+We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is small, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
+
+**Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
 
 ## Where to look
 
-* [`residual_reversion/universe.py`](residual_reversion/universe.py): the point-in-time universe, rebuilt every day from the previous close, delisted stocks included.
-* [`residual_reversion/factor_residuals.py`](residual_reversion/factor_residuals.py): the rolling PCA residuals for a changing universe.
-* [`narrative/power_check.py`](narrative/power_check.py): the sign-flip null test and its power on synthetic markets with planted reversion.
-* [`tests/`](tests/) and the `test_*.py` files next to the scripts: unit tests, and [`tests/test_readme_public_numbers.py`](tests/test_readme_public_numbers.py), which checks every number in this README against its results file.
-
-Notebooks:
-* [cnn_tcn_procedure](notebooks/cnn_crsp/cnn_tcn_procedure.ipynb): the CNN and TCN study, from the target to the test period and the three checks.
-* Evidence, one question each: [E0](notebooks/evidence/E0_synthetic_validation.ipynb) recovery and power on synthetic data, [E1](notebooks/evidence/E1_cnn_filter.ipynb) the first CNN (Fama-French portfolios), [E2](notebooks/evidence/E2_ou_against_null.ipynb) OU against the null on CRSP, [E3](notebooks/evidence/E3_residualization.ipynb) residualization, [E4](notebooks/evidence/E4_detrending.ipynb) detrending, [E5](notebooks/evidence/E5_operating_conditions.ipynb) operating conditions, [E6](notebooks/evidence/E6_heterogeneity.ipynb) heterogeneity, [E7](notebooks/evidence/E7_route.ipynb) cointegration and the regime model.
-* Procedures: [cnn_procedure](notebooks/cnn_procedure/cnn_procedure.ipynb) (the first CNN step by step) and [hmm_procedure](notebooks/hmm_procedure/hmm_procedure.ipynb) (the HMM on one pair).
-
-Design notes with their decision rules were written before each run: [`narrative/cnn_crsp/DESIGN.md`](narrative/cnn_crsp/DESIGN.md), [`narrative/route/HMM_DESIGN.md`](narrative/route/HMM_DESIGN.md), [`narrative/heterogeneity/DESIGN.md`](narrative/heterogeneity/DESIGN.md).
+* The notebooks [Methods](notebooks/01_methods.ipynb), [The effect of regime history](notebooks/01b_effect_of_regime_history.ipynb) and [Assessing OU with networks](notebooks/02_assessing_ou.ipynb).
+* [`residual_reversion/universe.py`](residual_reversion/universe.py), the point-in-time universe, rebuilt every day from the previous close, delisted stocks included.
+* [`residual_reversion/factor_residuals.py`](residual_reversion/factor_residuals.py), the rolling PCA residuals for a changing universe.
+* [`narrative/power_check.py`](narrative/power_check.py), the null test and its power on simulated markets with planted reversion.
+* [`tests/`](tests/) and the `test_*.py` files next to the scripts, unit tests, and [`tests/test_readme_public_numbers.py`](tests/test_readme_public_numbers.py), which checks the numbers on this page against their results files.
+* Design notes with their decision rules, written before each run, in [`narrative/cnn_crsp/DESIGN.md`](narrative/cnn_crsp/DESIGN.md), [`narrative/regime_history/DESIGN.md`](narrative/regime_history/DESIGN.md), [`narrative/cnn_assess/DESIGN.md`](narrative/cnn_assess/DESIGN.md) with the search log [`narrative/cnn_assess/SEARCH.md`](narrative/cnn_assess/SEARCH.md), and [`narrative/heterogeneity/DESIGN.md`](narrative/heterogeneity/DESIGN.md).
+* Earlier work, including a regime-switching HMM on pair spreads that added nothing beyond fat tails, is in [`archive/`](archive/).
 
 ## How it was built
 
-The research questions, designs and decision rules are mine; much of the code was written with Claude Code in sessions I directed, and I checked every result.
+The research questions, designs and decision rules are mine. Much of the code was written with Claude Code in sessions I directed, and I checked every result.
 
-**Reproducing.** Tests: `pip install -e .` then `pytest tests narrative environment`. The notebooks read only the aggregate files in `results/`. Rerunning the CRSP work needs a WRDS subscription (`scripts/wrds_download.py`); E0 runs on synthetic data (`python narrative/e0_synthetic.py`).
+**Reproducing.** Install with `pip install -e .` and run the tests with `pytest tests narrative environment`. The notebooks read the aggregate files in `results/` and are edited by hand. The notebook on the effect of regime history reads the files that `narrative/regime_history/run_paths.py` makes. The figures are drawn by `narrative/make_universe_figure.py` (from CRSP), `narrative/make_regime_history_figure.py`, and the functions `hero`, `plan`, `residuals`, `null_example`, `power` and `judge` in `narrative/showcase.py`, each with a save path. Rerunning the CRSP work needs a Wharton Research Data Services (WRDS) subscription (`scripts/wrds_download.py`).
 
 ## Data and licence
 
 Wharton Research Data Services (WRDS) was used in preparing this project. This service and the data available thereon constitute valuable intellectual property and trade secrets of WRDS and/or its third-party suppliers. Data source: CRSP®, Center for Research in Security Prices, University of Chicago Booth School of Business. No CRSP data is included in this repository; the CRSP-based results can be reproduced only with a WRDS subscription.
 
-Fama-French factors and portfolios: Kenneth R. French Data Library. Pair prices: Yahoo Finance.
+Fama-French factors and portfolios come from the Kenneth R. French Data Library, pair prices from Yahoo Finance.
 
-Code: MIT licence (`LICENSE`). The previous README (26 November 2026) is kept as `archive/market_level/docs/README_v0.md`.
+Code is under the MIT licence (`LICENSE`). The previous README (26 November 2026) is kept as `archive/market_level/docs/README_v0.md`.

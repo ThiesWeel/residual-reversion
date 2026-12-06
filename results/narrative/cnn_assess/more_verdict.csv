@@ -1,0 +1,7 @@
+part,arch,finds_something,signals_add_it,counts
+1 track record,cnn,False,False,False
+2 rolling target,cnn,False,False,False
+4 industry and beta,cnn,False,False,False
+1 track record,tcn,False,False,False
+2 rolling target,tcn,False,False,False
+4 industry and beta,tcn,False,False,False

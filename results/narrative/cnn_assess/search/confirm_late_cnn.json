@@ -1,0 +1,91 @@
+{
+ "n_windows": {
+  "real": 61440,
+  "sign_flip": 56026
+ },
+ "n_stocks": {
+  "real": 1020,
+  "sign_flip": 1010
+ },
+ "ensemble": {
+  "d_on_real": 0.004497556323477342,
+  "second_difference": 0.003167769523876124,
+  "real_model_on_real": 0.24949704723552227,
+  "real_model_on_sign_flip": 0.2635136841117241,
+  "sign_flip_model_on_real": 0.24499949091204493,
+  "sign_flip_model_on_sign_flip": 0.2621838973121229,
+  "d_on_real_ci90": [
+   0.0031821826934397127,
+   0.005793226760394413
+  ],
+  "second_difference_ci90": [
+   0.0012235592351760207,
+   0.0049825498122993955
+  ]
+ },
+ "by_seed": [
+  {
+   "d_on_real": 0.007223489302602248,
+   "second_difference": 0.004041642545820512,
+   "real_model_on_real": 0.24940251811972958,
+   "real_model_on_sign_flip": 0.26297310692631043,
+   "sign_flip_model_on_real": 0.24217902881712733,
+   "sign_flip_model_on_sign_flip": 0.2597912601695287
+  },
+  {
+   "d_on_real": 0.021742368589145383,
+   "second_difference": 0.0005205206083518377,
+   "real_model_on_real": 0.24419928347850975,
+   "real_model_on_sign_flip": 0.2590319140640953,
+   "sign_flip_model_on_real": 0.22245691488936437,
+   "sign_flip_model_on_sign_flip": 0.23781006608330177
+  },
+  {
+   "d_on_real": 0.0051247496940630966,
+   "second_difference": 0.002892394346414834,
+   "real_model_on_real": 0.24386129317866284,
+   "real_model_on_sign_flip": 0.257119026222727,
+   "sign_flip_model_on_real": 0.23873654348459974,
+   "sign_flip_model_on_sign_flip": 0.2548866708750787
+  },
+  {
+   "d_on_real": 0.006300368830026354,
+   "second_difference": 0.0028478445723888746,
+   "real_model_on_real": 0.24697914324104311,
+   "real_model_on_sign_flip": 0.26193872937371887,
+   "sign_flip_model_on_real": 0.24067877441101676,
+   "sign_flip_model_on_sign_flip": 0.2584862051160814
+  },
+  {
+   "d_on_real": -0.000395168970071913,
+   "second_difference": 0.003693343829153095,
+   "real_model_on_real": 0.24401916663556047,
+   "real_model_on_sign_flip": 0.25703645800766906,
+   "sign_flip_model_on_real": 0.2444143356056324,
+   "sign_flip_model_on_sign_flip": 0.26112497080689406
+  }
+ ],
+ "epochs": [
+  {
+   "real": 10,
+   "sign_flip": 7
+  },
+  {
+   "real": 7,
+   "sign_flip": 4
+  },
+  {
+   "real": 6,
+   "sign_flip": 6
+  },
+  {
+   "real": 9,
+   "sign_flip": 5
+  },
+  {
+   "real": 5,
+   "sign_flip": 10
+  }
+ ],
+ "counts": true
+}

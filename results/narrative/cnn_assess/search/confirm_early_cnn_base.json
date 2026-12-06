@@ -1,0 +1,87 @@
+{
+ "n_windows": {
+  "real": 124782,
+  "sign_flip": 99568
+ },
+ "n_stocks": {
+  "real": 2505,
+  "sign_flip": 2498
+ },
+ "ensemble": {
+  "d_on_real": 0.004846550118497106,
+  "second_difference": 0.005446452222812093,
+  "real_model_on_real": 0.2462890397183014,
+  "real_model_on_sign_flip": 0.26799209344565733,
+  "sign_flip_model_on_real": 0.2414424895998043,
+  "sign_flip_model_on_sign_flip": 0.2685919955499723,
+  "d_on_real_ci90": [
+   0.003716349813478585,
+   0.005977702117221546
+  ],
+  "second_difference_ci90": [
+   0.0038604752598709823,
+   0.007080053003490882
+  ],
+  "d_on_real_ci90_12m_blocks": [
+   0.003033414509132905,
+   0.0065356930857602006
+  ],
+  "second_difference_ci90_12m_blocks": [
+   0.0034654430633573085,
+   0.0067288176190287525
+  ]
+ },
+ "by_seed": [
+  {
+   "d_on_real": 0.00850924887384294,
+   "second_difference": 0.009234706362492434,
+   "real_model_on_real": 0.24584851920284853,
+   "real_model_on_sign_flip": 0.26557754807170064,
+   "sign_flip_model_on_real": 0.2373392703290056,
+   "sign_flip_model_on_sign_flip": 0.26630300556035014
+  },
+  {
+   "d_on_real": 0.015406682127057147,
+   "second_difference": 0.0016098471260933,
+   "real_model_on_real": 0.24054709967899837,
+   "real_model_on_sign_flip": 0.2636438216388719,
+   "sign_flip_model_on_real": 0.22514041755194122,
+   "sign_flip_model_on_sign_flip": 0.24984698663790805
+  },
+  {
+   "d_on_real": 0.006016994528964398,
+   "second_difference": 0.005269571546760027,
+   "real_model_on_real": 0.24001841638689894,
+   "real_model_on_sign_flip": 0.26228403450818316,
+   "sign_flip_model_on_real": 0.23400142185793454,
+   "sign_flip_model_on_sign_flip": 0.2615366115259788
+  },
+  {
+   "d_on_real": 0.00382780349077666,
+   "second_difference": -0.000724916180130819,
+   "real_model_on_real": 0.2412619741898818,
+   "real_model_on_sign_flip": 0.26769173737101504,
+   "sign_flip_model_on_real": 0.23743417069910513,
+   "sign_flip_model_on_sign_flip": 0.26313901770010756
+  },
+  {
+   "d_on_real": 0.007485583515232541,
+   "second_difference": 0.012599535748133273,
+   "real_model_on_real": 0.24430995850159545,
+   "real_model_on_sign_flip": 0.2605514224622881,
+   "sign_flip_model_on_real": 0.2368243749863629,
+   "sign_flip_model_on_sign_flip": 0.2656653746951888
+  }
+ ],
+ "new_stocks_only": {
+  "d_on_real": 0.005332092551292494,
+  "second_difference": 0.0057388957542506,
+  "real_model_on_real": 0.2541657903127671,
+  "real_model_on_sign_flip": 0.28184080556211466,
+  "sign_flip_model_on_real": 0.2488336977614746,
+  "sign_flip_model_on_sign_flip": 0.28224760876507277
+ },
+ "counts": true,
+ "holds_12m_blocks": true,
+ "set": "base"
+}

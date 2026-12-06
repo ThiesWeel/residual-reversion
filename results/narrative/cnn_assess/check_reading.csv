@@ -1,0 +1,23 @@
+what,sample,rho,lo90,hi90
+a with size_next,real,0.33704863356318376,0.3318212132682041,0.34227605385816345
+a with vol20,real,0.17434494314677207,0.16914524932217856,0.17954463697136558
+a with closure,real,0.20635315344480434,0.2002806965893839,0.21242561030022478
+cnn base prediction with vol20 (test),real,0.502257385350706,,
+cnn base prediction with closure (test),real,0.7605639391864609,,
+cnn all prediction with vol20 (test),real,0.4714115982946146,,
+cnn all prediction with closure (test),real,0.7033281907379659,,
+tcn base prediction with vol20 (test),real,0.48328653137776945,,
+tcn base prediction with closure (test),real,0.6605043493317164,,
+tcn all prediction with vol20 (test),real,0.4877748500108899,,
+tcn all prediction with closure (test),real,0.6915878775237195,,
+a with size_next,sign_flip,0.33949045871224215,0.32921920372689667,0.34976171369758763
+a with vol20,sign_flip,0.19242330896558224,0.17974422177116467,0.2051023961599998
+a with closure,sign_flip,0.2131638086624119,0.20431390208921021,0.2220137152356136
+cnn base prediction with vol20 (test),sign_flip,0.5329098273340119,,
+cnn base prediction with closure (test),sign_flip,0.7735220999444717,,
+cnn all prediction with vol20 (test),sign_flip,0.4804323125143665,,
+cnn all prediction with closure (test),sign_flip,0.8004012961073855,,
+tcn base prediction with vol20 (test),sign_flip,0.5612412755675333,,
+tcn base prediction with closure (test),sign_flip,0.6294952146895588,,
+tcn all prediction with vol20 (test),sign_flip,0.5350205710617263,,
+tcn all prediction with closure (test),sign_flip,0.7189247429548448,,

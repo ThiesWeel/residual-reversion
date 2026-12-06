@@ -1,9 +1,11 @@
-"""Every number in the public README (README.md, 2 December 2026) matches its source file.
+"""Every number in the public README matches its source file, computed here independently of narrative/showcase.py.
 
-Sources: the CNN and TCN study's aggregates in results/narrative/cnn_crsp/v2/ (exploration, test run, checks),
-the HMM on CRSP in results/narrative/route/hmm_crsp_rule.csv, the evidence numbers (narrative/evidence_numbers.py,
-computed from results files), the run settings in residual_reversion/config.py, and the executed HMM procedure
-notebook for the 42 pairs. The README prints negative numbers with the unicode minus.
+tests/test_showcase_numbers.py checks that README.md equals its template filled with showcase.numbers(); this test
+recomputes the same numbers directly from the files, so a mistake in showcase.numbers() is caught as well.
+Sources: the CNN and TCN study's aggregates in results/narrative/cnn_crsp/v2/ (exploration, test run, checks), the
+HMM on CRSP in results/narrative/route/hmm_crsp_rule.csv, the stored HMM pair run (hmm3_per_pair.csv), the evidence
+numbers (narrative/evidence_numbers.py), the power, counting rule and forecast skill tables in results/narrative/, and
+the run settings in residual_reversion/config.py. The README prints negative numbers with the unicode minus.
 """
 import json
 import sys
@@ -15,7 +17,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "narrative"), str(ROOT)]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
-V2 = ROOT / "results" / "narrative" / "cnn_crsp" / "v2"
+NAR = ROOT / "results" / "narrative"
+V2 = NAR / "cnn_crsp" / "v2"
 
 
 def load(p):
@@ -44,74 +47,43 @@ C = CHK["checks_12"]["cnn:screen_al"]["checks"]
 ORIG, DAY1, DEMEAN = C["original"], C["from day M+1 (day 1 move left out)"], C["demeaned by date"]
 
 
-def test_tldr_closure_baseline():
+def test_closure_baseline():
+    m = PICK["metrics"]
     d = DIFF["closure real minus null"]
-    assert f"by {s3(mean(d))} in rank correlation on the test period from 2019 (90% interval {interval(d)})" in README
-    assert f"against {s3(ORIG['closure']['real_minus_null']['mean'])} on the development data to 2018" in README
+    assert (f"it does better, {m['real']['closure_spearman'][0]:.3f} against {m['sign_flip']['closure_spearman'][0]:.3f} "
+            f"on the null in the test period") in README
+    assert f"The difference, {s3(mean(d))} (90% interval {interval(d)}), is what the null cannot explain." in README
+    assert f"On other stocks before 2019 it was only {s3(ORIG['closure']['real_minus_null']['mean'])}." in README
 
 
-def test_test_period_setup():
+def test_forecast_skill_grid():
+    g = pd.read_csv(NAR / "q6_null_grid.csv")
+    g["gap"] = g.real_pooled - g.sign_flip_pooled
+    short = g[g.W <= 60].gap
+    long_ = g[(g.W == 252) & (g.H == 21) & (g.fit == "detrended (D1 c, D2 a)")].gap.iloc[0]
+    assert (f"stays between {s3(short.min())} and {s3(short.max())} up to 60-day windows, and falls to {s3(long_)} "
+            f"at 252 days") in README
+
+
+def test_network_setup():
     cfg = PICK["cfg"]
-    assert f"{PICK['real_counts']['test']['stocks']} test stocks" in README
-    assert f"Input: {cfg['N']} days of a residual spread" in README
-    assert f"next $H = {cfg['H']}$ days" in README
-    assert PICK["name"] == "screen_al" and cfg["arch"] == "cnn" and "a CNN with the Avellaneda Lee screen" in README
-
-
-def test_exploration_pick_and_tcn():
-    assert (f"beat OU by {s3(CNN_DEV['cnn_minus_closure_real']['mean'])} on real data and "
-            f"{s3(CNN_DEV['cnn_minus_closure_null']['mean'])} on the null") in README
-    assert (f"(the TCN with the same setup: {s3(TCN_DEV['cnn_minus_closure_real']['mean'])} and "
-            f"{s3(TCN_DEV['cnn_minus_closure_null']['mean'])})") in README
+    assert f"over the next {cfg['H']} days, from {cfg['N']}-day windows of the spread" in README
+    assert PICK["name"] == "screen_al" and cfg["arch"] == "cnn"
+    assert "picked one setup on the development data, a CNN on windows that pass Avellaneda and Lee's filter" in README
 
 
 def test_test_period_result():
-    assert (f"it beat OU by {s3(mean(DIFF['cnn minus closure, real']))} on real data and "
-            f"{s3(mean(DIFF['cnn minus closure, null']))} on the null") in README
-    d = DIFF["cnn real minus null, given trend"]
-    assert f"its real minus null is {s3(mean(d))} ({interval(d)})" in README
-    assert PICK["verdict"]["counts"] is False and "**it does not count**" in README
-    assert PICK["verdict"]["beats_null_given_trend"] is False
+    assert (f"On the test period it beat OU by {s3(mean(DIFF['cnn minus closure, real']))} on real data but by "
+            f"{s3(mean(DIFF['cnn minus closure, null']))} on the null, so it fails the rule.") in README
+    assert PICK["verdict"]["counts"] is False and PICK["verdict"]["beats_null_given_trend"] is False
 
 
-def test_check_day_one():
-    m0, m1 = ORIG["model"]["real_minus_null"], DAY1["model"]["real_minus_null"]
-    assert f"falls from {s3(m0['mean'])} to {s3(m1['mean'])} ({interval(m1)})" in README
-    # the same for the OU closure baseline (for OU alike)
-    assert s3(DAY1["closure"]["real_minus_null"]["mean"]) == s3(m1["mean"])
-
-
-def test_check_demean():
-    a, b = ORIG["model_minus_closure"], DEMEAN["model_minus_closure"]
-    assert f"halves ({s3(a['real']['mean'])} to {s3(b['real']['mean'])})" in README
-    assert 0.4 < b["real"]["mean"] / a["real"]["mean"] < 0.6
-    assert 0.4 < b["sign_flip"]["mean"] / a["sign_flip"]["mean"] < 0.6          # on real and null alike
-    assert f"real minus null is unchanged ({s3(DEMEAN['model']['real_minus_null']['mean'])})" in README
-
-
-def test_check_attribution():
-    corr = CHK["profile_correlations"]["cnn:screen_al:real vs cnn:screen_al:sign_flip"]
-    assert f"correlate {corr:.2f}" in README
-    A = CHK["attribution"]
-    last5 = {k: sum(A[f"cnn:screen_al:{k}"]["by_lag"][:5]) / sum(A[f"cnn:screen_al:{k}"]["by_lag"]) for k in ("real", "sign_flip")}
-    assert f"the last 5 days carry {last5['real']:.0%} of the attribution on real data and {last5['sign_flip']:.0%} on the null" in README
-
-
-def test_hmm_crsp():
-    r = pd.read_csv(ROOT / "results" / "narrative" / "route" / "hmm_crsp_rule.csv").iloc[0]
-    n = int(r.stocks)
-    assert f"on {n} CRSP residual spreads" in README
-    assert f"in {int(r.better_than_ar1_garch)} of {n} stocks" in README
-    assert f"in {int(r.better_than_ar1_tgarch)} of {n}." in README
-
-
-def test_hmm_pairs_match_the_procedure_notebook():
-    nb = json.loads((ROOT / "notebooks" / "hmm_procedure" / "hmm_procedure.ipynb").read_text(encoding="utf-8"))
-    out = "".join("".join(o.get("data", {}).get("text/plain", [])) for c in nb["cells"] if c["cell_type"] == "code"
-                  for o in c.get("outputs", []))
-    assert "after the drop rules: the test set          42" in out and "On 42 stock pairs" in README
-    assert "AR(1)+GARCH  log_score     42         0.524" in out and "52% and 0% (interval up to 6%)" in README
-    assert "Student t AR(1)+GARCH  log_score     42         0.000 -0.000  0.061" in out
+def test_counting_rules():
+    k = pd.read_csv(NAR / "k_rules_summary.csv").set_index("rule")["median"]
+    strong = [int(k[r]) for r in ("k_bai_ng", "k_onatski", "k_gap", "k_ah")]      # rules that count only strong factors
+    assert (f"moving nearly all stocks give {min(strong)} to {max(strong)}, and the noise edge of random matrix theory, "
+            f"which also counts industry and style factors, gives {int(k['k_mp'])}") in README
+    assert f"($k = {int(k['k_mp'])}$)" in README and f"keep $k = {int(k['k_mp'])}$ factors" in README
 
 
 def num(nb, key):
@@ -120,10 +92,9 @@ def num(nb, key):
 
 
 EVIDENCE = [
-    ("E3", "k_mp_med", "with $k = {}$ factors"),
-    ("E0", "pw_c_80", "a constant OU share of about {} in a fifth of stocks is detected 80% of the time"),
-    ("E0", "pw_p_80", "and about {} through the PCA pipeline"),
-    ("E2", "gap252_det", "(skill gap {} at 252 day windows"),
+    ("E3", "rank_median", "disagree on which stocks revert fastest (rank correlation {})"),
+    ("E0", "pw_c_80", "have an OU share (the part of the residual that reverts) of {}"),
+    ("E0", "pw_p_80", "or {} after our PCA step"),
 ]
 
 
@@ -132,10 +103,17 @@ def test_evidence_number(nb, key, template):
     assert template.format(num(nb, key)) in README
 
 
+def test_power_level():
+    pc = pd.read_csv(NAR / "power_curve.csv")
+    pc = pc[(pc.source == "synthetic") & (pc.fit == "d1c_d2a")].sort_values("pi")
+    import numpy as np
+    assert f"{np.interp(0.8, pc.pooled_detect_rate, pc.pi):.1f}" == num("E0", "pw_c_80")
+    assert "The test finds it 80% of the time once a fifth of the stocks" in README
+
+
 def test_universe_and_split_settings():
-    from residual_reversion import config
     src = (ROOT / "residual_reversion" / "config.py").read_text(encoding="utf-8")
-    assert 'top: float = 0.25' in src and "the top 25% of US common stocks" in README
-    assert 'start: str = "1999-' in src and "delisted stocks included, 1999 to 2025" in README
-    assert 'val_end: str = "2018-12-31"' in src and "development to 2018, test from 2019" in README
-    assert config is not None
+    assert 'top: float = 0.25' in src and "the largest 25% of US common stocks" in README
+    assert 'start: str = "1999-' in src and 'end: str = "2025-' in src and "Daily CRSP data, 1999 to 2025" in README
+    assert 'val_end: str = "2018-12-31"' in src and "test period from 2019" in README
+    assert 'window: int = 252' in src and "over the past 252 days" in README

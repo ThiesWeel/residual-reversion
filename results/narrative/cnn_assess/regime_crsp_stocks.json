@@ -1,0 +1,12 @@
+{
+ "stocks": 727,
+ "persistence_real": -0.02763826899177487,
+ "persistence_null": 0.0003284198684370182,
+ "real_minus_null": -0.027966688860211888,
+ "ci90": [
+  -0.12009168333117594,
+  0.056028284300859946
+ ],
+ "skill_sd_over_stocks_real": 0.15279487789718227,
+ "skill_sd_over_stocks_null": 0.15663578499294503
+}

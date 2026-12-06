@@ -59,7 +59,7 @@ def save_rerun(cfg: dict, meta: dict, reasons: dict, path: Path, name: str = "Re
         raise ValueError(f"give a reason for every changed setting; missing: {missing}")
     if not d:
         raise ValueError("nothing differs from Rerun 3; there is nothing to rerun")
-    lines = [f"# {name}: a config saved from notebooks/hmm_procedure/hmm_procedure.ipynb on {date.today()}.",
+    lines = [f"# {name}: a config saved from notebooks/03_hmm.ipynb on {date.today()}.",
              "# Changes against Rerun 3 (hmm_config_rerun3.yaml), each with your reason:"]
     for k, old, new in d:
         lines.append(f"#   {k}: {old} -> {new}   reason: {reasons[k]}")

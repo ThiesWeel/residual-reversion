@@ -1,0 +1,304 @@
+{
+ "arch": "tcn",
+ "set": "base",
+ "target": "a_roll",
+ "folds": [
+  {
+   "fold": 0,
+   "real_rho": 0.2786977010362086,
+   "real_rho_given_trend": 0.24379682317980125,
+   "real_linear_c_rho": 0.23158648745626323,
+   "real_n": {
+    "train": 66985,
+    "stop": 7402,
+    "eval": 18991
+   },
+   "real_epochs": {
+    "epochs_run": 4,
+    "best_epoch": 1
+   },
+   "sign_flip_rho": 0.2879390883154977,
+   "sign_flip_rho_given_trend": 0.2549858828910299,
+   "sign_flip_linear_c_rho": 0.2326560889423116,
+   "sign_flip_n": {
+    "train": 61105,
+    "stop": 6419,
+    "eval": 17238
+   },
+   "sign_flip_epochs": {
+    "epochs_run": 5,
+    "best_epoch": 2
+   },
+   "real_minus_null": -0.009241387279289082
+  },
+  {
+   "fold": 1,
+   "real_rho": 0.27801814245238293,
+   "real_rho_given_trend": 0.24510546670504973,
+   "real_linear_c_rho": 0.22115751081249962,
+   "real_n": {
+    "train": 67428,
+    "stop": 7124,
+    "eval": 18826
+   },
+   "real_epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "sign_flip_rho": 0.2984273145719561,
+   "sign_flip_rho_given_trend": 0.2687625596905386,
+   "sign_flip_linear_c_rho": 0.24750152274582382,
+   "sign_flip_n": {
+    "train": 61002,
+    "stop": 6784,
+    "eval": 16976
+   },
+   "sign_flip_epochs": {
+    "epochs_run": 6,
+    "best_epoch": 3
+   },
+   "real_minus_null": -0.02040917211957316
+  },
+  {
+   "fold": 2,
+   "real_rho": 0.28925869073733396,
+   "real_rho_given_trend": 0.25470766140010337,
+   "real_linear_c_rho": 0.22365299768033822,
+   "real_n": {
+    "train": 66149,
+    "stop": 7824,
+    "eval": 19405
+   },
+   "real_epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "sign_flip_rho": 0.2875884910106154,
+   "sign_flip_rho_given_trend": 0.25703547961957723,
+   "sign_flip_linear_c_rho": 0.22342230466261656,
+   "sign_flip_n": {
+    "train": 59547,
+    "stop": 7424,
+    "eval": 17791
+   },
+   "sign_flip_epochs": {
+    "epochs_run": 8,
+    "best_epoch": 5
+   },
+   "real_minus_null": 0.0016701997267185575
+  },
+  {
+   "fold": 3,
+   "real_rho": 0.28404397321314395,
+   "real_rho_given_trend": 0.24701603852271406,
+   "real_linear_c_rho": 0.24065420097913942,
+   "real_n": {
+    "train": 68899,
+    "stop": 7628,
+    "eval": 16851
+   },
+   "real_epochs": {
+    "epochs_run": 6,
+    "best_epoch": 3
+   },
+   "sign_flip_rho": 0.28883518678550935,
+   "sign_flip_rho_given_trend": 0.25242295687584027,
+   "sign_flip_linear_c_rho": 0.23525486609724527,
+   "sign_flip_n": {
+    "train": 62990,
+    "stop": 6242,
+    "eval": 15530
+   },
+   "sign_flip_epochs": {
+    "epochs_run": 6,
+    "best_epoch": 3
+   },
+   "real_minus_null": -0.004791213572365394
+  },
+  {
+   "fold": 4,
+   "real_rho": 0.28030344740112173,
+   "real_rho_given_trend": 0.2420570007469399,
+   "real_linear_c_rho": 0.23610574198061707,
+   "real_n": {
+    "train": 66409,
+    "stop": 7664,
+    "eval": 19305
+   },
+   "real_epochs": {
+    "epochs_run": 4,
+    "best_epoch": 1
+   },
+   "sign_flip_rho": 0.2891398032735236,
+   "sign_flip_rho_given_trend": 0.2597642831584844,
+   "sign_flip_linear_c_rho": 0.24218835630954216,
+   "sign_flip_n": {
+    "train": 61033,
+    "stop": 6502,
+    "eval": 17227
+   },
+   "sign_flip_epochs": {
+    "epochs_run": 5,
+    "best_epoch": 2
+   },
+   "real_minus_null": -0.008836355872401891
+  }
+ ],
+ "seconds": 1017,
+ "parts": {
+  "real": {
+   "0": {
+    "rho": 0.2786977010362086,
+    "rho_given_trend": 0.24379682317980125,
+    "linear_c_rho": 0.23158648745626323,
+    "n": {
+     "train": 66985,
+     "stop": 7402,
+     "eval": 18991
+    },
+    "epochs": {
+     "epochs_run": 4,
+     "best_epoch": 1
+    },
+    "seconds": 73
+   },
+   "1": {
+    "rho": 0.27801814245238293,
+    "rho_given_trend": 0.24510546670504973,
+    "linear_c_rho": 0.22115751081249962,
+    "n": {
+     "train": 67428,
+     "stop": 7124,
+     "eval": 18826
+    },
+    "epochs": {
+     "epochs_run": 7,
+     "best_epoch": 4
+    },
+    "seconds": 128
+   },
+   "2": {
+    "rho": 0.28925869073733396,
+    "rho_given_trend": 0.25470766140010337,
+    "linear_c_rho": 0.22365299768033822,
+    "n": {
+     "train": 66149,
+     "stop": 7824,
+     "eval": 19405
+    },
+    "epochs": {
+     "epochs_run": 7,
+     "best_epoch": 4
+    },
+    "seconds": 126
+   },
+   "3": {
+    "rho": 0.28404397321314395,
+    "rho_given_trend": 0.24701603852271406,
+    "linear_c_rho": 0.24065420097913942,
+    "n": {
+     "train": 68899,
+     "stop": 7628,
+     "eval": 16851
+    },
+    "epochs": {
+     "epochs_run": 6,
+     "best_epoch": 3
+    },
+    "seconds": 116
+   },
+   "4": {
+    "rho": 0.28030344740112173,
+    "rho_given_trend": 0.2420570007469399,
+    "linear_c_rho": 0.23610574198061707,
+    "n": {
+     "train": 66409,
+     "stop": 7664,
+     "eval": 19305
+    },
+    "epochs": {
+     "epochs_run": 4,
+     "best_epoch": 1
+    },
+    "seconds": 73
+   }
+  },
+  "sign_flip": {
+   "0": {
+    "rho": 0.2879390883154977,
+    "rho_given_trend": 0.2549858828910299,
+    "linear_c_rho": 0.2326560889423116,
+    "n": {
+     "train": 61105,
+     "stop": 6419,
+     "eval": 17238
+    },
+    "epochs": {
+     "epochs_run": 5,
+     "best_epoch": 2
+    },
+    "seconds": 83
+   },
+   "1": {
+    "rho": 0.2984273145719561,
+    "rho_given_trend": 0.2687625596905386,
+    "linear_c_rho": 0.24750152274582382,
+    "n": {
+     "train": 61002,
+     "stop": 6784,
+     "eval": 16976
+    },
+    "epochs": {
+     "epochs_run": 6,
+     "best_epoch": 3
+    },
+    "seconds": 100
+   },
+   "2": {
+    "rho": 0.2875884910106154,
+    "rho_given_trend": 0.25703547961957723,
+    "linear_c_rho": 0.22342230466261656,
+    "n": {
+     "train": 59547,
+     "stop": 7424,
+     "eval": 17791
+    },
+    "epochs": {
+     "epochs_run": 8,
+     "best_epoch": 5
+    },
+    "seconds": 130
+   },
+   "3": {
+    "rho": 0.28883518678550935,
+    "rho_given_trend": 0.25242295687584027,
+    "linear_c_rho": 0.23525486609724527,
+    "n": {
+     "train": 62990,
+     "stop": 6242,
+     "eval": 15530
+    },
+    "epochs": {
+     "epochs_run": 6,
+     "best_epoch": 3
+    },
+    "seconds": 105
+   },
+   "4": {
+    "rho": 0.2891398032735236,
+    "rho_given_trend": 0.2597642831584844,
+    "linear_c_rho": 0.24218835630954216,
+    "n": {
+     "train": 61033,
+     "stop": 6502,
+     "eval": 17227
+    },
+    "epochs": {
+     "epochs_run": 5,
+     "best_epoch": 2
+    },
+    "seconds": 83
+   }
+  }
+ }
+}

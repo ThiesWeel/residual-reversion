@@ -1,7 +1,7 @@
 # The HMM procedure, every setting in one place (30 November 2026).
 # Each setting: value; does (what it does); original (what Cointegration-Algorithm/scripts/hmm_level.py did);
 # chosen_by (who chose the current value). These values are Rerun 3's (see hmm_config_rerun3.yaml, read only).
-# Read by narrative/route/run_hmm_config.py and the notebook notebooks/hmm_procedure/hmm_procedure.ipynb.
+# Read by narrative/route/run_hmm_config.py and the notebook notebooks/03_hmm.ipynb.
 # Settings under "decision rule" are locked: the runner refuses a config whose rule differs from Rerun 3.
 
 # ── data and candidates ────────────────────────────────────────────────────────

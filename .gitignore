@@ -19,6 +19,7 @@ __pycache__/
 
 # Private notes, never published
 notebooks/private/
+notebooks/finished/
 
 # WRDS rule: no CRSP derived time series (one row per date or month)
 results/dependence_methods.csv
@@ -55,3 +56,22 @@ narrative/power_regime/REPORT.md
 narrative/REPO_MAP.md
 narrative/STORY_MAP.md
 narrative/NOTEBOOK_PLAN.md
+narrative/NOTEBOOK_PLAN_v2.md
+narrative/NOTEBOOK_GAPS.md
+narrative/cnn_assess/REPORT.md
+narrative/regime_history/REPORT.md
+notebooks/_style_sample.ipynb
+notebooks/methods_notebook_pdf.pdf
+
+# Website: copies made by scripts/build_site.py and the built site
+docs/index.md
+docs/figures/
+docs/notebooks/
+site_build/
+docs/code/
+
+# Not reviewed for publication
+.cache/
+archive/notebooks/_style_sample.ipynb
+archive/notebooks/01a_common_factors.ipynb
+archive/notebooks/hmm_procedure/

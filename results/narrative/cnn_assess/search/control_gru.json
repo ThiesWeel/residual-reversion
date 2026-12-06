@@ -1,0 +1,60 @@
+{
+ "folds": {
+  "real_0": {
+   "rho": 0.29229536378832194,
+   "epochs": 9,
+   "seconds": 30
+  },
+  "real_1": {
+   "rho": 0.26388542869886455,
+   "epochs": 13,
+   "seconds": 39
+  },
+  "real_2": {
+   "rho": 0.2733285996876687,
+   "epochs": 10,
+   "seconds": 30
+  },
+  "real_3": {
+   "rho": 0.28555227083291085,
+   "epochs": 8,
+   "seconds": 24
+  },
+  "real_4": {
+   "rho": 0.29053461333972963,
+   "epochs": 6,
+   "seconds": 18
+  },
+  "sign_flip_0": {
+   "rho": 0.26715199216590785,
+   "epochs": 7,
+   "seconds": 17
+  },
+  "sign_flip_1": {
+   "rho": 0.2414317066048884,
+   "epochs": 14,
+   "seconds": 35
+  },
+  "sign_flip_2": {
+   "rho": 0.25670301981293236,
+   "epochs": 9,
+   "seconds": 22
+  },
+  "sign_flip_3": {
+   "rho": 0.26433294476414476,
+   "epochs": 8,
+   "seconds": 20
+  },
+  "sign_flip_4": {
+   "rho": 0.2698382694408324,
+   "epochs": 10,
+   "seconds": 25
+  }
+ },
+ "real_minus_null": [
+  0.0212,
+  0.0183,
+  0.0242
+ ],
+ "passes": true
+}

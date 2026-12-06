@@ -1,0 +1,29 @@
+{
+ "real": {
+  "months": 13,
+  "windows_per_month_median": 54.0,
+  "skill_mean": 0.3627886447628562,
+  "skill_sd": 0.10908631286152272,
+  "sampling_sd": 0.12018686431290378,
+  "extra_sd": 0.0,
+  "acf1": 0.14133514648040751,
+  "acf12": NaN,
+  "skill_with_market_channel": 0.3131868131868132
+ },
+ "sign_flip": {
+  "months": 8,
+  "windows_per_month_median": 53.5,
+  "skill_mean": 0.28930058545015436,
+  "skill_sd": 0.17138351729780954,
+  "sampling_sd": 0.12309307976577456,
+  "extra_sd": 0.11924933423355134,
+  "acf1": -0.24398674758234126,
+  "acf12": NaN,
+  "skill_with_market_channel": 0.4761904761904762
+ },
+ "real_minus_null_monthly": {
+  "sd": 0.20701232485303084,
+  "acf1": -0.20014636993775342,
+  "corr_real_null": 0.18012165578939499
+ }
+}

@@ -1,0 +1,89 @@
+site_name: Residual reversion
+site_description: Can a layer above a local OU model tell when the fit can be trusted? Mean reversion in US equity residuals, judged against a sign-flip null.
+site_author: Thies Weel
+site_url: https://thiesweel.github.io/residual-reversion/
+repo_url: https://github.com/ThiesWeel/residual-reversion
+repo_name: ThiesWeel/residual-reversion
+edit_uri: ""
+docs_dir: docs
+site_dir: site_build
+use_directory_urls: false
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.sections
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+nav:
+  - Overview: index.md
+  - Methods: notebooks/01_methods.ipynb
+  - Regime history: notebooks/01b_effect_of_regime_history.ipynb
+  - Assessing OU: notebooks/02_assessing_ou.ipynb
+  - Code:
+    - Overview: code.md
+    - The package:
+      - universe.py: code/universe.md
+      - factor_residuals.py: code/factor_residuals.md
+      - residualizers.py: code/residualizers.md
+      - factor_count.py: code/factor_count.md
+      - reversion.py: code/reversion.md
+      - synthetic.py: code/synthetic.md
+      - config.py: code/config.md
+    - The studies:
+      - power_check.py: code/power_check.md
+      - detrend.py: code/detrend.md
+      - run_paths.py: code/run_paths.md
+      - cnn2lib.py: code/cnn2lib.md
+      - explore_t2.py: code/explore_t2.md
+      - features.py: code/features.md
+      - search.py: code/search.md
+      - confirm_early.py: code/confirm_early.md
+
+not_in_nav: |
+  references.md
+
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: false
+      include_source: true
+      ignore_h1_titles: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+extra_javascript:
+  - js/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+copyright: Data source CRSP, Center for Research in Security Prices, via Wharton Research Data Services. Only aggregates and figures are shown; no CRSP data is published.

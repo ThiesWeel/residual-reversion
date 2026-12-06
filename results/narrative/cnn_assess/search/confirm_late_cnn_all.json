@@ -1,0 +1,100 @@
+{
+ "set": "all",
+ "n_windows": {
+  "real": 61440,
+  "sign_flip": 56026
+ },
+ "n_stocks": {
+  "real": 1020,
+  "sign_flip": 1010
+ },
+ "ensemble": {
+  "d_on_real": -0.00028766601552110416,
+  "second_difference": 0.0012920636488309989,
+  "real_model_on_real": 0.2573953378568538,
+  "real_model_on_sign_flip": 0.2725803529182892,
+  "sign_flip_model_on_real": 0.2576830038723749,
+  "sign_flip_model_on_sign_flip": 0.2741600825826413,
+  "d_on_real_ci90": [
+   -0.0022764252875491333,
+   0.0015831485082298338
+  ],
+  "second_difference_ci90": [
+   -0.0013926846182204383,
+   0.0038984969840742643
+  ],
+  "d_on_real_ci90_12m_blocks": [
+   -0.002204342823318864,
+   0.0028622186614147816
+  ],
+  "second_difference_ci90_12m_blocks": [
+   -0.0021788214566636015,
+   0.0044458885954426755
+  ]
+ },
+ "by_seed": [
+  {
+   "d_on_real": -0.012777869690223098,
+   "second_difference": 0.0011066832318264996,
+   "real_model_on_real": 0.2475593773263458,
+   "real_model_on_sign_flip": 0.26369067301779947,
+   "sign_flip_model_on_real": 0.2603372470165689,
+   "sign_flip_model_on_sign_flip": 0.27757522593984907
+  },
+  {
+   "d_on_real": 0.02591754286826925,
+   "second_difference": 0.0014046492987339065,
+   "real_model_on_real": 0.2533842225350957,
+   "real_model_on_sign_flip": 0.26872031760523707,
+   "sign_flip_model_on_real": 0.22746667966682643,
+   "sign_flip_model_on_sign_flip": 0.24420742403570173
+  },
+  {
+   "d_on_real": -0.0040760660587492725,
+   "second_difference": -0.001543011962257812,
+   "real_model_on_real": 0.2542868892979159,
+   "real_model_on_sign_flip": 0.27028109924542887,
+   "sign_flip_model_on_real": 0.25836295535666515,
+   "sign_flip_model_on_sign_flip": 0.27281415334192033
+  },
+  {
+   "d_on_real": -0.007206488088622537,
+   "second_difference": 0.003022903061399379,
+   "real_model_on_real": 0.24463136145046824,
+   "real_model_on_sign_flip": 0.25731199388763426,
+   "sign_flip_model_on_real": 0.2518378495390908,
+   "sign_flip_model_on_sign_flip": 0.2675413850376562
+  },
+  {
+   "d_on_real": 0.010673814977471496,
+   "second_difference": 0.0007192596887458658,
+   "real_model_on_real": 0.2614234138177912,
+   "real_model_on_sign_flip": 0.27713676680069793,
+   "sign_flip_model_on_real": 0.2507495988403197,
+   "sign_flip_model_on_sign_flip": 0.2671822115119723
+  }
+ ],
+ "epochs": [
+  {
+   "real": 13,
+   "sign_flip": 15
+  },
+  {
+   "real": 15,
+   "sign_flip": 4
+  },
+  {
+   "real": 14,
+   "sign_flip": 10
+  },
+  {
+   "real": 10,
+   "sign_flip": 13
+  },
+  {
+   "real": 14,
+   "sign_flip": 8
+  }
+ ],
+ "counts": false
+}

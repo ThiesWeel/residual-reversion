@@ -1,0 +1,150 @@
+{
+ "folds": {
+  "real_0": {
+   "rho": 0.3002142041702692,
+   "epochs": {
+    "epochs_run": 11,
+    "best_epoch": 8
+   },
+   "n": [
+    46122,
+    5032,
+    12429
+   ],
+   "seconds": 65
+  },
+  "real_1": {
+   "rho": 0.2691997735884352,
+   "epochs": {
+    "epochs_run": 14,
+    "best_epoch": 11
+   },
+   "n": [
+    45781,
+    5127,
+    12675
+   ],
+   "seconds": 79
+  },
+  "real_2": {
+   "rho": 0.2771334053671977,
+   "epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "n": [
+    45833,
+    5137,
+    12613
+   ],
+   "seconds": 40
+  },
+  "real_3": {
+   "rho": 0.2884504029241527,
+   "epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "n": [
+    45617,
+    5044,
+    12922
+   ],
+   "seconds": 39
+  },
+  "real_4": {
+   "rho": 0.29626828935547495,
+   "epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "n": [
+    45606,
+    5033,
+    12944
+   ],
+   "seconds": 39
+  },
+  "sign_flip_0": {
+   "rho": 0.27251756427306306,
+   "epochs": {
+    "epochs_run": 9,
+    "best_epoch": 6
+   },
+   "n": [
+    37928,
+    4208,
+    10767
+   ],
+   "seconds": 42
+  },
+  "sign_flip_1": {
+   "rho": 0.2349817872810949,
+   "epochs": {
+    "epochs_run": 9,
+    "best_epoch": 6
+   },
+   "n": [
+    38117,
+    4139,
+    10647
+   ],
+   "seconds": 42
+  },
+  "sign_flip_2": {
+   "rho": 0.2564839051713094,
+   "epochs": {
+    "epochs_run": 10,
+    "best_epoch": 7
+   },
+   "n": [
+    37926,
+    4349,
+    10628
+   ],
+   "seconds": 47
+  },
+  "sign_flip_3": {
+   "rho": 0.2639043995907361,
+   "epochs": {
+    "epochs_run": 8,
+    "best_epoch": 5
+   },
+   "n": [
+    38171,
+    4398,
+    10334
+   ],
+   "seconds": 38
+  },
+  "sign_flip_4": {
+   "rho": 0.26580975554711955,
+   "epochs": {
+    "epochs_run": 7,
+    "best_epoch": 4
+   },
+   "n": [
+    38206,
+    4170,
+    10527
+   ],
+   "seconds": 33
+  }
+ },
+ "real": [
+  0.2863,
+  0.2739,
+  0.2986
+ ],
+ "null": [
+  0.2587,
+  0.245,
+  0.2725
+ ],
+ "real_minus_null": [
+  0.0275,
+  0.0225,
+  0.0325
+ ],
+ "passes": true
+}

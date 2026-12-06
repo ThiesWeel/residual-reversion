@@ -117,7 +117,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 ## Rerun CRSP: the HMM on CRSP residual spreads
 
-*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `notebooks/hmm_procedure/hmm_procedure.ipynb`, section 12.*
+*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `notebooks/03_hmm.ipynb`, section 12.*
 
 **RC-1. Data.**
 * **The spreads:** the CRSP residuals of the main pipeline (point in time top 25% universe, delisted stocks included, two stage rolling PCA with $k = 18$), cumulated within a stretch of consecutive days in the universe: $Y_t = \sum_{s \le t} \Delta Y_s$.
@@ -163,3 +163,26 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 * fit quality: convergence of the best restart, restarts converged, parameters at a bound, unused states (mean state probability below 2%). If more than 20% of folds fail to converge, that is said plainly.
 
 **RC-10. Licence.** Daily scores, fits and the per stock tests stay in `outputs/narrative/hmm_crsp/` (private). Only aggregates (counts and shares across stocks) go to `results/narrative/route/hmm_crsp_*.csv`.
+
+## Rerun CRSP 2 (proposed 2 December 2026; not run, waiting for Thies's decision)
+
+*Written before any computation for it. Purpose: answer the estimation critique of the HMM notebook (EM not converged, parameters on bounds, Gaussian errors inside the states). Everything not listed here is as in Rerun CRSP (RC-1 to RC-10): the same 30 stocks, folds, candidates A, B and C, BIC choice, baselines, scores and tests.*
+
+**RC2-1. Changes.**
+* **Errors inside the states:** Student t with the state's GARCH variance (standardized, so the variance is unchanged), one $\nu_s \in (2.1, 100)$ per state, estimated in the M-step. The Student t AR(1)+GARCH baseline stays as it is. With heavy tails inside every state, the HMM can only beat that baseline through its regime structure.
+* **EM:** at most 200 iterations (RC: 100); 5 restarts, as in RC (10 if the timing test below allows it); tolerance $10^{-3}$ as before.
+* **Bounds:** the GARCH bounds of RC ($\alpha \le 0.9$, $\beta \le 0.999$, $\alpha + \beta < 1$) are already looser than the pair runs'. New: per fold, record which parameter sits on a bound ($\phi$, $\alpha$, $\beta$ or $\nu$), so that "on a bound" can be read.
+* **BIC:** $k$ grows by one $\nu$ per state (A 5, B 10, C 22).
+* **Code:** a Student t emission and the $\nu$ M-step in `hmm_crsp.py`, tested first on simulated data with known $\nu$ (recovery within 20% at 2,000 days).
+
+**RC2-2. Decision rule (fixed here).**
+1. **The claim changes** only if at least 15 of the 30 stocks count under RC-8 (the chosen model beats both the Gaussian and the Student t AR(1)+GARCH in log score, Diebold Mariano per stock, Benjamini Hochberg at 10%). Then regimes add predictive value beyond heavy tails on CRSP residual spreads; the README and the notebooks are not changed before Thies has seen the result.
+2. **1 to 14 stocks count:** the claim still does not survive. Reported as "with Student t states the regime model beats the Student t baseline on $n$ of 30 stocks", next to the current 0.
+3. **0 stocks count:** the current reading, heavy tails and not regimes, holds for this better estimated HMM.
+4. **Estimation answered or not:** the critique counts as answered only if the best restart converges in at least 80% of folds for B and for C. Otherwise the result, whatever it shows, is reported as still limited by estimation, with the convergence shares.
+
+**RC2-3. Also reported:** the state contrast of `hmm_crsp_contrast.py` (variance ratio, use of the high variance state, $\phi$ of the main state), now with $\nu$ per state; fit quality as in RC-9, with the bound broken down by parameter.
+
+**RC2-4. Runtime estimate.** Rerun CRSP took about 11,000 s for the 30 stocks (6,450 s for 19 stocks, then 4,588 s for 11), about 370 s per stock, one process. Expected factors: the 200 iteration cap about 1.25 (it binds only where the 100 cap bound: 36% of C fits, 17% of B), Student t emissions 1.5 to 2 (the $\nu$ step per state per iteration). With 5 restarts: about 700 to 900 s per stock, **6 to 8 hours for 30 stocks**, or 2 to 3 hours for a random 10 of them. With 10 restarts, double. A timing test on one stock (about 15 minutes) comes first and replaces this estimate. One process at a time, as for every run.
+
+**RC2-5. Licence:** as RC-10.

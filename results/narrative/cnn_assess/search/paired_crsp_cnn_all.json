@@ -1,0 +1,82 @@
+{
+ "set": "all",
+ "arch": "cnn",
+ "folds": {
+  "0": {
+   "real_train_rho": 0.2995914074272564,
+   "epochs_real": 9,
+   "sign_flip_train_rho": 0.30609026599511135,
+   "epochs_sign_flip": 8,
+   "real_model_on_real": 0.3060822649895051,
+   "real_model_on_sign_flip": 0.2973848689234451,
+   "sign_flip_model_on_real": 0.3000943453034474,
+   "sign_flip_model_on_sign_flip": 0.29474315263544104,
+   "d_on_real": 0.005987919686057663,
+   "d_on_null": -0.002641716288004081,
+   "seconds": 145
+  },
+  "1": {
+   "real_train_rho": 0.3122511583411976,
+   "epochs_real": 9,
+   "sign_flip_train_rho": 0.30075915058101405,
+   "epochs_sign_flip": 8,
+   "real_model_on_real": 0.3031440405826751,
+   "real_model_on_sign_flip": 0.31974862091516415,
+   "sign_flip_model_on_real": 0.2879128867944131,
+   "sign_flip_model_on_sign_flip": 0.3079633762254201,
+   "d_on_real": 0.015231153788261953,
+   "d_on_null": -0.011785244689744068,
+   "seconds": 143
+  },
+  "2": {
+   "real_train_rho": 0.3238989312261762,
+   "epochs_real": 16,
+   "sign_flip_train_rho": 0.29321308398534945,
+   "epochs_sign_flip": 5,
+   "real_model_on_real": 0.30394078307099165,
+   "real_model_on_sign_flip": 0.3071365542983829,
+   "sign_flip_model_on_real": 0.27411619520068176,
+   "sign_flip_model_on_sign_flip": 0.28330035714964197,
+   "d_on_real": 0.029824587870309893,
+   "d_on_null": -0.023836197148740912,
+   "seconds": 174
+  },
+  "3": {
+   "real_train_rho": 0.33452881207502744,
+   "epochs_real": 19,
+   "sign_flip_train_rho": 0.3052082493701792,
+   "epochs_sign_flip": 8,
+   "real_model_on_real": 0.30763940068979195,
+   "real_model_on_sign_flip": 0.2951498001776814,
+   "sign_flip_model_on_real": 0.2852463385959735,
+   "sign_flip_model_on_sign_flip": 0.2820280229213245,
+   "d_on_real": 0.022393062093818472,
+   "d_on_null": -0.013121777256356881,
+   "seconds": 257
+  },
+  "4": {
+   "real_train_rho": 0.3009121869274196,
+   "epochs_real": 8,
+   "sign_flip_train_rho": 0.29308739412222556,
+   "epochs_sign_flip": 6,
+   "real_model_on_real": 0.2809744782324199,
+   "real_model_on_sign_flip": 0.2957867288559657,
+   "sign_flip_model_on_real": 0.2746344179439772,
+   "sign_flip_model_on_sign_flip": 0.2965528532007774,
+   "d_on_real": 0.006340060288442695,
+   "d_on_null": 0.0007661243448117139,
+   "seconds": 119
+  }
+ },
+ "d_on_real": [
+  0.016,
+  0.0061,
+  0.0258
+ ],
+ "d_on_null": [
+  -0.0101,
+  -0.0193,
+  -0.0009
+ ],
+ "passes": true
+}

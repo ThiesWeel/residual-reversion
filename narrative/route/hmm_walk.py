@@ -1,4 +1,4 @@
-"""Helpers for the HMM procedure notebook (notebooks/hmm_procedure/hmm_procedure.ipynb).
+"""Helpers for the HMM procedure notebook (notebooks/03_hmm.ipynb).
 
 Everything is recomputed from the config the notebook holds (cfg), on one pair, so that a changed setting
 shows its effect step by step. The heavy lifting is the same code as the full rerun: clean_screen
@@ -276,7 +276,7 @@ def plot_densities(cfg, st, fit, u_tr, u_te, dates_te, fold):
         ax.set_title(f"{title}: {dates_te[i].date()} (HMM weights {np.round(w, 2).tolist()})", loc="left", fontsize=9)
         ax.set_xlabel("spread tomorrow (centred)")
     axes[0].set_ylabel("forecast density")
-    axes[0].legend(fontsize=7)
+    axes[0].legend(fontsize=7, loc="upper left", frameon=True, framealpha=0.9)
     plt.show()
 
 
@@ -299,7 +299,9 @@ def run_folds(cfg, jt, row, variant, max_folds):
 
 
 def fold_table(daily) -> pd.DataFrame:
-    return daily.pivot_table(index="fold", columns="model", values="ls", aggfunc="mean").round(3)
+    """Mean daily log score per fold and model (the HMM as the decision rule scores it)."""
+    t = daily[daily.model != "hmm_corrected"].pivot_table(index="fold", columns="model", values="ls", aggfunc="mean")
+    return t.rename(columns=lambda m: "HMM" if m == "hmm" else BASE_NAMES.get(m, m)).round(3)
 
 
 def plot_t_comparison(daily):
@@ -397,6 +399,12 @@ def describe_fold(fit, st, cfg) -> str:
     text += f" EM converged in {conv} of {len(r)} restart(s) (cap {cfg['em_max_iter']} iterations)."
     if bound:
         text += f" The GARCH parameters of state(s) {', '.join(map(str, bound))} sit on their bounds, so the bounds, not the data, shape them."
+    lo, hi = cfg["phi_bounds"]
+    weak = [s for s in range(st.S) if float(fit["gamma"][s].mean()) < 0.02 or
+            (st.types[s] == "ou" and (fit["phi"][s] <= lo + 1e-6 or fit["phi"][s] >= hi - 1e-6))]
+    if weak:
+        text += (f" State(s) {', '.join(map(str, weak))} are degenerate (used on under 2% of days or with phi on its bound): "
+                 "the fit has fewer working states than it was given.")
     return text
 
 
@@ -445,4 +453,119 @@ def plot_overview(sh):
         ax.set_xlabel("share of the clean pairs (BH 10%)")
         ax.set_title(title, loc="left", fontsize=9)
     axes[0].legend(fontsize=7, loc="lower right")
+    plt.show()
+
+
+# ── showcase helpers (2 December 2026: the notebook as an argument, the tool in notebooks/private) ───
+
+def setup():
+    """Notebook setup: quiet warnings, display width, the config, the clean screen and the stored full run."""
+    import warnings
+    warnings.filterwarnings("ignore")
+    pd.set_option("display.width", 100)
+    pd.set_option("display.max_colwidth", 60)
+    cfg, meta = hmm_cfg.load()
+    s = screen(cfg)
+    sh, rule, n = overview(cfg, s)
+    return cfg, meta, s, sh, rule, n
+
+
+def settings_table(cfg) -> pd.DataFrame:
+    """The settings that matter for reading the result: value and a one-line meaning."""
+    g = cfg["garch_mstep_bounds"]
+    rows = [("pair screen", f"{cfg['screen_start'][:4]} to {cfg['screen_end'][:4]}", "pairs are chosen on these years only"),
+            ("screen rule", "(Engle Granger or Johansen) and half life", f"cointegration at 5%, half life under {cfg['screen_halflife_max']} days"),
+            ("hedge ratio", "OLS on the screen period, then fixed", f"pairs with a hedge ratio under {cfg['drop_hedge_ratio_below']} are dropped"),
+            ("models' data", f"from {cfg['test_start'][:4]}", "training and test days"),
+            ("walk-forward", f"{cfg['train_days']} training, {cfg['step_days']} test days", "frozen parameters within a fold"),
+            ("HMM states", ", ".join(cfg["states"]), "two reverting states and one random walk"),
+            ("errors in a state", ", ".join(sorted(set(cfg["state_errors"]))), "normal given the state"),
+            ("EM", f"{cfg['restarts']} restart, at most {cfg['em_max_iter']} iterations", "the original code's settings"),
+            ("GARCH bounds", f"alpha <= {g[1]}, beta <= {g[2]}", "the original code's settings"),
+            ("decision", "log score against " + " and ".join(BASE_NAMES[b] for b in cfg["rule_baselines"]),
+             f"Diebold Mariano per pair, BH at {cfg['bh_q']:.0%}")]
+    return pd.DataFrame(rows, columns=["setting", "value", "meaning"]).set_index("setting")
+
+
+def fit_summary(cfg, meta, extras, st) -> dict:
+    """Shares of the walk-through's folds that did not converge, have a parameter on a bound, or an unused state."""
+    c = checks(cfg, meta, extras, st)
+    c = c[c.fold != "all"]
+    n = len(extras)
+    share = lambda kind: c[c.check == kind].fold.nunique() / n
+    return {"folds": n, "not converged": share("not converged"), "on a bound": share("fit on a boundary"),
+            "unused state": share("state unused")}
+
+
+def fit_quality(walk: dict, walk_label: str) -> pd.DataFrame:
+    """Fit quality of the walk-through folds next to the stored CRSP run (the full pair run stored no fit diagnostics)."""
+    q = pd.read_csv(ROOT / "results" / "narrative" / "route" / "hmm_crsp_quality.csv").set_index("model")
+    rows = {walk_label: walk}
+    for m, lab in (("B", "CRSP, B: two OU states"), ("C", "CRSP, C: two OU + random walk")):
+        rows[lab] = {"folds": int(q.loc[m, "folds"]), "not converged": q.loc[m, "not_converged_share"],
+                                                       "on a bound": q.loc[m, "at_bound_share"], "unused state": q.loc[m, "unused_state_share"]}
+    t = pd.DataFrame(rows).T
+    t["folds"] = t.folds.astype(int)
+    for col in ("not converged", "on a bound", "unused state"):
+        t[col] = t[col].map(lambda x: f"{x:.0%}")
+    return t.rename_axis("fits")
+
+
+def _crsp_summary():
+    return pd.read_csv(ROOT / "results" / "narrative" / "route" / "hmm_crsp_summary.csv")
+
+
+def results_table(sh, npairs) -> pd.DataFrame:
+    """Pairs and CRSP side by side: shares of series where the HMM is significantly better or worse (BH)."""
+    def pairs(base, metric, col):
+        return float(sh[(sh.baseline == base) & (sh.metric == metric)][col].iloc[0])
+
+    cs = _crsp_summary()
+
+    def crsp(base, metric, col):
+        r = cs[(cs.metric == metric) & (cs.baseline == base) & (cs.subset == "all folds")].iloc[0]
+        return r[col] / r.stocks
+
+    cols = {"log score: better than Gaussian AR(1)+GARCH": ("ar1_garch", "log_score", "share_better", "better_bh"),
+            "log score: better than Student t AR(1)+GARCH": ("ar1_tgarch", "log_score", "share_better", "better_bh"),
+            "log score: worse than Student t AR(1)+GARCH": ("ar1_tgarch", "log_score", "share_worse", "worse_bh"),
+            "CRPS: better than random walk + GARCH": ("rw_garch", "crps", "share_better", "better_bh")}
+    n_crsp = int(cs.stocks.iloc[0])
+    t = pd.DataFrame({f"{npairs} pairs": {k: pairs(b, m, c) for k, (b, m, c, _) in cols.items()},
+                      f"{n_crsp} CRSP residual spreads": {k: crsp(b, m, c2) for k, (b, m, _, c2) in cols.items()}})
+    return t.map(lambda x: f"{x:.0%}").rename_axis("share of series where the HMM is significantly")
+
+
+def state_contrast() -> pd.DataFrame:
+    """CRSP: how the states of the chosen regime fits differ (results/narrative/route/hmm_crsp_state_contrast.csv)."""
+    c = pd.read_csv(ROOT / "results" / "narrative" / "route" / "hmm_crsp_state_contrast.csv").set_index("chosen")
+    rows = {"folds": c.folds.map(str),
+            "variance, high over low state (median)": c.var_ratio_median.map(lambda x: f"{x:.0f}"),
+            "days in the high variance state (median)": c.use_high_var_median.map(lambda x: f"{x:.0%}"),
+            "folds where that state covers under 10% of days": c.use_high_var_below_10pct.map(lambda x: f"{x:.0%}"),
+            "phi of the main state (median)": c.phi_main_median.map(lambda x: f"{x:.3f}"),
+            "folds where the main state's half life exceeds 63 days": c.hl_main_above_63.map(lambda x: f"{x:.0%}"),
+            "phi of the high variance state (median)": c.phi_high_var_median.map(lambda x: f"{x:.2f}")}
+    t = pd.DataFrame(rows).T
+    return t.rename(columns={"B and C": "all regime fits", "B": "B: shared GARCH", "C": "C: GARCH per state"})
+
+
+CRSP_NAMES = {"A": "A: one regime", "B": "B: two OU states", "C": "C: two OU + random walk"}
+
+
+def plot_crsp_choice():
+    """How often BIC chose each candidate on CRSP."""
+    plt = _plt()
+    REAL, NULL, THIRD, FOURTH, GREY = colours()
+    ch = pd.read_csv(ROOT / "results" / "narrative" / "route" / "hmm_crsp_choice.csv").set_index("model")
+    ms = list(CRSP_NAMES)
+    fig, ax = plt.subplots(figsize=(7, 2.2))
+    ax.set_axisbelow(True)
+    ax.barh([CRSP_NAMES[m] for m in ms], [ch.loc[m, "share"] for m in ms], color=REAL, height=0.5, zorder=2)
+    for i, m in enumerate(ms):
+        ax.text(ch.loc[m, "share"] + 0.01, i, f"{ch.loc[m, 'share']:.0%}", va="center")
+    ax.set_xlim(0, 1)
+    ax.invert_yaxis()
+    ax.set_xlabel("share of CRSP folds where BIC chose it")
+    plt.tight_layout()
     plt.show()
