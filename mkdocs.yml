@@ -57,9 +57,6 @@ nav:
       - search.py: code/search.md
       - confirm_early.py: code/confirm_early.md
 
-not_in_nav: |
-  references.md
-
 plugins:
   - search
   - mkdocs-jupyter:

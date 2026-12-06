@@ -75,3 +75,5 @@ docs/code/
 archive/notebooks/_style_sample.ipynb
 archive/notebooks/01a_common_factors.ipynb
 archive/notebooks/hmm_procedure/
+# Per ticker daily moves (Yahoo Finance), not published
+results/narrative/route/clean_screen_events.csv
