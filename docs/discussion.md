@@ -48,20 +48,25 @@ The last row is the only difference between the two nulls, and what the date-sha
 3. **Nonlinear predictability.** No evidence beyond what the networks also find on the null.
 4. **Economically exploitable predictability.** Not tested.
 
-### How far the theory carries
+### Theoretical background, and its limits
 
-We framed the test as a Monte Carlo test with random signs, as in the wild bootstrap (Davidson and Flachaire 2008). That paper does not validate our test. Its result concerns regression $t$-statistics with independent errors that are symmetric around zero. Our moves are residuals of a rolling, cross-sectional PCA, they are dependent across stocks and days, and their sign can depend on the previous move. The flip is an exact randomization test only under joint conditional sign symmetry. With $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes, it needs
+**Why this paper.** Our null gives every move a random sign of +1 or −1. In statistics, that is the idea behind the wild bootstrap with random signs (Davidson and Flachaire 2008), and comparing the real statistic with simulated draws is a Monte Carlo test (Barnard 1963; Dufour 2006). When we built the test, this was the closest existing framework for a null that keeps the size of every move and removes its direction, so we used it.
+
+**What the paper assumes.** The paper proves its result for a regression, with errors that are independent of each other and symmetric around zero. Under those conditions, flipping signs at random gives a valid test.
+
+**Why our setting is different.** Our moves are residuals of a rolling PCA. They depend on each other across stocks and across days, and the sign of a move can depend on earlier moves. So the paper's proof does not cover our test.
+
+**What our test would need.** The flip is exact only if the real signs look like one more random draw of the flip, given the sizes of the moves. In symbols, with $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes,
 
 $$P(\mathbf{s} \mid \mathbf{m}) = P(D\,\mathbf{s} \mid \mathbf{m})$$
 
-for every diagonal matrix $D$ of independent $\pm 1$ entries. That is stronger than zero-mean moves, and stronger than each stock being symmetric on its own. Dependence in the data does not by itself break the test. What matters is whether the joint distribution of the signs is unchanged by the flips we sample, and we have not shown that it is.
+for every way $D$ of flipping the signs. This is called joint conditional sign symmetry. It asks more than moves averaging zero, and more than each stock being symmetric on its own. Dependence in the data is allowed, as long as flipping does not change how likely a pattern of signs is. We have not shown that this holds for our residuals.
 
-Two further limits of the current design.
+**Three further limits.**
 
-* **The negative $z$ is not yet explained.** With no reversion planted, the estimated residual scores below the null on average (mean $z$ of −1.04). This is consistent with a conservative test, but a mean $z$ does not show a conservative rejection rate. The PCA may add departures from sign symmetry, building spreads and windows may add finite-sample effects, or the simulated markets and the null may not match in their joint dependence. The check is to run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count how often the test rejects at several nominal levels.
-* **Nineteen draws are coarse.** With $B = 19$ the test is valid at 5% under exchangeability, but no $p$-value below 0.05 can be told apart, and the null's spread, and so every $z$, is estimated from 19 values. For the networks, each draw also mixes the variation of the null with the variation of training. A final analysis would use 999 draws and repeat training within draws.
-
-The paired test of the judges (point 4 of the competing explanations below) gives about 0 on one synthetic market without reversion. Its second difference would still need its own null distribution and calibration on several synthetic markets before it carries more weight.
+* **The negative $z$ is not explained.** In synthetic markets with no reversion, the residual after the PCA scores below the null on average (mean $z$ of −1.04). A mean $z$ alone does not tell us how often the test rejects. The check is to run the flip before and after the PCA on the same synthetic markets, measure how the signs line up across stocks and days, and count rejections at several significance levels.
+* **Nineteen draws are few.** With 19 draws the test works at the 5% level, but it cannot show anything stronger than $p = 0.05$, and the null's spread, and so every $z$, rests on 19 values. For the networks, each draw also mixes the randomness of the null with the randomness of training. A final analysis would use 999 draws and train several times per draw.
+* **The paired test needs its own calibration.** It gives about 0 on one synthetic market without reversion (point 4 of the competing explanations below). Its second difference would need its own null distribution, checked on several synthetic markets, before it carries more weight.
 
 ## Competing explanations
 
