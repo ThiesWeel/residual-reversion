@@ -16,6 +16,7 @@ theme:
     - navigation.top
     - navigation.sections
     - toc.follow
+    - toc.integrate
     - search.highlight
     - content.code.copy
   palette:

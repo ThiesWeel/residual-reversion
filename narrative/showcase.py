@@ -878,7 +878,7 @@ def detrending():
     o = t2[t2.data == "calibrated/positive/oracle"].set_index("fit")
     rw = t2[t2.data == "pure random walk"].set_index("fit")
     fits = ["none", "demeaned", "trend"]
-    names = ["no trend term", "demeaned", "linear trend fitted"]
+    names = ["no trend\nterm", "demeaned", "linear trend\nfitted"]
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13, 3.7))
     a1.bar(names, [o.loc[f, "mean_phi"] for f in fits], color=[REAL, FOURTH, NULL], width=0.6)
     a1.axhline(o.true_phi.iloc[0], color=TEXT2, linestyle="--", linewidth=0.9)
@@ -886,12 +886,12 @@ def detrending():
     a1.set_ylim(0.7, 0.93)
     a1.set_ylabel("mean fitted φ")
     a1.set_title("A trend term biases the fit", loc="left")
-    a1.tick_params(axis="x", labelsize=8)
+    a1.tick_params(axis="x", labelsize=11)
     a2.bar(names, [rw.loc[f, "share_admissible"] for f in fits], color=[REAL, FOURTH, NULL], width=0.6)
     a2.set_ylim(0, 1.05)
     a2.set_ylabel("share of random walks that\nlook mean reverting")
     a2.set_title("...and makes random walks look reverting", loc="left")
-    a2.tick_params(axis="x", labelsize=8)
+    a2.tick_params(axis="x", labelsize=11)
     z = t3[(t3.stat == "z_gamma") & (t3["null"] == "sign_flip") & (t3.W == 60)].set_index("data")
     for i, (kind, c, lab) in enumerate((("real", REAL, "real data"), ("sign_flip", NULL, "null"))):
         a3.bar(i, z.loc[kind, "share_above"], color=c, width=0.6)
