@@ -138,10 +138,21 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 
 ## What we would test next
 
-The most important next experiment is a better-controlled null, not a better network. In order.
+The most important next step is a residualization we can trust, then a better-controlled null, not a better network. We have not run these steps. They are the research plan this project leads to.
 
-1. **Check joint sign symmetry and explain the negative $z$, and why it grows with the fit window.** Run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count rejections at several nominal levels. Everything else rests on whether the flip is valid for our residuals.
-2. **A date-shared flip**, and a flip shared within industry clusters, on all three questions (OU's forecast skill, the closure ranking and the judges). It is cheap and reuses the whole pipeline. The outcome reads as follows.
+| # | Step | Question | How | What it decides |
+|---|---|---|---|---|
+| 1 | False alarms of a residualization | Does a method create or hide reversion when there is none? | Run it on synthetic markets with no reversion, and on real returns with a sign flip shared by all stocks on each date and the residualization rerun on every draw. $z$ should be about 0 at fit windows of 60, 116 and 160 days. | Which methods are safe to test on |
+| 2 | Power of a residualization | Does a method keep reversion that is there? | Plant OU of known strength in the same markets and in real residuals, and measure how much each method recovers. | Which safe method sees the most |
+| 3 | Stability of a residualization | Does the residual depend on the path and the window? | Measure how much the loadings move from day to day and how results change with the PCA window, as in [notebook 1b](notebooks/01b_effect_of_regime_history.ipynb). | Whether a fitted $\hat\phi$ means anything on its own |
+| 4 | Candidate methods | Is there a more grounded residualization than rolling PCA? | Rolling PCA as the baseline, a longer or exponentially weighted PCA, observed factors such as sector returns, and a factor model whose loadings follow a Kalman filter, each through steps 1 to 3. | The residualization for every later step |
+| 5 | Joint sign symmetry | Is the flip valid for the chosen residuals? | Run the flip before and after the residualization on the same synthetic markets, measure sign balance and dependence across stocks and days, and count rejections at several significance levels. | Whether the null can be trusted |
+| 6 | Date-shared flip | Do common daily moves drive the result? | One sign per date shared by all stocks, and one per industry cluster, on all three questions (OU's forecast skill, the closure ranking and the judges). | Row 1 of the competing explanations |
+| 7 | A null that keeps the asymmetry | Do skew and the leverage effect drive the result? | Draw each sign from a probability that depends on the size of the move and of the next move, never on earlier signs. | Rows 1 and 4 of the competing explanations |
+| 8 | More draws | Is the null's spread measured well? | Hundreds to thousands of draws, and repeated training within each draw for the networks. More draws do not fix an invalid null. | The precision of every $z$ |
+| 9 | The judge as a risk filter | Does the small signal pay? | A simple trade after costs, real against null. | Its economic value |
+
+The outcome of step 6 reads as follows.
 
 | Outcome | Reading |
 |---|---|
@@ -149,13 +160,8 @@ The most important next experiment is a better-controlled null, not a better net
 | The per-stock flip gives the larger effect | removing common directional structure matters |
 | The date-shared flip gives the larger effect | the same-day sign pattern interacts with the temporal structure, which needs its own investigation |
 
-3. **A date-shared flip of the returns, with the PCA rerun** on every draw. Its null contains the PCA's own artifacts, so real minus null no longer counts reversion created by the estimation. It is the most expensive of these steps.
-4. **A null that keeps the asymmetry between up and down moves**, by drawing each sign from a probability that depends on the size of the move and of the next move, never on earlier signs (point 1 above). A null that conditions on earlier signs would bring reversion back, so what it conditions on must be chosen with care. The closure ranking and the paired test of the judges are rerun under it.
-5. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
-6. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
-
-The first four clarify what the closure result represents. Only then is it worth asking whether it pays.
+Steps 1 to 4 choose the residualization, and steps 5 to 7 clarify what the closure result represents. Only then is it worth asking whether it pays.
 
 ## What remains open
 
-Even if the closure result and the judge's signal survive every null above, that shows only that the signs of residual moves depend on each other over time. Such dependence can be reversion or momentum, and the nulls alone cannot tell which. We do not read any positive result here as reversion until that is settled.
+The residualization shapes our results more than any judge does, so a residualization that passes steps 1 to 3 comes before any claim about reversion. Even if the closure result and the judge's signal survive every null above, that shows only that the signs of residual moves depend on each other over time. Such dependence can be reversion or momentum, and the nulls alone cannot tell which. We do not read any positive result here as reversion until that is settled.
