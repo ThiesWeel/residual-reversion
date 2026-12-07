@@ -109,7 +109,7 @@ The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html)
 
 ## How it was built
 
-The research questions, designs and decision rules are mine. Much of the code was written with Claude Code in sessions I directed, and I checked every result.
+Most of the code was written with Claude Code, in sessions I directed. The research questions, the designs, the decision rules fixed before each run, and the checks of every result are mine.
 
 **Reproducing.** Install with `pip install -e .` and run the tests with `pytest tests narrative environment`. The notebooks read the aggregate files in `results/` and are edited by hand. The notebook on the effect of regime history reads the files that `narrative/regime_history/run_paths.py` makes. The figures are drawn by `narrative/make_universe_figure.py` (from CRSP), `narrative/make_regime_history_figure.py`, and the functions `hero`, `plan`, `residuals`, `null_example`, `power` and `judge` in `narrative/showcase.py`, each with a save path. Rerunning the CRSP work needs a Wharton Research Data Services (WRDS) subscription (`scripts/wrds_download.py`).
 

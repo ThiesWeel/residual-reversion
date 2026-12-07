@@ -1,21 +1,19 @@
 # Discussion
 
-This page says what the results do and do not show, what else could explain them, what we learned on the way, and what we would test next.
-
 ## What the results tell us
 
 Three results, with three levels of confidence.
 
-* **OU's closure prediction beats the null.** It ranks real spreads better than the null on the test period (+0.059), but much less on the development data (+0.013). Something in the signs of real residual moves helps OU, and it is small.
-* **Networks add nothing beyond the null.** A CNN and a TCN beat OU's prediction of closure, but by as much or more on the null. What they add is the size of OU's bet and the dates, not reversion.
-* **A judge of OU's error learns a little from real data.** The paired test finds +0.004 to +0.006 in three samples the search never touched. It is real and too small to pick better windows.
+* **OU's closure prediction beats the null.** On the test period (other stocks, from 2019) it ranks real spreads better than the null by +0.059, but on the development data (2000 to 2018, the stocks used to build the setup) only by +0.013. Something in the signs of real residual moves helps OU, and it is small.
+* **Networks add nothing beyond the null.** A CNN and a TCN rank closure better than OU, but by as much or more on the null, where reversion is removed. What they learn is how big OU's bet is and which dates close more overall, not reversion.
+* **A judge of OU's error learns a little from real data.** A network trained on real data ranks how wrong OU will be slightly better than the same network trained on the null, when both are scored on the same real windows. The gain, +0.004 to +0.006 on a rank correlation of about 0.25, held on unseen stocks and in two unseen periods. It is too small to pick better windows.
 
 ### Weak signal, or a test that cannot see it?
 
 These are different conclusions, and the experiments separate them only in part.
 
-* **The tests could see an effect of moderate size.** Planted steady reversion is found 80% of the time from an OU share of about 0.5 after PCA. On a synthetic market where OU's accuracy switches with market volatility, every judge passes, on fewer windows than the real development data. So for steady reversion, and for switches as clear as in the control, finding nothing is evidence that they are absent.
-* **Sample size is not what limits us.** On 2019 to 2025 the paired test measures $d$ to within about $\pm 0.0015$. Effects of the size a trader would care about would be clearly visible.
+* **The tests could see an effect of moderate size, in our synthetic markets.** Planted steady reversion is found 80% of the time from an OU share of about 0.5 after PCA. On a synthetic market where OU's accuracy switches with market volatility, every judge passes, on fewer windows than the real development data. So, at least in our synthetic markets, the tests can see steady reversion and switches as clear as in the control, and finding nothing on real data is evidence that effects of that kind are absent. Real markets are noisier and less regular than our synthetic ones, so this holds only as far as the synthetic markets resemble them.
+* **Sample size is not what limits us.** On 2019 to 2025, with 61,440 windows, the paired test $d = \rho(R, a) - \rho(N, a)$ is measured to within about $\pm 0.0015$. Here $a = |y - \hat c|$ is OU's error on a window, $\rho$ the rank correlation, and $R$ and $N$ the judges trained on real data and on the null, both scored on the same real windows. An effect large enough to matter for trading would stand out clearly.
 * **What the tests cannot rule out.** Reversion below an OU share of about 0.5, reversion that switches on only in stressed periods (never found after PCA, even when planted), and information the judges never saw, such as the stock's factor loadings, order flow or news.
 * **The target is noisy by construction.** OU's error on a window is dominated by the noise of the next 10 days, so even a perfect judge of the expected error would rank it only partly.
 
@@ -23,21 +21,27 @@ Our reading is a weak signal, with the residualization's dependence on the marke
 
 ## Competing explanations
 
-| Observation | Explanations we cannot yet separate | What would separate them |
-|---|---|---|
-| OU's closure prediction beats the null | reversion, or momentum, skew, the leverage effect and same-day sign alignment, which the null also removes | a date-shared flip, then a null that keeps the conditional asymmetry of the signs |
-| The gap is larger on the test period than on development data | the years from 2019, or the test stocks | the development stocks scored in the test years |
-| Networks beat OU, equally on the null | they learn the size of OU's bet and the dates, not reversion | already shown, about half the edge ranks dates |
-| The paired test finds a small signal | real structure in OU's errors, or another sign asymmetry the two judges learn differently | the paired test on a null that keeps skew |
-| OU's fit depends on the market's path | the PCA's memory, or estimation noise | shown on synthetic markets with identical days, the effect is the PCA's memory and ends exactly when the blocks leave its windows |
+| | Observation | Explanations we cannot yet separate | Test that would separate them |
+|---|---|---|---|
+| 1 | OU's closure prediction beats the null | reversion, or skew and the leverage effect, or same-day sign alignment across stocks | the sign of the effect, a date-shared flip, and a null that keeps the asymmetry of the signs |
+| 2 | The gap is larger on the test period than on development data | the years from 2019, or the test stocks | the development stocks scored in the test years |
+| 3 | Networks beat OU, equally on the null | they learn the size of OU's bet and the dates | settled |
+| 4 | The paired test finds a small signal | structure in OU's errors, or another sign asymmetry | the paired test on a null that keeps the asymmetry |
+| 5 | OU's fit depends on the market's path | the PCA's memory, or estimation noise | settled |
+
+**How each test would decide.**
+
+1. **Three alternatives, three tests.** Momentum is already ruled out by the sign of the effect. Momentum would make gaps keep widening, so OU would do worse on real data than on the null, not better. Same-day co-movement is tested by a date-shared flip, which gives every stock the same random sign on a given day. It still removes all dependence over time, but keeps stocks moving together on the same day. If the gap of +0.059 stays, co-movement does not explain it. Skew and the leverage effect (large down moves followed by larger moves) change how the size of the gap evolves, and our target uses absolute gaps. Only a null that keeps that asymmetry while removing the dependence over time can separate them from reversion.
+2. **Years or stocks.** Score the development stocks on 2019 to 2025. If their gap is also near +0.059, the later years are different. If it stays near +0.013, the 110 test stocks happened to revert more.
+3. **Settled.** Subtracting each date's average closure halves the networks' edge on real data and on the null alike. So about half of what they add is knowing which days close more overall, and the rest works just as well without reversion.
+4. **Paired test under a stricter null.** If the real-trained judge still beats the null-trained judge when the null keeps the asymmetry of the signs, it learned something about reversion. If the difference vanishes, it learned, for example, that down moves come with larger errors.
+5. **Settled.** On synthetic markets whose last 400 days are identical in every history, a stock's fit still differs between histories, and the difference ends exactly when the earlier blocks leave the PCA's 252-day windows. Estimation noise would not end on that day, so it is the PCA's memory.
 
 We do not read any of the positive results as confirmation of reversion until the first row is settled.
 
 ## What the null can and cannot show
 
 ### What the flip keeps and what it removes
-
-The null gives every daily residual move of every stock an independent random sign. That is a strong intervention, and it removes more than reversion.
 
 | Property of the residuals | Our null (a sign per stock and day) | A date-shared flip (one sign per day) |
 |---|---|---|
