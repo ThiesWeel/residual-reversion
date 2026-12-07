@@ -5,8 +5,10 @@
 Three results, with three levels of confidence.
 
 * **OU's closure prediction beats the null.** On the test period (other stocks, from 2019) it ranks real spreads better than the null by +0.059, but on the development data (2000 to 2018, the stocks used to build the setup) only by +0.013. Something in the signs of real residual moves helps OU, and it is small.
-* **Networks add nothing beyond the null.** A CNN and a TCN rank closure better than OU, but by as much or more on the null, where reversion is removed. What they learn is how big OU's bet is and in which market states gaps close more overall, not reversion.
-* **A judge of OU's error learns a little from real data.** A network trained on real data ranks how wrong OU will be slightly better than the same network trained on the null, when both are scored on the same real windows. The gain, +0.004 to +0.006 on a rank correlation of about 0.25, held on unseen stocks and in two unseen periods. It is too small to pick better windows.
+* **Networks add nothing beyond the null.** A CNN and a TCN rank closure better than OU, but by as much or more on the null, which removes all sign structure. What they learn is how big OU's bet is and in which market states gaps close more overall, not reversion.
+* **A judge of OU's error learns a little from real data.** A network trained on real data ranks how wrong OU will be slightly better than the same network trained on the null, when both are scored on the same real windows. The gain, +0.004 to +0.006 on a rank correlation of about 0.25, held on unseen stocks and in two unseen periods. It was found after a search of 14 tries, so it is the least certain of the three. It is too small to pick better windows.
+
+All three measure real minus null, so they show structure in the signs of residual moves, not necessarily reversion. The null also removes the short next-day bounce, momentum, asymmetry and common daily moves. The results also rest on a residualization that shapes what OU sees, which we discuss under [Limits](#limits).
 
 ### Weak signal, or a test that cannot see it?
 
