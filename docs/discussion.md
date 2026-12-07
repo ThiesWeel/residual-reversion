@@ -33,15 +33,15 @@ A cleaner null would flip the returns and rerun the whole residualization, so th
 
 ### What the flip keeps and what it removes
 
-| Property of the residuals | Our null (a sign per stock and day) | A date-shared flip (one sign per day) |
-|---|---|---|
-| Size of every move, volatility clustering, fat tails, jumps | kept | kept |
-| Temporal dependence in the signs (reversion, momentum) | removed | removed |
-| Skew of daily moves | removed | removed |
-| Leverage effect (down moves followed by larger moves) | removed | removed |
-| Same-day sign alignment across stocks | removed | kept |
+| Property of the residuals                                   | Our null (a sign per stock and day) | A date-shared flip (one sign per day) |
+| ----------------------------------------------------------- | ----------------------------------- | ------------------------------------- |
+| Size of every move, volatility clustering, fat tails, jumps | kept                                | kept                                  |
+| Temporal dependence in the signs (reversion, momentum)      | removed                             | removed                               |
+| Asymmetry between up and down moves (skew) | removed | removed |
+| Leverage effect (down moves followed by larger moves)       | removed                             | removed                               |
+| Same-day sign alignment across stocks (common daily moves) | removed | kept |
 
-So real minus null measures all directional structure beyond the sizes of the moves at once, and is evidence for four claims to very different degrees.
+The last row is the only difference between the two nulls, and what the date-shared flip would test. It is also how the networks of point 3 of the competing explanations below can learn which days close more for all stocks. So real minus null measures all directional structure beyond the sizes of the moves at once, and is evidence for four claims to very different degrees.
 
 1. **Directional structure.** Shown, and small.
 2. **Mean reversion.** Consistent with the results, but not identified (see the competing explanations below).
