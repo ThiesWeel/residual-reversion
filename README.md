@@ -82,7 +82,7 @@ Whatever a model finds in the null is not reversion, so only real minus null cou
 
 As a forecast of the next moves, OU barely differs from the null. Real minus null in forecast skill stays between −0.003 and +0.008 up to 60-day windows, and falls to −0.051 at 252 days (left).
 
-As a prediction of how much a stretched spread closes over the next 10 days, it does better, 0.292 against 0.234 on the null in the test period (right), on windows screened the same way. The difference, +0.059 (90% interval +0.021 to +0.094), is what the null cannot explain. On other stocks before 2019 it was only +0.013.
+As a prediction of how much a stretched spread closes over the next 10 days, it does better, 0.292 against 0.234 on the null in the test period (right), on windows screened the same way. The difference, +0.059 (90% interval +0.021 to +0.094), is what the null cannot explain. Every interval on this page is a 90% interval, the 5th to 95th percentile of 1,000 to 2,000 bootstrap resamples, of test months for the closure gap and of whole stocks for the judge. On other stocks before 2019 it was only +0.013.
 
 ![Left: OU's forecast skill, real minus null, by window and horizon. Right: how well OU and the CNN rank how far stretched spreads close, real against the null, in the test period](figures/hero.png)
 
