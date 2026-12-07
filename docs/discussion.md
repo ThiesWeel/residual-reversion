@@ -43,7 +43,7 @@ Our reading is a weak signal, with the residualization's dependence on the marke
     * **Momentum cannot be ruled out here.** In point 1 the sign of the effect ruled out momentum, because momentum would make OU look worse, not better. That argument does not carry over. The judge predicts the size of OU's error, not whether a gap closes, and momentum could make those errors more predictable too.
     * **What the two new nulls would show.** Rerunning the paired test with the date-shared flip tests whether common daily moves carry the edge. Rerunning it with the null that keeps the asymmetry between up and down moves tests whether that asymmetry carries it.
     * **What would remain.** If the edge survives both nulls, it comes from dependence between signs over time. That is reversion or momentum, and none of these tests can tell the two apart.
-5. **Settled.** On synthetic markets whose last 400 days are identical in every history, a stock's fit still differs between histories, and the difference ends exactly when the earlier blocks leave the PCA's 252-day windows. Estimation noise would not end on that day, so it is the PCA's memory.
+5. **Settled.** In the [regime history notebook](notebooks/01b_effect_of_regime_history.ipynb), on synthetic markets whose last 400 days are identical in every history, a stock's fit still differs between histories, and the difference ends exactly when the earlier blocks leave the PCA's 252-day windows. Estimation noise would not end on that day, so it is the PCA's memory.
 
 We do not read any of the positive results as confirmation of reversion until the first row is settled.
 
