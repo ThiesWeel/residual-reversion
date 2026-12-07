@@ -1,8 +1,8 @@
 # Machine learning on top of local mean-reversion models for US equity residuals
 
-**TL;DR.** Can a machine learning layer tell in advance when a mean reversion model (OU) on US stock residuals will be wrong? A little. A network trained on real residuals ranks OU's errors better than the same network trained on a null without reversion, by 0.004 to 0.006 on a rank correlation of about 0.25, in three data sets the search never touched. That is too small, so far, to help pick trades.
+**TL;DR.** Can a machine learning layer tell in advance when a mean reversion model (OU) on US stock residuals will be wrong? A little. A network trained on real residuals ranks OU's errors better than the same network trained on a null without reversion, by 0.004 to 0.006 on a rank correlation of about 0.25, in three data sets the search never touched. That is statistically detectable but economically negligible, and it does not help pick trades.
 
-**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. We asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market we show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge, a second model that predicts for each window how far OU's prediction of the next 10 days will miss. We built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null. Plain OU finds a small but real reversion. A network that predicts closure beats OU, but by as much on the null. A judge of OU's error trained on real data knows a little more than one trained on the null, confirmed on unseen stocks and in two unseen periods.
+**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. We asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market we show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge, a second model that predicts for each window how far OU's prediction of the next 10 days will miss. We built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null. Plain OU finds a small but real reversion. A network that predicts closure beats OU, but by as much on the null. A judge of OU's error trained on real data knows a little more than one trained on the null, confirmed on unseen stocks and in two unseen periods, but the difference is economically negligible.
 
 *Scope.* Daily CRSP data, 1999 to 2025, the largest 25% of US common stocks each day. Residuals from rolling PCA ($k = 18$). A test period from 2019, kept closed until the end. The years 1985 to 1998 were built only for one final check of the judge.
 
@@ -20,7 +20,7 @@
 * **How we tested without a ground truth.** Real minus null measures what the null cannot explain, which is reversion together with anything else that lives in the signs of the moves, such as momentum, skew and the leverage effect. Weaker reversion, or reversion only in stressed periods, could hide.
 * **Does OU find real reversion?** Plain OU finds a small effect that the null cannot explain.
 * **Can a network predict closure better than OU?** A network beats OU's prediction, but what it adds is not reversion.
-* **Can a layer above OU judge the fit?** A judge above OU learns a small, real part of when OU will be wrong. It does not yet help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
+* **Can a layer above OU judge the fit?** A judge above OU learns a small, real part of when OU will be wrong, statistically detectable but economically negligible. It does not help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
 
 ## Discussion
 
@@ -117,13 +117,13 @@ A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat
 
 ![Left: real minus null for each judge, on the synthetic control and on real data. Right: the paired test on unseen stocks and unseen years](figures/judge.png)
 
-**Verdict.** A judge above OU learns a small, real part of when OU will be wrong. It does not yet help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
+**Verdict.** A judge above OU learns a small, real part of when OU will be wrong, statistically detectable but economically negligible. It does not help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
 
 </details>
 
 ## What we do not claim
 
-We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is small, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
+We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is statistically detectable but economically negligible, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
 
 **Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
 
