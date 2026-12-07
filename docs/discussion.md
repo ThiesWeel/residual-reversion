@@ -190,23 +190,24 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 As discussed under [Limits](#limits), the residualization plays a fundamental role. It adds noise, drift and other effects, which makes fitting ML models tricky, because we cannot say with certainty how the noise behaves, what shape it has, or how large it is compared with the signal. The most important next step is therefore a residualization we can trust, then a better-controlled null, not a better network. We have not run these steps. They are the research plan this project leads to.
 
 **Choosing the residualization.**
+
 Ideally, we would work with a structural relationship between equities, for example an ETF and its holdings, an oil company and the oil price, or an investment company and the stocks it holds. Such relationships are widely known, so trading them on a daily time frame is very hard. If we stay with daily data and focus on a better residualization, we would do the following:
 
 * **1. False alarms.** Does a method create or hide reversion when there is none? Run it on synthetic markets with no reversion, and on real returns with a sign flip shared by all stocks on each date and the residualization rerun on every draw. $z$ should be about 0 at fit windows of 60, 116 and 160 days. This decides which methods are safe to test on.
-
-    <details markdown="1">
-    <summary>The math of the false-alarm check</summary>
-
-    We need no formula for how often a random walk looks like OU. On one window of $T$ days it often does, since with an intercept $T(\hat\phi - 1)$ follows the Dickey-Fuller distribution with a mean of about $-5.4$, so on 60 days $\hat\phi \approx 0.91$ from pure noise. The null has the same $T$, the same overlap and the same bias, so real minus null cancels it. What needs a rule is the check across markets. If the test is valid, each market's $z$ is roughly standard normal and each market raises a false alarm with probability $\alpha$. Over $M$ markets with no reversion, a method passes at each window length if
-
-    $$|\bar z| < \frac{2}{\sqrt{M}} \qquad \text{and} \qquad K \sim \text{Binomial}(M, \alpha), \quad \mathbb{E}[K] = M\alpha, \quad \operatorname{sd}(K) = \sqrt{M\alpha(1-\alpha)},$$
-
-    with $K$ the number of false alarms. With 10 markets the band for $\bar z$ is $\pm 0.63$ and only 0.5 false alarms are expected at $\alpha = 0.05$, too few to measure a rate. With $M = 100$ it is $\pm 0.2$ and $5 \pm 2.2$ false alarms, so step 1 needs at least 100 markets. On real returns, $M$ is the number of draws of the date-shared flip.
-
-    </details>
 * **2. Power.** Does a method keep reversion that is there? Plant OU of known strength in the same markets and in real residuals, and measure how much each method recovers. This decides which safe method sees the most.
 * **3. Stability.** Does the residual depend on the path and the window? Measure how much the loadings move from day to day and how results change with the PCA window, as in [notebook 1b](notebooks/01b_effect_of_regime_history.ipynb). This decides whether a fitted $\hat\phi$ means anything on its own.
 * **4. Candidate methods.** Rolling PCA as the baseline, a longer or exponentially weighted PCA, observed factors such as sector returns, a factor model whose loadings follow a Kalman filter, and a learned, graph-based factor model such as that of Zhu et al. (2026), each through steps 1 to 3. The winner is the residualization for every later step.
+
+<details markdown="1">
+<summary>The math of the false-alarm check in step 1</summary>
+
+We need no formula for how often a random walk looks like OU. On one window of $T$ days it often does, since with an intercept $T(\hat\phi - 1)$ follows the Dickey-Fuller distribution with a mean of about $-5.4$, so on 60 days $\hat\phi \approx 0.91$ from pure noise. The null has the same $T$, the same overlap and the same bias, so real minus null cancels it. What needs a rule is the check across markets. If the test is valid, each market's $z$ is roughly standard normal and each market raises a false alarm with probability $\alpha$. Over $M$ markets with no reversion, a method passes at each window length if
+
+$$|\bar z| < \frac{2}{\sqrt{M}} \qquad \text{and} \qquad K \sim \text{Binomial}(M, \alpha), \quad \mathbb{E}[K] = M\alpha, \quad \operatorname{sd}(K) = \sqrt{M\alpha(1-\alpha)},$$
+
+with $K$ the number of false alarms. With 10 markets the band for $\bar z$ is $\pm 0.63$ and only 0.5 false alarms are expected at $\alpha = 0.05$, too few to measure a rate. With $M = 100$ it is $\pm 0.2$ and $5 \pm 2.2$ false alarms, so step 1 needs at least 100 markets. On real returns, $M$ is the number of draws of the date-shared flip.
+
+</details>
 
 **Checking the null.**
 
