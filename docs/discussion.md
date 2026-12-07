@@ -32,7 +32,7 @@ Our reading is a weak signal, with the residualization's dependence on the marke
 **How each test would decide.**
 
 1. **Three alternatives, three tests.**
-    * **Momentum** is already ruled out by the sign of the effect. Momentum would make gaps keep widening, so OU would do worse on real data than on the null, not better.
+    * **Momentum** can only partly be ruled out. It would make gaps keep widening, so if it dominated, OU would do worse on real data than on the null, not better. At this horizon the net effect is reversion-like, but momentum could still be present and cancel part of the reversion, since real minus null only measures what is left. OU's forecast skill falling below the null at long windows (−0.051 at 252 days) fits a slower trend component that we have not tested.
     * **Common daily moves across stocks** are tested by a date-shared flip, which gives every stock the same random sign on a given day. It still removes all dependence over time, but keeps stocks moving together on the same day. If the gap of +0.059 stays, co-movement does not explain it.
     * **Asymmetry between up and down moves** (skew, and the leverage effect, where large down moves are followed by larger moves) changes how the size of the gap evolves, and our target uses absolute gaps. Only a null that keeps that asymmetry while removing the dependence over time can separate it from reversion.
 2. **Years or stocks.** Score the development stocks on 2019 to 2025. If their gap is also near +0.059, the later years are different. If it stays near +0.013, the 110 test stocks happened to revert more.
