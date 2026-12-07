@@ -140,17 +140,23 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 
 The most important next step is a residualization we can trust, then a better-controlled null, not a better network. We have not run these steps. They are the research plan this project leads to.
 
-| # | Step | Question | How | What it decides |
-|---|---|---|---|---|
-| 1 | False alarms of a residualization | Does a method create or hide reversion when there is none? | Run it on synthetic markets with no reversion, and on real returns with a sign flip shared by all stocks on each date and the residualization rerun on every draw. $z$ should be about 0 at fit windows of 60, 116 and 160 days. | Which methods are safe to test on |
-| 2 | Power of a residualization | Does a method keep reversion that is there? | Plant OU of known strength in the same markets and in real residuals, and measure how much each method recovers. | Which safe method sees the most |
-| 3 | Stability of a residualization | Does the residual depend on the path and the window? | Measure how much the loadings move from day to day and how results change with the PCA window, as in [notebook 1b](notebooks/01b_effect_of_regime_history.ipynb). | Whether a fitted $\hat\phi$ means anything on its own |
-| 4 | Candidate methods | Is there a more grounded residualization than rolling PCA? | Rolling PCA as the baseline, a longer or exponentially weighted PCA, observed factors such as sector returns, and a factor model whose loadings follow a Kalman filter, each through steps 1 to 3. | The residualization for every later step |
-| 5 | Joint sign symmetry | Is the flip valid for the chosen residuals? | Run the flip before and after the residualization on the same synthetic markets, measure sign balance and dependence across stocks and days, and count rejections at several significance levels. | Whether the null can be trusted |
-| 6 | Date-shared flip | Do common daily moves drive the result? | One sign per date shared by all stocks, and one per industry cluster, on all three questions (OU's forecast skill, the closure ranking and the judges). | Row 1 of the competing explanations |
-| 7 | A null that keeps the asymmetry | Do skew and the leverage effect drive the result? | Draw each sign from a probability that depends on the size of the move and of the next move, never on earlier signs. | Rows 1 and 4 of the competing explanations |
-| 8 | More draws | Is the null's spread measured well? | Hundreds to thousands of draws, and repeated training within each draw for the networks. More draws do not fix an invalid null. | The precision of every $z$ |
-| 9 | The judge as a risk filter | Does the small signal pay? | A simple trade after costs, real against null. | Its economic value |
+**Choosing the residualization.**
+
+* **1. False alarms.** Does a method create or hide reversion when there is none? Run it on synthetic markets with no reversion, and on real returns with a sign flip shared by all stocks on each date and the residualization rerun on every draw. $z$ should be about 0 at fit windows of 60, 116 and 160 days. This decides which methods are safe to test on.
+* **2. Power.** Does a method keep reversion that is there? Plant OU of known strength in the same markets and in real residuals, and measure how much each method recovers. This decides which safe method sees the most.
+* **3. Stability.** Does the residual depend on the path and the window? Measure how much the loadings move from day to day and how results change with the PCA window, as in [notebook 1b](notebooks/01b_effect_of_regime_history.ipynb). This decides whether a fitted $\hat\phi$ means anything on its own.
+* **4. Candidate methods.** Rolling PCA as the baseline, a longer or exponentially weighted PCA, observed factors such as sector returns, and a factor model whose loadings follow a Kalman filter, each through steps 1 to 3. The winner is the residualization for every later step.
+
+**Checking the null.**
+
+* **5. Joint sign symmetry.** Is the flip valid for the chosen residuals? Run the flip before and after the residualization on the same synthetic markets, measure sign balance and dependence across stocks and days, and count rejections at several significance levels. Everything after this rests on it.
+* **6. A date-shared flip.** Do common daily moves drive the result? Use one sign per date shared by all stocks, and one per industry cluster, on all three questions (OU's forecast skill, the closure ranking and the judges). This settles part of row 1 of the competing explanations.
+* **7. A null that keeps the asymmetry.** Do skew and the leverage effect drive the result? Draw each sign from a probability that depends on the size of the move and of the next move, never on earlier signs. This settles the rest of rows 1 and 4.
+* **8. More draws.** Hundreds to thousands of draws for the null's spread, and repeated training within each draw for the networks. This sharpens every $z$, but more draws do not fix an invalid null.
+
+**Asking whether it pays.**
+
+* **9. The judge as a risk filter** in a simple trade, after costs, real against null. This decides whether the small signal has economic value.
 
 The outcome of step 6 reads as follows.
 
