@@ -1,18 +1,18 @@
-"""Does your CNN's score, or the in-window label, say anything about OU performance after the window?
+"""Does my CNN's score, or the in-window label, say anything about OU performance after the window?
 
-Written on your PoC (May 2026; RR_POC_DIR): the Fama-French
-portfolio windows are rebuilt with your build_log_index and compute_window_diagnostics (via
-narrative/poc_lib.py, checked to reproduce your ff_portfolio_windows.parquet exactly) and scored with
-your best_model_phase3_C.pt. Only the public Fama-French portfolio data is used.
+Uses my proof of concept (May 2026; RR_POC_DIR): the Fama-French
+portfolio windows are rebuilt with my build_log_index and compute_window_diagnostics (via
+narrative/poc_lib.py, checked to reproduce my ff_portfolio_windows.parquet exactly) and scored with
+my best_model_phase3_C.pt. Only the public Fama-French portfolio data is used.
 
 For every window (126 days, every 5 days, 381 portfolios, 1990 to 2026):
-  * in window: your label (relative MAE gain of the one step AR(1) forecast over the random walk on
+  * in window: my label (relative MAE gain of the one step AR(1) forecast over the random walk on
     the detrended window), and the CNN score;
   * beyond the window: the window's own fit (line, phi) frozen, one step forecasts over the next
     H = 5 and H = 21 days (poc_lib.beyond): the same label formula after the window ("label", the
     line carried forward), and in levels against the plain random walk with the line frozen ("d2a")
     or carried forward ("d2b");
-  * your split: train, val, test (unseen portfolios after 2020) or unused.
+  * my split: train, val, test (unseen portfolios after 2020) or unused.
 The same is done on the sign flip null: the daily increments of each portfolio's log index get a
 random sign (same sizes and timing, no reversion, no drift), then the same windows, CNN and metrics.
 
@@ -157,7 +157,7 @@ def figure(dec: pd.DataFrame, path: Path):
         ax.set_xticks(range(1, 11))
     axes[0].set_ylabel("OU gain over random walk after the window\n(relative MAE, next 21 days)")
     axes[1].legend(loc="best")
-    fig.suptitle("Your CNN on the Fama-French portfolio windows: score inside the window against OU after it",
+    fig.suptitle("My CNN on the Fama-French portfolio windows: score inside the window against OU after it",
                  fontsize=11, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path, dpi=130)

@@ -1,11 +1,11 @@
 """4f: an honest label. Does a label scored out of sample inside the window predict the window's future better?
 
-Written on your PoC. For each Fama-French portfolio window, the PoC detrend and AR(1)
+For each Fama-French portfolio window, the PoC detrend and AR(1)
 fit use the first 100 of the 126 days; the one step forecasts on the remaining 26 days are scored
-with your label formula (poc_lib.honest_label). This label is out of sample inside the window,
+with my label formula (poc_lib.honest_label). This label is out of sample inside the window,
 so it cannot be raised by fitting the noise of the days it scores.
 
-Compared with your original label, on how well each ranks OU performance on the 21 days after
+Compared with my original label, on how well each ranks OU performance on the 21 days after
 the window (rank correlation, per calendar year, mean and standard error), on real windows and on
 the sign flip null. Reads the per window table of narrative/poc_beyond_window.py.
 

@@ -1,7 +1,7 @@
 """Heterogeneity or no signal: the pieces (design: narrative/heterogeneity/DESIGN.md, approved 2026-11-29).
 
-Written on your idea (research problem 3: "the scenarios were too varied to train on").
-Your Bayesian GMM (Cointegration-Algorithm/models/break_detection.py, BayesianGMMRegimeDetector) is
+Context (research problem 3: "the scenarios were too varied to train on").
+My Bayesian GMM (Cointegration-Algorithm/models/break_detection.py, BayesianGMMRegimeDetector) is
 taken straight from the file with its defaults; nothing there is changed.
 
   outcome          forward OU skill over the 21 forecast origins after the window end (detrend.py, D1 (c), D2 (a))
@@ -30,7 +30,7 @@ KPSS_CRIT = np.array([0.347, 0.463, 0.574, 0.739])       # level stationarity; p
 KPSS_P = np.array([0.10, 0.05, 0.025, 0.01])
 
 
-# ── your GMM, from its file ───────────────────────────────────────────────────
+# ── my GMM, from its file ───────────────────────────────────────────────────
 
 def load_gmm_class():
     path = COINT / "models" / "break_detection.py"
@@ -51,7 +51,7 @@ def load_gmm_class():
 
 
 def gmm_fit_predict(X_fit: np.ndarray, X_all: np.ndarray, seed: int = 42) -> np.ndarray:
-    """Fit your detector (defaults) on X_fit, label X_all. Its progress printing is silenced."""
+    """Fit my detector (defaults) on X_fit, label X_all. Its progress printing is silenced."""
     import contextlib
     import io
     cls = load_gmm_class()
@@ -227,7 +227,7 @@ def endpoints(df: pd.DataFrame, feats: list, groups: dict, train_end: str, val_e
     Z = ((df[feats] - mu) / sd).fillna(0.0).clip(-10, 10)
     df[feats] = Z.values
     out = {}
-    # H1: your GMM on all features, fit on the two halves of train for stability, on train for usefulness
+    # H1: my GMM on all features, fit on the two halves of train for stability, on train for usefulness
     Xtr = Z[tr].values
     first = (df.date <= split_mid).values & tr.values
     second = tr.values & ~first

@@ -1,6 +1,6 @@
 """Q4: the power check through the two stage PCA pipeline, and with skill in episodes.
 
-Written on your request. Same design as narrative/power_check.py (planted OU, phi = 0.9,
+Same design as narrative/power_check.py (planted OU, phi = 0.9,
 in 20% of the stocks; the e8 statistics; a sign flip test with 19 flips), but on a full synthetic
 market (13 factors) at a smaller size (10 years, 300 stocks), and each simulation is tested twice:
   true   on the true residual (the upper bound of power_check.py, at this size)

@@ -1,10 +1,10 @@
 # The CNN on an out-of-sample target: design
 
-*Written on 30 November 2026, on your instructions of the same day, before any code of this experiment ran. Changes after this point are logged at the end with their date, and before any result they could be tuned to.*
+*Written on 30 November 2026, before any code of this experiment ran. Changes after this point are logged at the end with their date, and before any result they could be tuned to.*
 
 ## Why this experiment
 
-Your proof of concept was stage one of a staged plan: first detect windows where OU fits, then move to a target on a future horizon (your design notes: "evaluate predictive adequacy, not in-sample fit"). The CNN's in-window result alone does not support the plan: its label is an exact function of the window (E1, 4b), and a plain AR(1) fit computes it. So far, "out of sample failed" rests only on a correlation between the in-window score and the gain after the window (E1, the deciles). This experiment closes that gap: it trains the CNN on the out-of-sample target itself and compares it with two baselines and with the same pipeline on the sign flip null.
+My proof of concept was stage one of a staged plan: first detect windows where OU fits, then move to a target on a future horizon (my design notes: "evaluate predictive adequacy, not in-sample fit"). The CNN's in-window result alone does not support the plan: its label is an exact function of the window (E1, 4b), and a plain AR(1) fit computes it. So far, "out of sample failed" rests only on a correlation between the in-window score and the gain after the window (E1, the deciles). This experiment closes that gap: it trains the CNN on the out-of-sample target itself and compares it with two baselines and with the same pipeline on the sign flip null.
 
 * If it fails, E1 can say: trained on the right target too, it found nothing beyond the null (within this setup).
 * If it works, it is a real result, within this setup.
@@ -17,7 +17,7 @@ Can a CNN predict, from the first 106 days of a 126 day window, whether a one st
 
 ## Data and windows
 
-* Your PoC series, rebuilt with your functions through `narrative/poc_lib.py`: the 381 Fama-French portfolios as log indices of excess returns (`ff_portfolio_series`), and the FF5 rolling OLS residual log indices of your 116 stock tickers (`stock_series` in `narrative/poc_drift_null.py`, which reproduces all 86,475 stored stock windows exactly).
+* My PoC series, rebuilt with my functions through `narrative/poc_lib.py`: the 381 Fama-French portfolios as log indices of excess returns (`ff_portfolio_series`), and the FF5 rolling OLS residual log indices of my 116 stock tickers (`stock_series` in `narrative/poc_drift_null.py`, which reproduces all 86,475 stored stock windows exactly).
 * Windows of 126 days every 5 days (`windows_of`), as the PoC slides them. Each window is split: **days 1 to 106** (the input and the fit) and **days 107 to 126** (the target).
 
 ## Input
@@ -42,15 +42,15 @@ Fit on days 1 to 106 only, then freeze. Twenty one step forecasts over days 107 
 
 ## Split
 
-* Your ticker split: all tickers of both window files, shuffled with seed 42, 80% train, 10% validation, 10% test (`poc_split_sets`).
+* My ticker split: all tickers of both window files, shuffled with seed 42, 80% train, 10% validation, 10% test (`poc_split_sets`).
 * Train and validation tickers: only windows whose **last target day** (day 126) is before 2020-01-01. Test tickers: only windows whose **first target day** (day 107) is on or after 2020-01-01. Windows that cross the cutoff are dropped.
 * Early stopping on the validation tickers (pre 2020) only; the test set is never used for any choice.
 
 ## Models
 
-* **CNN:** your `Phase3CNN`, unchanged (its adaptive pooling takes any input length, so the 106 day input needs no change). Your training settings: batch 512, Adam at $10^{-3}$, a cosine schedule to $10^{-5}$ over at most 30 epochs, Huber loss with $\delta = 0.02$, early stopping with patience 5 on the validation loss, seed 0. **One adaptation:** your target clip $[-0.05, 0.30]$ was set for the in-window label; the out-of-sample target has a different range, so it is clipped to its 1st and 99th percentiles on the training windows of that run. Retrained per variant and per sample (real, null).
+* **CNN:** my `Phase3CNN`, unchanged (its adaptive pooling takes any input length, so the 106 day input needs no change). My training settings: batch 512, Adam at $10^{-3}$, a cosine schedule to $10^{-5}$ over at most 30 epochs, Huber loss with $\delta = 0.02$, early stopping with patience 5 on the validation loss, seed 0. **One adaptation:** my target clip $[-0.05, 0.30]$ was set for the in-window label; the out-of-sample target has a different range, so it is clipped to its 1st and 99th percentiles on the training windows of that run. Retrained per variant and per sample (real, null).
 * **Baseline 1:** the in-window relative MAE gain of the same AR(1) fit on days 1 to 106 (the variant's own detrending), used directly as the prediction. No training.
-* **Baseline 2:** your simple model on your four window features (`phi_clipped`, `hit_rate`, `zero_crossings`, $|$`trend_tstat`$|$, computed on days 1 to 106 as `compute_window_diagnostics` does): logistic regression (balanced classes, as yours) on target $> 0$ for the AUC, and a linear regression on the same features for the rank correlation and $R^2$. Trained on the training windows.
+* **Baseline 2:** my simple model on my four window features (`phi_clipped`, `hit_rate`, `zero_crossings`, $|$`trend_tstat`$|$, computed on days 1 to 106 as `compute_window_diagnostics` does): logistic regression (balanced classes, as yours) on target $> 0$ for the AUC, and a linear regression on the same features for the rank correlation and $R^2$. Trained on the training windows.
 
 ## Null
 
@@ -70,4 +70,4 @@ Windows, targets and predictions in `outputs/narrative/cnn_oos/` (private: the s
 
 *(none yet)*
 
-* 30 November 2026, before any run: on your instruction the CNN runs while the HMM rerun continues. Memory guards (no effect on results): windows loaded per variant in float32, memory freed between runs, a check before each run that pauses the CNN if less than 2 GB is free, PyTorch on the GPU with at most 2 CPU threads, the window builder with 2 BLAS threads. Order: V1 real, V1 null, then V2 and V3.
+* 30 November 2026, before any run: on my instruction the CNN runs while the HMM rerun continues. Memory guards (no effect on results): windows loaded per variant in float32, memory freed between runs, a check before each run that pauses the CNN if less than 2 GB is free, PyTorch on the GPU with at most 2 CPU threads, the window builder with 2 BLAS threads. Order: V1 real, V1 null, then V2 and V3.

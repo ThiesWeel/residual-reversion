@@ -60,7 +60,7 @@ def save_rerun(cfg: dict, meta: dict, reasons: dict, path: Path, name: str = "Re
     if not d:
         raise ValueError("nothing differs from Rerun 3; there is nothing to rerun")
     lines = [f"# {name}: a config saved from notebooks/03_hmm.ipynb on {date.today()}.",
-             "# Changes against Rerun 3 (hmm_config_rerun3.yaml), each with your reason:"]
+             "# Changes against Rerun 3 (hmm_config_rerun3.yaml), each with my reason:"]
     for k, old, new in d:
         lines.append(f"#   {k}: {old} -> {new}   reason: {reasons[k]}")
     lines.append("# Every other setting is Rerun 3's. The decision rule (R3-9) is unchanged.")
@@ -68,7 +68,7 @@ def save_rerun(cfg: dict, meta: dict, reasons: dict, path: Path, name: str = "Re
     for k, v in cfg.items():
         m = dict(meta.get(k, {"does": "", "original": "", "chosen_by": ""}))
         if any(k == x for x, _, _ in d):
-            m["chosen_by"] = f"you ({name}: {reasons[k]})"
+            m["chosen_by"] = f"me ({name}: {reasons[k]})"
         body[k] = {"value": v, **m}
     text = "\n".join(lines) + "\n" + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=200)
     Path(path).write_text(text, encoding="utf-8")

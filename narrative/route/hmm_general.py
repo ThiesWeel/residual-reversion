@@ -1,13 +1,13 @@
-"""A config driven version of your level HMM (Cointegration-Algorithm/scripts/hmm_level.py).
+"""A config driven version of my level HMM (Cointegration-Algorithm/scripts/hmm_level.py).
 
 A line by line port of fit_hmm and its helpers, with every fixed choice turned into a setting: the
 number and types of states (OU or random walk), the error distribution per state (Gaussian or Student t),
 the GARCH bounds, the initial values, the restarts and their seeds, the EM iterations and tolerance, the
 label order, and the forecast variance. With the Rerun 3 settings (hmm_config_rerun3.yaml) it reproduces
-your functions exactly (tested in test_hmm_config.py against the stored Rerun 3 scores).
+my functions exactly (tested in test_hmm_config.py against the stored Rerun 3 scores).
 
-Student t states (not in your code): the emission is a Student t with the state's GARCH variance; the
-M step for (mu, phi) keeps your weighted least squares, the GARCH M step uses the t likelihood with the
+Student t states (not in my code): the emission is a Student t with the state's GARCH variance; the
+M step for (mu, phi) keeps my weighted least squares, the GARCH M step uses the t likelihood with the
 state's current degrees of freedom, and the degrees of freedom are then updated by weighted maximum
 likelihood within their bounds (an ECM step).
 """
@@ -52,7 +52,7 @@ class Settings:
 # ── GARCH and emissions ───────────────────────────────────────────────────────
 
 def garch_variance(resid, omega, alpha, beta, st: Settings, h0=None):
-    """Your compute_garch_variance, with the stationarity rescale as a setting."""
+    """My compute_garch_variance, with the stationarity rescale as a setting."""
     T = len(resid)
     h = np.empty(T)
     ab = alpha + beta
@@ -92,14 +92,14 @@ def state_logpdf(x, h, s, nus, st: Settings):
 def emission_log_probs(u_obs, u_lag, mus, phis, h, nus, st: Settings):
     logphi = np.empty_like(h)
     for s in range(st.S):
-        if st.emissions[s] == "gaussian":            # exactly your form
+        if st.emissions[s] == "gaussian":            # exactly my form
             logphi[s] = norm.logpdf(u_obs, loc=mus[s] + phis[s] * u_lag, scale=np.sqrt(h[s]))
         else:
             logphi[s] = _t_logpdf(u_obs - mus[s] - phis[s] * u_lag, h[s], nus[s])
     return logphi
 
 
-# ── forward backward (your functions, unchanged in substance) ────────────────
+# ── forward backward (my functions, unchanged in substance) ────────────────
 
 def forward_log(logphi, log_A, log_pi):
     S, T = logphi.shape
@@ -218,10 +218,10 @@ def m_step_nu(u_obs, u_lag, mus, phis, gamma, gp, nus, st: Settings):
 
 
 def enforce_label_order(mus, phis, gp, A, pi, gamma, nus, st: Settings):
-    """Your _enforce_label_order generalized: OU states sorted by mu; random walk states untouched."""
+    """My _enforce_label_order generalized: OU states sorted by mu; random walk states untouched."""
     if st.label_order != "ou_by_mu" or len(st.ou) < 2:
         return mus, phis, gp, A, pi, gamma, nus
-    if len(st.ou) == 2:                                   # exactly your swap rule (strict >)
+    if len(st.ou) == 2:                                   # exactly my swap rule (strict >)
         if not mus[st.ou[0]] > mus[st.ou[1]]:
             return mus, phis, gp, A, pi, gamma, nus
         sorted_ou = [st.ou[1], st.ou[0]]
@@ -257,7 +257,7 @@ def init_params(u_obs, u_lag, st: Settings, seed):
     for s in st.ou:
         phis[s] = rng.uniform(*st.init_phi)
         mus[s] = rng.normal(0.0, np.std(u_obs) * st.init_mu_sd)
-    if len(st.ou) == 2:                                   # your initial ordering
+    if len(st.ou) == 2:                                   # my initial ordering
         a, b = st.ou
         if mus[a] > mus[b]:
             mus[a], mus[b] = mus[b], mus[a]
@@ -278,7 +278,7 @@ def init_params(u_obs, u_lag, st: Settings, seed):
 
 
 def fit_hmm(u_obs, u_lag, st: Settings, keep_restarts=False):
-    """Your fit_hmm with settings. Returns a dict (A, pi, mu, phi, garch, nu, log_ll, gamma, restarts)."""
+    """My fit_hmm with settings. Returns a dict (A, pi, mu, phi, garch, nu, log_ll, gamma, restarts)."""
     best_ll, best, runs = -np.inf, None, []
     for restart in range(st.restarts):
         A, pi, mus, phis, gp, nus = init_params(u_obs, u_lag, st, seed=restart * st.seed_mult + st.seed_add)
@@ -329,7 +329,7 @@ def _crps_numeric(y, w, m, v, nus, st: Settings, n=4001):
 
 
 def score_mixture(y, w, m, v, nus, st: Settings, crps_mixture):
-    """Log score and CRPS of the one step mixture: your Gaussian forms when every state is Gaussian."""
+    """Log score and CRPS of the one step mixture: my Gaussian forms when every state is Gaussian."""
     if all(e == "gaussian" for e in st.emissions):
         lp = np.array([np.log(wk + st.eps) + norm.logpdf(y, mk, np.sqrt(vk)) for wk, mk, vk in zip(w, m, v)])
         return float(logsumexp(lp)), float(crps_mixture(y, w, m, np.sqrt(v)))
@@ -338,9 +338,9 @@ def score_mixture(y, w, m, v, nus, st: Settings, crps_mixture):
 
 
 def hmm_days(u_tr, u_te, st: Settings, forms, crps_mixture, fit=None):
-    """The test loop of your run_walk_forward (as hmm_lib.hmm_days), for the forecast variance forms asked for.
+    """The test loop of my run_walk_forward (as hmm_lib.hmm_days), for the forecast variance forms asked for.
 
-    'as_coded': your predict_one_step variance omega + (alpha + beta) h; 'corrected': h after the update."""
+    'as_coded': my predict_one_step variance omega + (alpha + beta) h; 'corrected': h after the update."""
     u_obs, u_lag = u_tr[1:], u_tr[:-1]
     fit = fit or fit_hmm(u_obs, u_lag, st)
     A, mus, phis, gp, nus, gamma = fit["A"], fit["mu"], fit["phi"], fit["garch"], fit["nu"], fit["gamma"]

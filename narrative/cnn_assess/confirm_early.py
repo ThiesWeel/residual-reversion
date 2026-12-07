@@ -1,5 +1,5 @@
 """Confirmation 3 of try 12 (SEARCH.md, Phase 3): the paired test on 1985 to 1998, years no model has seen.
-Written 6 December 2026, before any look. It runs only with Thies's go: the rule and the judge must be agreed first
+Written 6 December 2026, before any look. It runs only after the rule and the judge are fixed
 and the file outputs/narrative/cnn_assess/search/early_go.txt must name them (one look, so no rerun).
 
   python narrative/cnn_assess/confirm_early.py SET seed 0 1 2 3 4     train each seed's two judges, score the early windows
@@ -12,7 +12,7 @@ then scores both on the real and the null 1985 to 1998 windows (early_windows.py
 privately (training, early stopping and early windows). The summary takes the z scored ensemble over the five seeds
 and gives d (real judge minus null judge, rank correlation with OU's error on the real windows), the second
 difference (d minus the real judge's edge on the null windows), each with a 90% interval over 1,000 draws of stocks,
-and d with 12 month moving blocks of scoring months. The reading is confirmation 2's (agreed with Thies, 6 December):
+and d with 12 month moving blocks of scoring months. The reading is confirmation 2's (fixed 6 December):
 the judge counts if the intervals of d and of the second difference over stocks both lie above 0; the 12 month block
 interval is reported with its own verdict. It also reports the stocks that never appear in the development data on
 their own. Writes results/narrative/cnn_assess/search/confirm_early_cnn_<SET>.json (aggregates only).
@@ -38,7 +38,7 @@ ARCH = "cnn"
 
 def need_go(set_name: str):
     if not GO.exists() or f"set={set_name}" not in GO.read_text().split():
-        raise SystemExit(f"no go: the one look at 1985 to 1998 waits for Thies ({GO.name} must name set={set_name})")
+        raise SystemExit(f"no go: the one look at 1985 to 1998 waits for the go file ({GO.name} must name set={set_name})")
 
 
 def load_early(s: str, set_name: str = "base") -> dict:

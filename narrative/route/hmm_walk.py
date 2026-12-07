@@ -325,7 +325,7 @@ def plot_t_comparison(daily):
     return pd.DataFrame(rows)
 
 
-# ── points for you to check ───────────────────────────────────────────────────
+# ── points to check ───────────────────────────────────────────────────
 
 def checks(cfg, meta, extras, st, tol=1e-6) -> pd.DataFrame:
     rows = []
@@ -360,7 +360,7 @@ def checks(cfg, meta, extras, st, tol=1e-6) -> pd.DataFrame:
     ref, _ = hmm_cfg.load(hmm_cfg.RERUN3)
     for key in cfg:
         if key in NOT_ORIGINAL or (cfg[key] != ref.get(key) and "hmm_level" in meta.get(key, {}).get("chosen_by", "")):
-            rows.append(("all", "differs from your hmm_level.py", f"{key} = {cfg[key]} (original: {meta.get(key, {}).get('original', '')})"))
+            rows.append(("all", "differs from my hmm_level.py", f"{key} = {cfg[key]} (original: {meta.get(key, {}).get('original', '')})"))
     return pd.DataFrame(rows, columns=["fold", "check", "detail"])
 
 

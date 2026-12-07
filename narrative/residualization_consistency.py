@@ -1,6 +1,6 @@
 """Is the residualization a consistent instrument? Same conditions today, different history.
 
-Written on your idea (narrative section 1, layer 1: no residualization has a ground
+Context (narrative section 1, layer 1: no residualization has a ground
 truth, and even one method shifts over time). Uses the package unchanged (synthetic.simulate_market,
 factor_residuals.two_stage_residuals, dependence.agreement), the cached CRSP residuals of the
 pipeline (PCA k = 6, 18, 50) and narrative/detrend.py (the D1 (c) fit). Aggregates only.

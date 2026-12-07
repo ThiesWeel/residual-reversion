@@ -1,10 +1,10 @@
 """4d: positive control for the beyond-window check. Can it see reversion where there is some?
 
-Written on your PoC. Windows are simulated from an AR(1) level with known phi (0.80,
+Windows are simulated from an AR(1) level with known phi (0.80,
 0.90, 0.95, 0.98, and 1.0, the random walk), 126 days plus H = 21 days after, with the daily noise
-scale and the drift of your Fama-French portfolio log indices (medians over the portfolios). Each
-goes through exactly the measurement of narrative/poc_beyond_window.py: your detrend and AR(1) fit
-and label (poc_lib.diagnostics, which reproduces compute_window_diagnostics), your CNN's score,
+scale and the drift of my Fama-French portfolio log indices (medians over the portfolios). Each
+goes through exactly the measurement of narrative/poc_beyond_window.py: my detrend and AR(1) fit
+and label (poc_lib.diagnostics, which reproduces compute_window_diagnostics), my CNN's score,
 and OU against the random walk on the 21 days after the window (poc_lib.beyond).
 
 Reported per phi: how often OU beats the random walk after the window, the mean gain, and the
@@ -33,7 +33,7 @@ H = 21
 
 
 def noise_scale():
-    """Median daily sd and mean of the increments of your FF portfolio log indices."""
+    """Median daily sd and mean of the increments of my FF portfolio log indices."""
     sd, mu = [], []
     for _, X in pl.ff_portfolio_series():
         inc = np.diff(X.values)

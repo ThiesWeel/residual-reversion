@@ -1,6 +1,6 @@
 """The pair data behind E7's pairs layer and HMM parts: description and quality checks.
 
-Describes the data; changes nothing. Source: your Yahoo Finance DuckDB
+Describes the data; changes nothing. Source: my Yahoo Finance DuckDB
 Cointegration-Algorithm/duckdb_database/market_data.ddb, one table per pair
 (pp_cointegrated_<A>_<B>_<years>, columns Date, Close_<A>, Close_<B>, ...: log closing prices),
 industries from its ticker_metadata table, the screen from data/parquets/coint_flags.csv.

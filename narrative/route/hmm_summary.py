@@ -94,7 +94,7 @@ def verdicts(s: pd.DataFrame) -> pd.DataFrame:
 
 
 def replicate() -> pd.DataFrame:
-    """The three original pairs, 63 day step, hedge ratio 1, against your stored results of 16 April 2026.
+    """The three original pairs, 63 day step, hedge ratio 1, against my stored results of 16 April 2026.
     Not an exact match by construction: fit_garch draws its starting values from an unseeded RNG."""
     rows = []
     for pair in ("EQR_ESS", "CPT_MAA", "COP_DVN"):

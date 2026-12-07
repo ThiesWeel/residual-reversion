@@ -1,22 +1,22 @@
-"""4c: your PoC label on pure noise.
+"""4c: my PoC label on pure noise.
 
-Written on your PoC. Random walks of 60, 126 and 252 days, without and with a planted
+Random walks of 60, 126 and 252 days, without and with a planted
 linear trend (a drift of 0.1 daily standard deviations per day), 10,000 windows per setting, put
-through exactly your pipeline: zscore_window, then compute_window_diagnostics (local linear
+through exactly my pipeline: zscore_window, then compute_window_diagnostics (local linear
 detrend, demeaning, the AR(1) coefficient without intercept, clipped to [0.01, 0.999], the label),
-then your 0.03 threshold. The same noise draws are used with and without the trend, so any
+then my 0.03 threshold. The same noise draws are used with and without the trend, so any
 difference between the two is the effect of the trend alone.
 
 Both in-window gains are reported:
-  label (MAE)  your label, (MAE_rw - MAE_ou) / MAE_rw
+  label (MAE)  my label, (MAE_rw - MAE_ou) / MAE_rw
   MSE          (MSE_rw - MSE_ou) / MSE_rw. Without the clip, phi is the least squares slope and
                the random walk (phi = 1) is one of the values it could have taken, so in squared
-               error the fitted model could never lose. Your clip to [0.01, 0.999] changes that in
+               error the fitted model could never lose. My clip to [0.01, 0.999] changes that in
                one case: when the estimate is above 0.9995, the clipped 0.999 is further from it
                than 1 is, and the gain is negative. The share with phi_raw > 0.9995 is reported.
                The MAE label can be negative in any window.
-For comparison: the label of your real windows (stored rel_delta_mae of both window files), and
-their MSE gain (recomputed with narrative/poc_lib.diagnostics, which reproduces your label).
+For comparison: the label of my real windows (stored rel_delta_mae of both window files), and
+their MSE gain (recomputed with narrative/poc_lib.diagnostics, which reproduces my label).
 
   python narrative/poc_label_null.py
 Writes results/narrative/poc_label_null.csv and poc_label_null.png.
@@ -41,7 +41,7 @@ def simulate(n: int, windows: int, drift: float, seed: int) -> np.ndarray:
 
 
 def poc_labels(raws: np.ndarray) -> pd.DataFrame:
-    """Your pipeline, window by window (zscore_window, then compute_window_diagnostics)."""
+    """My pipeline, window by window (zscore_window, then compute_window_diagnostics)."""
     f = pl.ff_defs()
     rows = [f["compute_window_diagnostics"](f["zscore_window"](w)) for w in raws]
     out = pd.DataFrame({"label": [r["rel_delta_mae"] for r in rows], "phi_raw": [r["phi_raw"] for r in rows],
@@ -122,7 +122,7 @@ def figure(rw, ff, st, path):
     ax.set_xlabel("in-window label: relative MAE gain of AR(1) over the random walk")
     ax.set_ylabel("density")
     ax.legend(loc="upper right")
-    ax.set_title("Your label on real windows and on pure random walks", loc="left")
+    ax.set_title("My label on real windows and on pure random walks", loc="left")
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)

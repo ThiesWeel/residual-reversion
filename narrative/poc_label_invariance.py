@@ -1,20 +1,20 @@
-"""4b: your PoC label is a function of the CNN's input.
+"""4b: my PoC label is a function of the CNN's input.
 
-Written on your PoC. The label (relative MAE gain of the one step AR(1) forecast over the
-random walk on the detrended window) is recomputed with your own compute_window_diagnostics after
+The label (relative MAE gain of the one step AR(1) forecast over the
+random walk on the detrended window) is recomputed with my own compute_window_diagnostics after
 random transformations of the raw window:
   shift          raw + a                       (a random level)
   scale          raw * s, s > 0                (a random positive scale, 0.001 to 1000)
   shift_scale    a + s * raw
   trend          raw + a + b t                 (a random linear trend, removed by the detrending)
-  zscore         your zscore_window(raw), the window the CNN is given
+  zscore         my zscore_window(raw), the window the CNN is given
 and compared with the label of the raw window. If every difference is zero up to rounding, the
 label is an exact function of the z-scored window, which is the CNN's input: the detrending on the
 label side and the raw input on the network side are not a separation (narrative section 6).
 
-Data: 3,000 or more Fama-French portfolio windows (raw, rebuilt with your build_log_index), and the
-stock windows of your stock_windows.parquet, for which only the z-scored series is stored: there the
-label recomputed from the z-scored series is compared with your stored label.
+Data: 3,000 or more Fama-French portfolio windows (raw, rebuilt with my build_log_index), and the
+stock windows of my stock_windows.parquet, for which only the z-scored series is stored: there the
+label recomputed from the z-scored series is compared with my stored label.
 
   python narrative/poc_label_invariance.py
 Writes results/narrative/poc_label_invariance.csv.

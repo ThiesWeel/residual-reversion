@@ -1,7 +1,7 @@
 """The CNN on an out-of-sample target: split, the CNN and both baselines, per variant and sample (DESIGN.md).
 
 Every setting comes from the config (cnn_config.yaml; run 1: cnn_config_run1.yaml):
-the split, your Phase3CNN (train_phase3_C.py, loaded unchanged through poc_lib), the training settings
+the split, my Phase3CNN (train_phase3_C.py, loaded unchanged through poc_lib), the training settings
 (batch, Adam, cosine schedule, Huber loss, early stopping on the validation tickers), the target clip,
 the seed, the baselines and the variants. Module defaults are run 1's.
 

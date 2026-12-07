@@ -1,12 +1,12 @@
 """Step 1 of HMM_DESIGN.md: diagnose the original run of hmm_level.py (16 April 2026), no rerun.
 
-Written on your code and your result files. Writes aggregates to results/narrative/route/:
+Built on my earlier code and result files. Writes aggregates to results/narrative/route/:
   hmm_step1_hedge.csv            hedge ratios of the three original pairs: the screen's, Engle Granger
                                  full period, and rolling 504 day windows (median, 10th, 90th percentile)
   hmm_step1_level_following.csv  per pair: correlations of the OU states' unconditional means with the
                                  training window's drift and with its recent level, per fold
   hmm_level_following_<pair>.png one figure per pair, per fold aggregates only
-  hmm_step1_crps.csv             your mixture CRPS against a Monte Carlo CRPS, and the stored folds
+  hmm_step1_crps.csv             my mixture CRPS against a Monte Carlo CRPS, and the stored folds
   python narrative/route/run_hmm_step1.py
 """
 import sys

@@ -12,7 +12,7 @@
   * 38 features (the operating conditions of `environment/` as levels and z scores, and six window shape features);
   * train to 2014, validation 2015 to 2018;
   * 19 sign flip draws, Holm over 9 primary endpoints.
-* **Pairs:** your GMM snapshot features (13), 2007 to 2018, the outcome on the tradable hedged return.
+* **Pairs:** my GMM snapshot features (13), 2007 to 2018, the outcome on the tradable hedged return.
 * **H6:** synthetic markets (10 years, 200 stocks), a planted relation of opposite sign in half the industries.
 
 ## Per test
@@ -20,7 +20,7 @@
 ### H1. Clusters
 
 * **Run:**
-  * your Bayesian GMM, fitted on each half of the training period and on the whole;
+  * my Bayesian GMM, fitted on each half of the training period and on the whole;
   * k-means with $k$ from 2 to 10;
   * HDBSCAN;
   * 10 bootstrap fits of the GMM.
@@ -84,9 +84,9 @@
 * **Verdict:** the design can see a cancelling group effect of a per group $R^2$ of about 0.02 or more through P6, with probability about 0.8.
 * **Rules out, leaves open:** It cannot speak to effects much below that, and it was run at a smaller size than CRSP.
 
-### Secondary: your pairs
+### Secondary: my pairs
 
-* **Run:** the same tests (P1, P2, P3, P4, P6, P7) on your GMM features.
+* **Run:** the same tests (P1, P2, P3, P4, P6, P7) on my GMM features.
 * **Key numbers:**
   * Positive after Holm: P3 (18 discoveries against 1.5) and P7 (ridge $R^2$ 0.0056 against 0.0004).
   * Not positive: P1, P2, P4, P6.
@@ -113,4 +113,4 @@ The strength is moderate. Smaller group effects are not excluded, the control ra
 
 The single additional test that would change this most is **H6 at CRSP size, with the planted effect on the real features' scale**, which gives a size bound for the actual sample. After that, a test of the time variation hint on the closed test period, run once.
 
-Your pairs are the exception: a weak global relation to in-window reversion strength. That points to a different explanation than heterogeneity, worth a check with recomputed features.
+My pairs are the exception: a weak global relation to in-window reversion strength. That points to a different explanation than heterogeneity, worth a check with recomputed features.

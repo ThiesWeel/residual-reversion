@@ -32,8 +32,8 @@ RES = c2.RES / "explore"
 MD = HERE / "EXPLORE.md"
 STATE = RES / "state.json"
 KFOLD, T95_4 = 5, 2.1318                     # t quantile for a 90% interval from 5 folds
-SKIP = {"screen_none"}                        # Thies, 1 December 2026: skipped
-SKIP_ROWS = {("tcn", "h5"): "dropped before running, for time (Thies, 1 December 2026: the CNN with H 5 was the weakest row)"}
+SKIP = {"screen_none"}                        # 1 December 2026: skipped
+SKIP_ROWS = {("tcn", "h5"): "dropped before running, for time (1 December 2026: the CNN with H 5 was the weakest row)"}
 
 BASE = dict(N=126, H=10, screen="hl10", inputs="vol", scalars="none")
 VARIANTS = [
@@ -372,19 +372,19 @@ def pattern(state) -> str:
 def write_md(state: dict):
     P = state.get("params", {})
     L = ["# The CNN with target 2 (closure): search for a better setup", "",
-         f"*Written by `explore_t2.py`, updated {time.strftime('%d %B %Y %H:%M')} after each variant. Instructions: "
-         "Thies, 1 December 2026. Development data only for the comparison: training and validation stocks, windows whose "
+         f"*Written by `explore_t2.py`, updated {time.strftime('%d %B %Y %H:%M')} after each variant. "
+         "Development data only for the comparison: training and validation stocks, windows whose "
          "last day is on or before 2018-12-31; 5 fold cross validation grouped by stock (seed 0), training on 4 folds with "
          "early stopping on 10% of their stocks, evaluation on the held out fold; real and sign flip null with the same "
          "stocks and folds. Each variant changes one thing from the base. Numbers: mean over the 5 folds, 90% interval "
          "mean $\\pm t_{0.95,4}\\,s/\\sqrt 5$ from the fold spread. Closure baseline: "
          "$\\frac{|\\tilde Y_M|}{\\sigma_{\\text{pre}}}\\left(1 - \\tfrac{1}{H}\\sum_{k=1}^{H}\\hat\\phi^{k}\\right)$ for each "
          "variant's own window, $H$ and screen. Aggregates: `results/narrative/cnn_crsp/v2/explore/`.*", "",
-         "*Run history:* the first run (11:06) was stopped by Claude Code for low system memory after 4 variants. It was "
+         "*Run history:* the first run (11:06) was stopped for low system memory after 4 variants. It was "
          "resumed with the memory stop disabled, 'screen: none' skipped, and a TCN added as a second architecture with "
          f"the same training settings: {P.get('tcn', 0):,} parameters against Phase3CNN's {P.get('cnn', 0):,}; dilations 1, "
          "2, 4, 8, 16, kernel 3, two causal convolutions per residual block, receptive field 125 days. The TCN with "
-         "$H = 5$ was dropped before running, for time (Thies: the CNN with $H = 5$ was the weakest row, so the TCN version "
+         "$H = 5$ was dropped before running, for time (the CNN with $H = 5$ was the weakest row, so the TCN version "
          "was unlikely to change the pick).", "",
          "## Summary", "",
          "Rank correlation with the target. \"Minus closure\" is the model's rank correlation minus the closure baseline's "

@@ -1,14 +1,14 @@
 """Q5: a drift preserving null for the PoC, and the trend test (T3) on the PoC's own windows.
 
-Written on your PoC and your hypothesis: detrending was needed there because the
+Tests a hypothesis on my proof of concept: detrending was needed there because the
 Fama-French portfolios are excess returns, not residuals, and carry the equity premium, while on
 the CRSP PCA residuals it is not needed.
 
-Series (each a log index, built with your functions via poc_lib):
+Series (each a log index, built with my functions via poc_lib):
   ff       the 381 Fama-French portfolios (excess returns, not residualized), 1990 to 2026
-  stocks   FF5 rolling OLS residuals of your stock tickers (your build_stock_windows.py functions on
-           Cointegration-Algorithm/data/parquets/pairs, which end in 2024, so fewer windows than your
-           stock_windows.parquet; the match with your stored labels is reported)
+  stocks   FF5 rolling OLS residuals of my stock tickers (my build_stock_windows.py functions on
+           Cointegration-Algorithm/data/parquets/pairs, which end in 2024, so fewer windows than my
+           stock_windows.parquet; the match with my stored labels is reported)
 Nulls on the daily increments of each log index:
   sign_flip         every increment gets a random sign: no drift, no reversion
   drift_preserving  the local drift mu_t (the 252 day centered mean of the increments) is kept, the

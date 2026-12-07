@@ -1,13 +1,13 @@
 """The CNN on an out-of-sample target: windows, inputs, targets, features and filters (DESIGN.md).
 
-Series from your PoC functions (narrative/poc_lib.py, poc_drift_null.stock_series);
+Series from my PoC functions (narrative/poc_lib.py, poc_drift_null.stock_series);
 the sign flip null from poc_beyond_window.flipped. Every 126 day window every 5 days is split into days
 1 to 106 (input and fit) and days 107 to 126 (target).
 
 Per window: the input (days 1 to 106 z-scored, float32); for V1 (and V2, same fit) and V3 the primary
 target (relative MAE gain over the 20 one step forecasts of days 107 to 126) and the secondary target
 (relative CRPS skill with sigmas frozen from days 1 to 106), and Baseline 1 (the same fit's in-window
-gain on days 1 to 106); your four window features on days 1 to 106; the V2 filter on the real window and
+gain on days 1 to 106); my four window features on days 1 to 106; the V2 filter on the real window and
 on a matched simulated random walk; dates for the split.
 
   python narrative/cnn_oos/build.py [real|null|both] [--config narrative/cnn_oos/cnn_config.yaml] [--name NAME]

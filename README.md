@@ -146,6 +146,6 @@ Most of the code was written with Claude Code, in sessions I directed. The resea
 
 Wharton Research Data Services (WRDS) was used in preparing this project. This service and the data available thereon constitute valuable intellectual property and trade secrets of WRDS and/or its third-party suppliers. Data source: CRSP®, Center for Research in Security Prices, University of Chicago Booth School of Business. No CRSP data is included in this repository; the CRSP-based results can be reproduced only with a WRDS subscription.
 
-Fama-French factors and portfolios come from the Kenneth R. French Data Library, pair prices from Yahoo Finance.
+Fama-French factors and portfolios come from the Kenneth R. French Data Library, pair prices and the VIX (`data/public/vix_daily.csv`) from Yahoo Finance.
 
 Code is under the MIT licence (`LICENSE`). The previous README (26 November 2026) is kept as `archive/market_level/docs/README_v0.md`.

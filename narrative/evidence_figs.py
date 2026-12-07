@@ -67,7 +67,7 @@ def e1_hero():
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4), sharey=True)
     styles = {"real": (REAL, "-o", "Fama-French portfolios (real)"), "sign_flip": (NULL, "-o", "sign flip null"),
               "drift_preserving": (NULL, "--s", "drift preserving null")}
-    for ax, by, title in zip(axes, ("cnn", "label"), ("sorted by your CNN's score", "sorted by the in-window label")):
+    for ax, by, title in zip(axes, ("cnn", "label"), ("sorted by my CNN's score", "sorted by the in-window label")):
         for sample, (c, ls, name) in styles.items():
             g = d[(d.kind == "ff") & (d["sample"] == sample) & (d.by == by)]
             ax.fill_between(g.decile, g.lo, g.hi, color=c, alpha=0.15, linewidth=0)
@@ -94,8 +94,8 @@ def e1_label_null():
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8), gridspec_kw={"width_ratios": [1.6, 1]})
     x = (h.bin_left + h.bin_right) / 2
-    axes[0].plot(x, h.ff_portfolios, color=REAL, label="your FF portfolio windows")
-    axes[0].plot(x, h.stocks, color=REAL, linestyle="--", label="your stock windows")
+    axes[0].plot(x, h.ff_portfolios, color=REAL, label="my FF portfolio windows")
+    axes[0].plot(x, h.stocks, color=REAL, linestyle="--", label="my stock windows")
     axes[0].plot(x, h.random_walk_126, color=NULL, label="pure random walks")
     axes[0].axvline(0.03, color=GREY, linestyle=":", linewidth=1)
     axes[0].set_xlabel("in-window label (126 days)")
@@ -106,7 +106,7 @@ def e1_label_null():
     names, vals, n, cols = [], [], [], []
     for _, r in rows.iterrows():
         names.append(f"random walk {int(r.window)}d" if r.setting == "random walk" else
-                     ("your stocks 126d" if "stock" in r.setting else "your portfolios 126d"))
+                     ("my stocks 126d" if "stock" in r.setting else "my portfolios 126d"))
         vals.append(r["pass_rate_0.03"])
         n.append(r.n_windows)
         cols.append(NULL if r.setting == "random walk" else REAL)
@@ -117,7 +117,7 @@ def e1_label_null():
     axes[1].set_yticks(yy, names)
     axes[1].set_xlabel("share of windows above 0.03 (90% interval)")
     axes[1].set_title("pass rate")
-    fig.suptitle("Your real windows score like pure random walks on the in-window label", x=0.01, ha="left", fontsize=11)
+    fig.suptitle("My real windows score like pure random walks on the in-window label", x=0.01, ha="left", fontsize=11)
     return save(fig, "E1_label_null")
 
 
@@ -133,11 +133,11 @@ def e1_positive_control():
     real = s[(s.kind == "ff") & (s["sample"] == "real")].iloc[0]
     rl, rh = wilson(real.share_ou_better, real.windows)
     ax.axhspan(rl, rh, color=REAL, alpha=0.25, linewidth=0)
-    ax.axhline(real.share_ou_better, color=REAL, label="your real portfolio windows")
+    ax.axhline(real.share_ou_better, color=REAL, label="my real portfolio windows")
     ax.set_xlabel("true phi of the simulated windows (1.0 = random walk)")
     ax.set_ylabel("share of windows where OU beats\nthe random walk after the window")
     ax.legend(fontsize=8, loc="upper right")
-    ax.set_title("The measurement sees reversion when it is there; your windows sit at the random walk end", loc="left")
+    ax.set_title("The measurement sees reversion when it is there; my windows sit at the random walk end", loc="left")
     return save(fig, "E1_positive_control")
 
 
@@ -153,7 +153,7 @@ def e1_honest_label():
             ax.errorbar(j + (k - 0.5) * 0.2, m, yerr=1.645 * se, fmt="o", color=c, capsize=3,
                         label=("real portfolio windows" if sample == "real" else "sign flip null") if j == 0 else None)
     ax.axhline(0, color=GREY, linewidth=0.8)
-    ax.set_xticks([0, 1], ["your in-window label", "honest label\n(fit on 100 days, scored on the last 26)"])
+    ax.set_xticks([0, 1], ["my in-window label", "honest label\n(fit on 100 days, scored on the last 26)"])
     ax.set_ylabel("rank correlation with OU gain after\nthe window (H 21; mean over years, 90% interval)")
     ax.legend(fontsize=8, loc="upper left")
     ax.set_title("An honest label ranks the future no better on real data than on the null", loc="left")
@@ -164,17 +164,17 @@ def e1_stocks():
     d = need(NAR / "poc_q5_deciles.csv")
     plt = _plt()
     fig, ax = plt.subplots(figsize=(8, 3.8))
-    for sample, (c, ls, name) in {"real": (REAL, "-o", "your stock windows (real)"), "sign_flip": (NULL, "-o", "sign flip null"),
+    for sample, (c, ls, name) in {"real": (REAL, "-o", "my stock windows (real)"), "sign_flip": (NULL, "-o", "sign flip null"),
                                   "drift_preserving": (NULL, "--s", "drift preserving null")}.items():
         g = d[(d.kind == "stocks") & (d["sample"] == sample) & (d.by == "cnn")]
         ax.fill_between(g.decile, g.lo, g.hi, color=c, alpha=0.15, linewidth=0)
         ax.plot(g.decile, g["mean"], ls, color=c, label=name, markersize=5)
     ax.axhline(0, color=GREY, linewidth=0.8)
     ax.set_xticks(range(1, 11))
-    ax.set_xlabel("decile of your CNN's score (1 = lowest)")
+    ax.set_xlabel("decile of my CNN's score (1 = lowest)")
     ax.set_ylabel("OU gain after the window\n(relative MAE, 21 days; 90% interval)")
     ax.legend(fontsize=8, loc="lower left")
-    ax.set_title("On your stock windows the same pattern: a higher score, a worse OU after the window", loc="left")
+    ax.set_title("On my stock windows the same pattern: a higher score, a worse OU after the window", loc="left")
     return save(fig, "E1_stocks")
 
 
@@ -419,7 +419,7 @@ def e4_trends():
     for W in (60, 126):
         r = t[(t.stat == "z_gamma") & (t.W == W) & (t["null"] == "sign_flip") & (t.data == "real")].iloc[0]
         rows.append((f"CRSP PCA residuals, W {W}", r, None))
-    for kind, name in (("stocks", "your FF5 stock residuals"), ("ff", "your FF portfolios (excess returns)")):
+    for kind, name in (("stocks", "my FF5 stock residuals"), ("ff", "my FF portfolios (excess returns)")):
         for W in (60, 126):
             r = q[(q.kind == kind) & (q.W == W) & (q["null"] == "sign_flip") & (q["sample"] == "real")].iloc[0]
             r2 = q[(q.kind == kind) & (q.W == W) & (q["null"] == "drift_preserving") & (q["sample"] == "real")].iloc[0]
@@ -547,7 +547,7 @@ def e7_pairs_layer():
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), gridspec_kw={"width_ratios": [2, 1]})
     y = np.arange(len(p))
-    axes[0].plot(p.lgb_all_auc, y, "o", color=REAL, label="your LightGBM layer (mean fold AUC)")
+    axes[0].plot(p.lgb_all_auc, y, "o", color=REAL, label="my LightGBM layer (mean fold AUC)")
     axes[0].plot(p.momentum_1d_auc, y, "s", color=NULL, label="'tomorrow moves like today'")
     axes[0].plot(p.hedged_reversal_1d_auc, y, "^", color=THIRD, label="one day reversal on the tradable return")
     axes[0].axvline(0.5, color=GREY, linewidth=0.8)
@@ -595,7 +595,7 @@ def e7_hmm():
         ax.set_title(metric.replace("_", " "))
     axes[0].set_ylabel("share of the 44 pairs where the HMM is\nsignificantly better (BH 10%; 90% interval)")
     axes[0].legend(fontsize=8)
-    fig.suptitle("How often your level HMM beats each single regime baseline across 44 distinct pairs", x=0.01, ha="left", fontsize=11)
+    fig.suptitle("How often my level HMM beats each single regime baseline across 44 distinct pairs", x=0.01, ha="left", fontsize=11)
     return save(fig, "E7_hmm")
 
 
@@ -603,7 +603,7 @@ def e7_hmm():
 
 def e6_endpoints():
     sets = [("crsp_primary_endpoints.csv", "CRSP, detrended"), ("crsp_none_primary_endpoints.csv", "CRSP, no detrending"),
-            ("pairs_primary_endpoints.csv", "your pairs, your GMM features")]
+            ("pairs_primary_endpoints.csv", "my pairs, my GMM features")]
     data = [(need(NAR / "heterogeneity" / f), t) for f, t in sets]
     plt = _plt()
     fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=False)
@@ -625,7 +625,7 @@ def e6_endpoints():
         ax.set_title(title)
         ax.set_xlabel("z against 19 sign flip draws")
     axes[0].legend(fontsize=7, loc="lower right")
-    fig.suptitle("No heterogeneity endpoint stands out on CRSP; on your pairs a weak global signal does",
+    fig.suptitle("No heterogeneity endpoint stands out on CRSP; on my pairs a weak global signal does",
                  x=0.01, ha="left", fontsize=11)
     return save(fig, "E6_endpoints")
 

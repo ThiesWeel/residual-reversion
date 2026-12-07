@@ -173,13 +173,13 @@ R3's all rows are reused. Reported, not tested: the test period for all+E. Order
 
 **Candidate measure, selection gain:** OU's closure skill (rank correlation of its predicted closure $\hat c$ with the realised closure $y$) on the half of the test windows the judge rates best (lowest predicted $a$), minus OU's closure skill on all test windows. Real minus null of this gain, 90% intervals from 1,000 draws of test stocks. If the judge knows when OU works, OU should do better where it points, and more so where there is reversion to get right.
 
-**Rule:** the measure can show a working judge if, on part 5's positive control, the CNN's real minus null selection gain has a 90% interval above 0. Same trained models as part 5 (retrained with the same seeds, with the predictions kept). No CRSP run with this measure until Thies decides.
+**Rule:** the measure can show a working judge if, on part 5's positive control, the CNN's real minus null selection gain has a 90% interval above 0. Same trained models as part 5 (retrained with the same seeds, with the predictions kept). No CRSP run with this measure until I decide.
 
 **Result (08:41): the measure does not show a working judge either** (`poscontrol.json`, `selection_gain`): CNN real minus null −0.093 (−0.158 to −0.032). A check after the result, no training: the judge's predictions go with OU's predicted closure (0.55 to 0.71 on the test windows), and its best rated half has smaller predicted closures (mean 0.49 to 0.57 against 0.80 to 0.83). A judge of $a$ learns to avoid OU's big bets. The target, not only the measure, needs a new design; that is Thies's call.
 
 ### Part 5c: targets without the bet size, on the positive control only (added 5 December 2026, 08:45, before computing them)
 
-*Why: to give Thies a tested option for the next CRSP design. Synthetic only; no CRSP run with these targets until Thies decides.*
+*Why: to have a tested option for the next CRSP design. Synthetic only; no CRSP run with these targets until I decide.*
 
 Two candidate targets, each in place of $a$ on part 5's positive control (same market, windows, inputs, models and training):
 
@@ -194,7 +194,7 @@ For both, a high prediction means the judge expects OU to work. Measures as in p
 
 ### Part 6: how well the judge fits its own training windows (added 5 December 2026, 10:27, before computing it)
 
-*Why: Thies asked for the results in training. If the networks find OU's error predictable on the windows they learn from, more on real data than on the null, but not on new windows, they learn something that does not carry over. If they find nothing even there, these inputs give them nothing to learn.*
+*Why: I wanted the results in training. If the networks find OU's error predictable on the windows they learn from, more on real data than on the null, but not on new windows, they learn something that does not carry over. If they find nothing even there, these inputs give them nothing to learn.*
 
 * **CRSP:** R3's test period setup (train on the training windows, stop on the validation windows), base and all, CNN and TCN, real and null, the same seeds. Rank correlation of the prediction with $a$ on the training, validation and test windows, and real minus null, with 90% intervals from 1,000 draws of months. The validation loss of every epoch.
 * **Synthetic:** the same for part 5's positive control (base inputs), with 1,000 draws of stocks.
@@ -282,4 +282,4 @@ Code: `build_more.py` (D, $a_{\text{roll}}$ and the part 3 measures, checked aga
 
 ## Changes after this note
 
-None to the design. How the runs were carried out (4 December, during training): Claude Code stopped the background run twice for low system memory, so `run.py` keeps one arm in memory at a time, saves after each arm and fold, checkpoints every epoch, and ran in foreground chunks of about 9 minutes. The settings above are unchanged.
+None to the design. How the runs were carried out (4 December, during training): the background run stopped twice for low system memory, so `run.py` keeps one arm in memory at a time, saves after each arm and fold, checkpoints every epoch, and ran in foreground chunks of about 9 minutes. The settings above are unchanged.

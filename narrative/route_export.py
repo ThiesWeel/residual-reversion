@@ -1,4 +1,4 @@
-"""Copy the aggregate results of your own earlier code into results/narrative/route/.
+"""Copy the aggregate results of my own earlier code into results/narrative/route/.
 
 The results themselves are yours: Cointegration-Algorithm (2025 and 2026) and the
 PoC (May 2026). Only aggregate tables and figures are copied or summarized: no prices, no spreads,

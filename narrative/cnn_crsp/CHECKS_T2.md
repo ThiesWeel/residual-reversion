@@ -1,8 +1,8 @@
 # Checks on the target 2 exploration
 
-*Written on 1 December 2026, before any check was run. Instructions: Thies, 1 December 2026. Code: `check_t2.py`. Development data only (the exploration's 5 stock folds). Rows checked: the picked variant (`EXPLORE.md`, "The pick"). Results are added below each check after the run.*
+*Written on 1 December 2026, before any check was run. Code: `check_t2.py`. Development data only (the exploration's 5 stock folds). Rows checked: the picked variant (`EXPLORE.md`, "The pick"). Results are added below each check after the run.*
 
-**Scope change (Thies, 1 December 2026, before any check ran):** the TCN is not retrained for the checks. The exploration saved no TCN fold models or predictions, so the TCN gets none of the three checks; the attribution compares the CNN pick's real and null models only, and the CNN against TCN comparison in check 3 is not made.
+**Scope change (1 December 2026, before any check ran):** the TCN is not retrained for the checks. The exploration saved no TCN fold models or predictions, so the TCN gets none of the three checks; the attribution compares the CNN pick's real and null models only, and the CNN against TCN comparison in check 3 is not made.
 
 **Retraining.** The exploration saved neither fold models nor per window predictions, so the CNN pick is retrained once with the same folds, early stopping stocks and seeds, saving the predictions and the fold 0 models (private). GPU training is not bit for bit reproducible; the reproduced fold rank correlations are reported next to the exploration's.
 

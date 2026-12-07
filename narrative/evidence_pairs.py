@@ -1,6 +1,6 @@
 """E7's pair data figures: the data behind the pairs layer and the HMM, and one example per part.
 
-Describes the data; fixes nothing. Prices come from your Yahoo DuckDB (public prices; allowed in the
+Describes the data; fixes nothing. Prices come from my Yahoo DuckDB (public prices; allowed in the
 public notebooks), read through narrative/route/pairs_data.py; quality and composition tables from
 results/narrative/route/pairs_data_quality.csv and pairs_composition.csv. The HMM example reads the
 stored daily scores of the rerun (outputs/narrative/hmm/, local).
@@ -196,7 +196,7 @@ def e7_coint_example(pairs=("EQR_ESS", "KO_PEP")):
     axes[0, 0].set_ylabel("Engle Granger p-value\n(504 day window)")
     axes[1, 0].set_ylabel("hedge ratio in the window")
     axes[0, 0].legend(fontsize=7)
-    fig.suptitle("Rolling cointegration of two of your pairs: valid only in stretches, with a hedge ratio that moves",
+    fig.suptitle("Rolling cointegration of two of my pairs: valid only in stretches, with a hedge ratio that moves",
                  x=0.01, ha="left", fontsize=11)
     return save(fig, "E7_coint_example")
 

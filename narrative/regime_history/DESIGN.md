@@ -1,6 +1,6 @@
 # R1 and R2: the regime history behind the residual (synthetic)
 
-*Fixed 5 December 2026, before any computation. Thies's go: "R12 too". Plan: `narrative/NOTEBOOK_PLAN_v2.md` (R1, R2). Changes after this note are listed at the bottom with their reason.*
+*Fixed 5 December 2026, before any computation. Plan: `narrative/NOTEBOOK_PLAN_v2.md` (R1, R2). Changes after this note are listed at the bottom with their reason.*
 
 ## Question
 
@@ -62,7 +62,7 @@ The new $k$ text of the plan says that what the residualization removes changes 
 
 ## R1c: the history's effect on OU's performance (added 5 December 2026, 22:01, before the run)
 
-Thies (5 December): "think about the demonstration of effect of residualization (synth data, different regime path e.g. AABCA, ABBACA, effect on fitted halflife, effect on OU performance etc.)". R1 measured the fit. R1c measures what the fit does next.
+The question (5 December): \"think about the demonstration of effect of residualization (synth data, different regime path e.g. AABCA, ABBACA, effect on fitted halflife, effect on OU performance etc.)". R1 measured the fit. R1c measures what the fit does next.
 
 * **Market:** as R1 (300 stocks, 14 industries, 3 styles, $k = 18$; plants "ou", OU share 0.3 with $b = 0.9$, and "rw", no reversion; seeds 0 to 4), with 10 more days after the five spells, $T = 512$. The longer market draws new shocks, so R1c's fits differ from R1's; R1's fit measures are repeated as a check.
 * **Histories:** the same 243 orders of five 50 day spells. The 10 days after the spells are calm (type A) in every history, so the future is the same in every history and only the past differs.
@@ -93,7 +93,7 @@ As R1b did for the fit: R1c's runs repeated with the PCA at $k = 6$ and $k = 50$
 
 ## R1d: the PCA's memory alone (added 6 December 2026, 01:53, before the run)
 
-Thies (6 December): does the PCA's memory of earlier regimes alone change a stock's OU fit, when the fit days and the scoring days are in the same regime for every history? In R1 and R1c the fit days lie in the spells, so the regime on the fit days itself differs between histories. R1d removes that.
+The question (6 December): does the PCA's memory of earlier regimes alone change a stock's OU fit, when the fit days and the scoring days are in the same regime for every history? In R1 and R1c the fit days lie in the spells, so the regime on the fit days itself differs between histories. R1d removes that.
 
 * **Market:** as R1 (300 stocks, 14 industries, 3 styles, 18 factors; plants "ou", OU share 0.3 with $b = 0.9$, and "rw", no reversion; seeds 0 to 4), $T = 528$: 252 calm days, three spells of 50 days, then 126 calm days. The longer market draws new shocks, so R1d's fits differ from R1's. Within a seed every history has the same factor shocks, the same own shocks and the same planted OU.
 * **Histories:** the three spells in all $3^3 = 27$ orders of A (calm), B (stress) and C (rotation), as R1. The last 126 days are calm (type A) in every history, so their returns are identical in every history. Only the days before them differ.

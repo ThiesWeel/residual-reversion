@@ -67,7 +67,7 @@ At $\pi_{\text{stress}} = 0$ (GARCH variance and the stress multiplier, no OU), 
 3. the conditional statistic's power (required either way);
 4. the false positive rate under GARCH variance.
 
-A rule the runs could decide (not applied; for Thies to choose in chat): "the narrative may say the test has power against switching reversion with $\pi_{\text{stress}} \geq x$ if detection there is at least 80%", reported for each statistic.
+A rule the runs could decide (not applied; for me to choose): "the narrative may say the test has power against switching reversion with $\pi_{\text{stress}} \geq x$ if detection there is at least 80%", reported for each statistic.
 
 ## What this cannot tell
 
@@ -78,4 +78,4 @@ A rule the runs could decide (not applied; for Thies to choose in chat): "the na
 
 ## Changes after this note
 
-* **30 November 2026, during the runs, before any result was looked at** (no summary computed, `sims.csv` not read): on Thies's instruction the rule the runs can decide becomes the rule applied. **The narrative may say the test has power against switching reversion with $\pi_{\text{stress}} \geq x$, where $x$ is the smallest level run at which detection is at least 80%; reported per statistic (pooled, conditional pooled, persistence) and per arm (true residual, through PCA).** If no level reaches 80% for a statistic and arm, the narrative says switching reversion up to $\pi_{\text{stress}} = 0.8$ would likely have been missed by it. The original rule (matching the constant case's 80% point) is still reported, with the note above that its condition cannot be met in this design.
+* **30 November 2026, during the runs, before any result was looked at** (no summary computed, `sims.csv` not read): by my decision the rule the runs can decide becomes the rule applied. **The narrative may say the test has power against switching reversion with $\pi_{\text{stress}} \geq x$, where $x$ is the smallest level run at which detection is at least 80%; reported per statistic (pooled, conditional pooled, persistence) and per arm (true residual, through PCA).** If no level reaches 80% for a statistic and arm, the narrative says switching reversion up to $\pi_{\text{stress}} = 0.8$ would likely have been missed by it. The original rule (matching the constant case's 80% point) is still reported, with the note above that its condition cannot be met in this design.

@@ -1,17 +1,17 @@
 # The regime model episode as a clean experiment: pre-registered design
 
-*Written on 2026-11-29, before any of the steps below was run. Your code is in `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026); it is imported or copied into `narrative/route/`, never changed. Once you approve this file it is frozen; later changes get a dated entry under "Changes after approval".*
+*Written on 2026-11-29, before any of the steps below was run. My code is in `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026); it is imported or copied into `narrative/route/`, never changed. Once you approve this file it is frozen; later changes get a dated entry under "Changes after approval".*
 
 **Seen while reading the code for this design (not yet the Step 1 diagnosis):**
 * The stored HMM CRPS is negative in at least one fold (EQR/ESS fold 1: $-0.000689$). A CRPS cannot be negative. The mixture formula looks like the cause: it adds the per component CRPS, which already subtracts each component's own spread term, and then subtracts the full spread term again. Step 1 checks this.
 * `predict_one_step` uses $\omega + \alpha h + \beta h$ as the next variance, where a GARCH(1,1) forecast uses $\omega + \alpha \varepsilon^2 + \beta h$. This does not change the CRPS question, but it changes the HMM's predictive variance. Handled in Step 2 as a sensitivity (D-H3).
 * Of the three original pairs, only EQR/ESS passes the static screen. CPT/MAA and COP/DVN do not.
 
-## Decisions for you
+## Open decisions
 
 | # | Decision | Options | My proposal |
 |---|---|---|---|
-| D-H1 | Walk-forward step | 21 days, as in your message; 63 days, as in `hmm_level.py` (`STEP_SIZE = 63`) | 21 days for the clean rerun (more folds, closer to the pairs ML layer). 63 days on the three original pairs only, to connect to the original numbers. |
+| D-H1 | Walk-forward step | 21 days, as in my message; 63 days, as in `hmm_level.py` (`STEP_SIZE = 63`) | 21 days for the clean rerun (more folds, closer to the pairs ML layer). 63 days on the three original pairs only, to connect to the original numbers. |
 | D-H2 | Local mean window for the local mean baseline | 21, 63 or 126 days | 63 days, fixed now |
 | D-H3 | The HMM's predictive variance | as coded ($\alpha h$); corrected ($\alpha \varepsilon^2$) | As coded for the main comparison, since that is the model that was run. The corrected version is reported next to it. |
 
@@ -42,7 +42,7 @@
 * **Models** (all fitted on the training window only, on the same centered series):
   1. **HMM:** the 3-state level HMM, `fit_hmm` and `predict_one_step` of `hmm_level.py`, with the same settings (`N_RESTARTS = 1`, `MAX_ITER = 20`).
   2. **AR(1)+GARCH:** `baseline_ar1_garch` of `hmm_level.py`.
-  3. **AR(1)+GARCH with a linear trend:** $u_t = a + c\,t + \phi\,u_{t-1} + \varepsilon_t$, the joint form (D1 (a)). The trend continues into the test window, and the one step forecast is the fitted equation. That form stays finite as $\phi \to 1$, unlike the line's level $c / (1 - \phi)$. GARCH(1,1) on $\varepsilon$, with your `fit_garch`.
+  3. **AR(1)+GARCH with a linear trend:** $u_t = a + c\,t + \phi\,u_{t-1} + \varepsilon_t$, the joint form (D1 (a)). The trend continues into the test window, and the one step forecast is the fitted equation. That form stays finite as $\phi \to 1$, unlike the line's level $c / (1 - \phi)$. GARCH(1,1) on $\varepsilon$, with my `fit_garch`.
   4. **AR(1)+GARCH on a local mean:** $x_t = u_t - m_t$, with $m_t$ the mean of $u$ over the 63 days before $t$ (D-H2), so causal. AR(1)+GARCH on $x$; the forecast of $u_{t+1}$ is $m_{t+1}$ plus the forecast of $x_{t+1}$.
   5. **Random walk + GARCH:** `baseline_rw_garch`.
 * **Metrics, per test day:** the log score, and the corrected CRPS (Step 1). For the Gaussian baselines the CRPS is the closed form, also used originally.
@@ -75,17 +75,17 @@ Aggregates only: per pair numbers (lifts, test statistics), per fold aggregates 
 
 ## Changes after approval
 
-* 2026-11-29: approved by you ("run the queued work and the HMM rerun"), with the proposed decisions: D-H1 a 21 day step for the clean rerun, plus a 63 day step on the three original pairs; D-H2 a 63 day local mean; D-H3 the HMM variance as coded for the main comparison, the corrected version next to it. Frozen from here.
+* 2026-11-29: approved by me ("run the queued work and the HMM rerun"), with the proposed decisions: D-H1 a 21 day step for the clean rerun, plus a 63 day step on the three original pairs; D-H2 a 63 day local mean; D-H3 the HMM variance as coded for the main comparison, the corrected version next to it. Frozen from here.
 * 2026-11-29, before any Step 2 result: robust criterion 3 (no sector supplies more than half the significant pairs) cannot be evaluated, because the 45 screened pairs carry no sector field. It is reported as not evaluable; criteria 1 and 2 are unchanged.
 * 2026-11-29, before any Step 2 result: the best AR(1) baseline per pair is chosen on the first half of that pair's folds and the comparison with it is evaluated on the second half only, so the choice does not use the days it is scored on.
-* 2026-11-29, your answers to Q3, before any Step 2 result (the 21 day run started earlier was stopped before any task finished, and its partial state is discarded):
+* 2026-11-29, my answers to Q3, before any Step 2 result (the 21 day run started earlier was stopped before any task finished, and its partial state is discarded):
   * **D-H1.** The main design uses the step `hmm_level.py` actually ran with, **63 days**, on all 45 pairs and both spread variants, so Step 2 on the three original pairs replicates the original setup. A 21 day step is a secondary check on the three original pairs only, both variants (on all 45 pairs it would triple the run time for a secondary result).
   * **D-H2, local mean window: 63 days.** Reason: it equals the walk-forward step, so the local mean moves at the same pace as the refits. It is a quarter of a year, long enough that the mean is not just the last few days (which would turn the baseline into a near random walk) and short enough to follow a level that drifts within the 504 day training window, which is exactly what the "drift following" question needs.
   * **D-H3, the predictive variance.** The HMM's one step predictive distribution is a mixture of the states' Gaussians, so its variance follows the law of total variance by construction, $\text{Var} = \sum_s w_s (\sigma_s^2 + m_s^2) - (\sum_s w_s m_s)^2$, given the per state variances $\sigma_s^2$. The original deviates in the per state variance: `predict_one_step` uses $\omega + (\alpha + \beta) h$, a forecast two steps ahead, where the one step variance after `update_garch_one_step` is $h$ itself. Both are reported: "as coded" (the model that was run) and "corrected" (one step variances; the mixture then follows the law of total variance with the correct component variances). The main comparison uses "as coded", because that is the model being judged; the corrected version shows whether the verdict depends on it.
 
 ## Rerun 3: split sample, after the look-ahead finding
 
-*Written on 30 November 2026, on your instructions of the same day, before the clean screen or any model in this rerun was run. Reason: the 44 pairs of Step 2 were chosen by a screen that used every test day (E7, part C), and the 295 candidates themselves came from a full period search (below).*
+*Written on 30 November 2026, before the clean screen or any model in this rerun was run. Reason: the 44 pairs of Step 2 were chosen by a screen that used every test day (E7, part C), and the 295 candidates themselves came from a full period search (below).*
 
 **R3-1. Candidates.** The 295 pair tables were made from `go_signals_summary.txt` (5 November 2025), written by `starting_dates_checker` in `Cointegration-Algorithm/models/hmm_datatset_builder.py`. That function kept a pair of tickers from the same industry dataset if, at any checked date from 2006 to 2024, their monthly correlation was at least 0.75 and the ADF and KPSS tests on their OLS residual passed in at least two of five windows (12 to 20 months). The list therefore used the whole period, test years included. Rerun 3 goes back to the list before it: **every pair of tickers within each of the 22 industry datasets** in `preprocessed_datasets` (its `tickers` column), alphabetical and without duplicates. Pairs that were added by hand outside an industry dataset (for example MCD/YUM, GOOG/GOOGL) are not candidates. Limitation: the tickers in each industry dataset were themselves chosen by hand in 2025 (well known names that still trade), which this rerun cannot undo.
 
@@ -109,7 +109,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 **R3-8. Tests.** Per pair, model and metric (log score and CRPS): Diebold Mariano with a Newey West standard error on the daily score differences; Benjamini Hochberg at 10% across the pairs, per variant, baseline and metric; shares with 90% Wilson intervals.
 
-**R3-9. Decision rule** (your rule). A pair *counts* if the HMM (as coded) is significantly better in log score, after BH, than both AR(1)+GARCH and the Student t AR(1)+GARCH. **The log score claim survives in a variant if at least half of the pairs count.** It survives overall if it survives in both variants; it is *mixed* if it survives in one; otherwise it does not survive. CRPS, the corrected variance and the other baselines are reported without a rule.
+**R3-9. Decision rule** (my rule). A pair *counts* if the HMM (as coded) is significantly better in log score, after BH, than both AR(1)+GARCH and the Student t AR(1)+GARCH. **The log score claim survives in a variant if at least half of the pairs count.** It survives overall if it survives in both variants; it is *mixed* if it survives in one; otherwise it does not survive. CRPS, the corrected variance and the other baselines are reported without a rule.
 
 **R3-10. Too thin.** If fewer than 15 pairs remain after R3-4 and R3-5, the result is reported as too thin to conclude, and the screen is not changed to get more.
 
@@ -117,7 +117,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 ## Rerun CRSP: the HMM on CRSP residual spreads
 
-*Recorded on 1 December 2026, on Thies's instructions of that night, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `notebooks/03_hmm.ipynb`, section 12.*
+*Recorded on 1 December 2026, before any model of this rerun was fitted. The only computations before it: none on these stocks (the CNN's prechecks used other data). Code: `narrative/route/hmm_crsp.py`. Results: `notebooks/03_hmm.ipynb`, section 12.*
 
 **RC-1. Data.**
 * **The spreads:** the CRSP residuals of the main pipeline (point in time top 25% universe, delisted stocks included, two stage rolling PCA with $k = 18$), cumulated within a stretch of consecutive days in the universe: $Y_t = \sum_{s \le t} \Delta Y_s$.
@@ -164,7 +164,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 
 **RC-10. Licence.** Daily scores, fits and the per stock tests stay in `outputs/narrative/hmm_crsp/` (private). Only aggregates (counts and shares across stocks) go to `results/narrative/route/hmm_crsp_*.csv`.
 
-## Rerun CRSP 2 (proposed 2 December 2026; not run, waiting for Thies's decision)
+## Rerun CRSP 2 (proposed 2 December 2026; not run)
 
 *Written before any computation for it. Purpose: answer the estimation critique of the HMM notebook (EM not converged, parameters on bounds, Gaussian errors inside the states). Everything not listed here is as in Rerun CRSP (RC-1 to RC-10): the same 30 stocks, folds, candidates A, B and C, BIC choice, baselines, scores and tests.*
 

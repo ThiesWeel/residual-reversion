@@ -1,6 +1,6 @@
 """Builds notebooks/private/cnn_crsp_windows.ipynb around one question: which spread windows would a desk consider
 for an OU trade, and among those, how should the trend be handled? No CNN, no training. Written
-1 December 2026, on Thies's instructions of that day (the first version, of 30 November, is archive/cnn_crsp_v1/make_windows_notebook_v1.py).
+1 December 2026, (the first version, of 30 November, is archive/cnn_crsp_v1/make_windows_notebook_v1.py).
 
 Per stock CRSP spreads, so the notebook goes to notebooks/private/ (gitignored); PNG and CSV copies of its figures
 and tables in notebooks/private/cnn_crsp_windows_files/. Computations: windows_screen.py (and windows_inspect.py's
@@ -228,7 +228,7 @@ S5_MD = """## 5. What this says
 
 One row per setup (screen × detrending × which fit screens; None's two modes are the same setup). $H = 5$ in full, $H = 10$ for the counts and the real minus null differences. "Without the 756 day history": how many windows None and V1 would keep at $H = 5$ if V3's history requirement were not applied (jump filter still applied).
 
-**Stop here: nothing is trained; the choice is Thies's.**"""
+**Stop here: nothing is trained; the choice is mine.**"""
 
 S5 = """cand = ws.candidates(summ, diff, df); cand.to_csv(FIGS / "candidates.csv", index=False)
 cand"""

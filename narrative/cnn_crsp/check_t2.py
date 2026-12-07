@@ -1,4 +1,4 @@
-"""Checks on the target 2 exploration (Thies, 1 December 2026): skip day 1, demean by date, attribution by lag.
+"""Checks on the target 2 exploration (1 December 2026): skip day 1, demean by date, attribution by lag.
 1 December 2026. Development data only (the exploration's folds).
 
   python narrative/cnn_crsp/check_t2.py fit ARCH VARIANT     retrain the row's 5 folds, real and null, saving the

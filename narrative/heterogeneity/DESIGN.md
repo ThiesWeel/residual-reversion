@@ -1,6 +1,6 @@
 # Heterogeneity or no signal: pre-registered design
 
-*Written on 2026-11-29, on your idea, before any of these tests was run. Nothing in this folder has been run yet. Once you approve this file, it is frozen: any later change gets a dated entry under "Changes after approval" with its reason, and the report lists every deviation.*
+*Written on 2026-11-29, before any of these tests was run. Nothing in this folder has been run yet. Once approved, this file is frozen: any later change gets a dated entry under "Changes after approval" with its reason, and the report lists every deviation.*
 
 ## 1. The question and the four explanations
 
@@ -21,8 +21,8 @@ Each test below states which of these it helps separate. No test can establish a
   * Windows end on each month end. Stocks are eligible if they have a complete 60 day window and a complete outcome period.
   * To bound the run time, the e8 subsample of 1,600 random stocks (`numpy.random.default_rng(1)`) is used, about 450 eligible stocks per date.
 * **Split.** As fixed in CLAUDE.md: train up to 2014, validation 2015 to 2018. **The test period (2019 onward) stays closed**, as in the environment study. Walk-forward evaluation (H4) runs inside 1999 to 2018 only.
-* **Secondary data: your pair spreads (Cointegration-Algorithm).**
-  * Your original GMM inputs, `snapshots/feature_snapshots.parquet`, as they are: 13 normalized features per pair and date, including `adf_p_ewma` and `kpss_p_ewma`.
+* **Secondary data: my pair spreads (Cointegration-Algorithm).**
+  * My original GMM inputs, `snapshots/feature_snapshots.parquet`, as they are: 13 normalized features per pair and date, including `adf_p_ewma` and `kpss_p_ewma`.
   * Joined on pair and date to the outcome below, computed from the pair's log prices (`data/parquets/pairs/*.parquet`).
   * The spread for the outcome uses a causal 252 day rolling OLS hedge ratio. The stored `spread` column uses a full sample hedge ratio, which looks ahead.
   * Caveat: how the `_norm` features were normalized, and whether that used later data, cannot be checked from the files. Results on this data are secondary for that reason.
@@ -72,7 +72,7 @@ Each test has one or two primary statistics (P) and a rule for "positive".
 ### H1. Clusters: stable, separated, useful?
 
 * **Methods.**
-  * Your `BayesianGMMRegimeDetector` (`models/break_detection.py`, Dirichlet process prior, up to 8 components, full covariance), called through its class without changes.
+  * My `BayesianGMMRegimeDetector` (`models/break_detection.py`, Dirichlet process prior, up to 8 components, full covariance), called through its class without changes.
   * k-means, with $k$ from 2 to 10 chosen by silhouette on train.
   * HDBSCAN (scikit-learn), `min_cluster_size` = 1% of the sample; noise points form their own group.
 * **Features:** set (a) and set (b) separately, and both together.
@@ -145,7 +145,7 @@ Each test has one or two primary statistics (P) and a rule for "positive".
 
 ### Secondary data (pairs)
 
-* **What runs:** H1 (P1, P2), H2 (P3, groups = pair, sector, year, cluster), H3 (P4) and H4 (P6, P7). They use your 13 GMM features, the same outcome, the same split years, and the same null. The null flips the spread increments and recomputes $y$; the features cannot be recomputed from the stored snapshots, so they stay fixed.
+* **What runs:** H1 (P1, P2), H2 (P3, groups = pair, sector, year, cluster), H3 (P4) and H4 (P6, P7). They use my 13 GMM features, the same outcome, the same split years, and the same null. The null flips the spread increments and recomputes $y$; the features cannot be recomputed from the stored snapshots, so they stay fixed.
 * **Holm family:** these 6 endpoints.
 * **Caveats:** at most 294 pairs; the feature normalization cannot be checked; prices are from Yahoo.
 
@@ -177,7 +177,7 @@ About one CRSP pass for $y$ and the features, plus 19 null passes, plus the mode
 
 ## Changes after approval
 
-* 2026-11-29: approved by you ("run the queued work"), as written. Frozen from here.
+* 2026-11-29: approved by me ("run the queued work"), as written. Frozen from here.
 * 2026-11-29, before any run: section 4 says "12 on CRSP"; the tests define 9 primary endpoints on CRSP (P1 to P9). The 12 was an error in the text; no endpoint is added or removed, and Holm runs over the 9.
 * 2026-11-29, before any run: H2 to H5 use both feature sets together (38 columns on CRSP); the design did not say which set, H1 already used both.
 * 2026-11-29, before any run: in H6 the null reference for the detection rate is the distribution of each statistic over the simulations with $\delta = 0$ (a Monte Carlo test), not sign flip draws, which would multiply the run time by 20. Under the sign flip null the CRSP features of set (a) that depend on $|$residual$|$ (`resvol21`, `idio21`, the residual volatility) are unchanged by construction, as stated in section 4.

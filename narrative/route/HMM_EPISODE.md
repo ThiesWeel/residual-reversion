@@ -1,10 +1,10 @@
 # The regime model episode, rerun as a clean experiment
 
-*Written 2026-11-29, on the design approved the same day (`HMM_DESIGN.md`, decisions and changes logged there before any Step 2 result). Your model: `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026), used unchanged through `narrative/route/hmm_lib.py`. Aggregates in `results/narrative/route/hmm_*.csv`.*
+*Written 2026-11-29, on the design approved the same day (`HMM_DESIGN.md`, decisions and changes logged there before any Step 2 result). My model: `Cointegration-Algorithm/scripts/hmm_level.py` (16 April 2026), used unchanged through `narrative/route/hmm_lib.py`. Aggregates in `results/narrative/route/hmm_*.csv`.*
 
 **Scope:**
-* your Yahoo pair data, 2006 to 2024;
-* the 45 pairs that pass your static cointegration screen;
+* my Yahoo pair data, 2006 to 2024;
+* the 45 pairs that pass my static cointegration screen;
 * one step ahead density forecasts of the spread level;
 * walk-forward with 504 training days and a 63 day step (the step `hmm_level.py` ran with);
 * log score and a corrected CRPS;
@@ -38,7 +38,7 @@ Only EQR/ESS passes the static screen.
 **Pairs.** The screen lists 45 rows but 44 distinct pairs: GOOG/GOOGL appears twice (two tables, 2014 to 2025 and 2014 to 2026). Both write the same output file, so it was computed once.
 
 **Replication.**
-* On EQR/ESS, the only original pair that passes the screen, the rerun reproduces your 16 April HMM log scores exactly: fold means correlate 1.000, maximum difference 0.000.
+* On EQR/ESS, the only original pair that passes the screen, the rerun reproduces my 16 April HMM log scores exactly: fold means correlate 1.000, maximum difference 0.000.
 * AR(1)+GARCH differs slightly (correlation 0.999), because `fit_garch` draws its starting values from an unseeded generator.
 * CPT/MAA and COP/DVN are not in the 44 (they fail the screen); they ran only in the 21 day check.
 
@@ -72,9 +72,9 @@ Only EQR/ESS passes the static screen.
 **Why.** The 44 pairs of Step 2 were selected by a screen that used every test day. The candidate list itself also came from a whole period search: the 295 pair tables were built from `go_signals_summary.txt` (5 November 2025), which kept a within industry pair if it passed a correlation and ADF/KPSS check at any date from 2006 to 2024.
 
 **The clean screen.**
-* Candidates: every pair within each of your 22 industry datasets, 413 pairs (no hand added pairs such as MCD/YUM or GOOG/GOOGL).
+* Candidates: every pair within each of my 22 industry datasets, 413 pairs (no hand added pairs such as MCD/YUM or GOOG/GOOGL).
 * Eligible (at least 504 common days in 2006 to 2014 and at least 567 from 2015): 352.
-* Passing your screen (same functions and thresholds) on **2006 to 2014 only**: 45.
+* Passing my screen (same functions and thresholds) on **2006 to 2014 only**: 45.
 * Dropped: CTRA/FANG (screen hedge ratio 0.18) and AEM/NGD (hedge ratio 0.04; NGD excluded explicitly, R3-5). No pair was dropped for stale prices (at most 2.8% unchanged days) or a data error in the screen period.
 * **The test set: 43 pairs.** 14 of the old 44 are among them; 23 of the old 44 fail the clean screen, 4 have too little history before 2015, 2 were never industry candidates, 1 (AEM/NGD) is dropped.
 
@@ -103,6 +103,6 @@ The Student t degrees of freedom have a median of 6.4 (hedge ratio 1) and 6.8 (s
 * *Less likely:* that the HMM's log score advantage comes from regimes. On pairs chosen without look-ahead, a single regime model with heavy tailed errors matches and slightly beats it in every pair. *Also less likely:* that the advantage over Gaussian AR(1)+GARCH came from the look-ahead selection; it is still there (65% and 53% of pairs).
 * *Cannot distinguish:* whether a regime model with Student t states would add anything beyond heavy tails (not in the pre-registered set).
 * *Still true:* no CRPS gain over a random walk.
-* *Scope:* 43 pairs from your industry datasets (hand chosen tickers), Yahoo prices, daily data, 2017 to 2024.
+* *Scope:* 43 pairs from my industry datasets (hand chosen tickers), Yahoo prices, daily data, 2017 to 2024.
 
 **What this says about the route.** Step 2's reading ("a better density, not a better point forecast") narrows further: the better density was heavy tails, which one Student t model captures without regimes.

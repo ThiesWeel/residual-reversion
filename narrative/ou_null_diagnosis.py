@@ -12,7 +12,7 @@ stocks, the pipeline's residuals (PCA k = 18), eligible stock days only, 1999 to
                        dependence inside 5 day blocks (short term continuation), removes the rest
         block_flip21   the same with 21 day blocks: keeps drift and continuation up to a month
         block_boot10   circular block bootstrap of each stock's residual series, 10 day blocks
-                       (as you suggested): keeps short dependence, moves the volatility timing
+                      : keeps short dependence, moves the volatility timing
       Two draws per null; the report gives their mean and the real minus null gap.
   Reading: if real is worse than sign_flip but equal to block_flip5, short term continuation
   explains it; if it is still worse than block_flip5 but equal to block_flip21, dependence between

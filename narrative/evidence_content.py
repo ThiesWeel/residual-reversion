@@ -55,11 +55,11 @@ NOTEBOOKS = {}
 # ── E1 ────────────────────────────────────────────────────────────────────────
 NOTEBOOKS["E1"] = {
     "file": "E1_cnn_filter.ipynb",
-    "title": "E1. Your CNN filter: does a good in-window OU fit carry over to the next days? (point 4)",
-    "question": "Your proof of concept trained a CNN to recognise windows where a mean reversion (OU) model fits well. The filter "
+    "title": "E1. My CNN filter: does a good in-window OU fit carry over to the next days? (point 4)",
+    "question": "My proof of concept trained a CNN to recognise windows where a mean reversion (OU) model fits well. The filter "
                 "was meant to select spreads to trade. Did a window that looked OU-like inside keep behaving OU-like in the days after it?",
-    "scope": "Your PoC: the 381 Fama-French portfolios (public data) as log indices of excess returns, 1990 to 2026, and your FF5 "
-             "residual stock windows; 126 day windows every 5 days; your CNN weights; 21 days after each window.",
+    "scope": "My PoC: the 381 Fama-French portfolios (public data) as log indices of excess returns, 1990 to 2026, and my FF5 "
+             "residual stock windows; 126 day windows every 5 days; my CNN weights; 21 days after each window.",
     "tested_intro": "Three real windows of one portfolio, chosen by their **in-window label** (in short: how much better a one step "
                     "AR(1) forecast did than the random walk inside the window; exact formula below): the best, a middle and the "
                     "worst. The **CNN score** is the network's estimate of that label; the **gain after the window** is the same "
@@ -81,9 +81,9 @@ A window is "admissible" if the label exceeds 0.03.
 
 **Nulls.** *Sign flip:* every daily move of the log index gets a random sign. *Drift preserving:* the local drift (a 252 day centred mean of the daily moves, here the equity premium) is kept and only the deviations from it get a random sign. Both keep the sizes and timing of moves, so they are a fair "no reversion" comparison; the second also keeps the drift, which the PoC's detrending had to remove.
 
-**Positive control:** simulated AR(1) windows with a known $\phi$ (0.8 to 1.0), same length and noise as your windows, measured the same way.""",
+**Positive control:** simulated AR(1) windows with a known $\phi$ (0.8 to 1.0), same length and noise as my windows, measured the same way.""",
     "definition_figs": [("ex.e1_nulls", "The real portfolio (blue) wanders like its null versions (orange): only the sign pattern differs.")],
-    "method": ["Rebuild every portfolio window with your own functions (they reproduce your stored windows exactly).",
+    "method": ["Rebuild every portfolio window with my own functions (they reproduce my stored windows exactly).",
                "Per window: the label, the CNN score, and the gain after the window over the next 21 days.",
                "Repeat on the sign flip and drift preserving versions of every portfolio.",
                "Sort windows into deciles by CNN score (and, separately, by label); per decile the mean gain after the window, with a 90% interval from a bootstrap over months.",
@@ -101,14 +101,14 @@ A window is "admissible" if the label exceeds 0.03.
          "say": "*Evidence:* the label does not change under a shift, a positive rescaling, an added line or z-scoring (largest "
                 "difference {inv_max} over {inv_windows} windows). *Verdict: confirmed.* The label is an exact function of the CNN's "
                 "input; its AUC of {cnn_auc} (the chance that a random admissible window gets a higher score than a random other one; the logistic baseline reaches {lr_auc}) measures how well it recomputes the fit."},
-        {"name": "Your real windows are mostly noise to the label",
+        {"name": "My real windows are mostly noise to the label",
          "why": "a 126 day window of a random walk also has a fitted $\\phi < 1$ and a positive in-sample gain by chance.",
          "fig": "ef.e1_label_null", "caption": "Compare the blue and orange curves and bars: real windows pass about as often as random walks.",
-         "say": "*Evidence:* pure random walks pass 0.03 in {rw126_pass} of 126 day windows; your windows in {ff_pass} (portfolios) "
+         "say": "*Evidence:* pure random walks pass 0.03 in {rw126_pass} of 126 day windows; my windows in {ff_pass} (portfolios) "
                 "and {stock_pass} (stocks). *Verdict: confirmed.*"},
         {"name": "The measurement after the window is blind",
          "why": "21 one step forecasts are few; maybe no reversion could be seen this way.",
-         "fig": "ef.e1_positive_control", "caption": "The orange line falls with phi; the blue line (your windows) sits below even phi = 1.",
+         "fig": "ef.e1_positive_control", "caption": "The orange line falls with phi; the blue line (my windows) sits below even phi = 1.",
          "say": "*Evidence:* on simulated windows OU beats the random walk after the window in {pc08_share} of windows at $\\phi = 0.8$ "
                 "against {pc10_share} at $\\phi = 1$. *Verdict: ruled out.*"},
         {"name": "A better label would work",
@@ -123,18 +123,18 @@ A window is "admissible" if the label exceeds 0.03.
                 "*Verdict: ruled out.* Real portfolios are slightly less negative than both nulls, a small difference left unexplained."},
         {"name": "It is specific to portfolios",
          "why": "portfolios average many stocks; single stock residuals could behave differently.",
-         "fig": "ef.e1_stocks", "caption": "The same falling shape on your stock windows, real on top of the nulls.",
+         "fig": "ef.e1_stocks", "caption": "The same falling shape on my stock windows, real on top of the nulls.",
          "say": "*Evidence:* real {sp_st_real}, sign flip {sp_st_flip}. *Verdict: ruled out.*"},
         {"name": "Trained on the right target", "why": "everything above judges a CNN trained on the in-window label; a CNN trained on "
                  "the gain after the window itself might find what the in-window score cannot.",
-         "run": "**What was run** (`narrative/cnn_oos/`, design written before the run). Each of the 772,085 windows (your "
+         "run": "**What was run** (`narrative/cnn_oos/`, design written before the run). Each of the 772,085 windows (my "
                 "portfolios and stocks; {oos_test} of them in the V1 test set) is split: the CNN sees days 1 to 106 only (z-scored on those days); the target is "
                 "the relative MAE gain of 20 one step OU forecasts over days 107 to 126, with the line, $\\phi$ and $\\sigma$ fitted on "
-                "days 1 to 106 and frozen. Your `Phase3CNN` and training settings, retrained on this target (the one adaptation: "
-                "the target clipped to its training 1st and 99th percentiles), early stopping on your validation tickers. Your "
+                "days 1 to 106 and frozen. My `Phase3CNN` and training settings, retrained on this target (the one adaptation: "
+                "the target clipped to its training 1st and 99th percentiles), early stopping on my validation tickers. My "
                 "ticker split; test windows have their target days in 2020 or later. Baseline 1: the in-window gain of the same fit "
-                "as the prediction. Baseline 2: your four features. Everything repeated on the sign flip null with its own CNN. Three "
-                "trend variants: V1 your in-window line (main), V2 a trend filter, V3 a drift from the three years before the window. "
+                "as the prediction. Baseline 2: my four features. Everything repeated on the sign flip null with its own CNN. Three "
+                "trend variants: V1 my in-window line (main), V2 a trend filter, V3 a drift from the three years before the window. "
                 "The rule: the CNN counts if its rank correlation with the target beats both baselines and beats the null "
                 "pipeline's (90% intervals of the differences above 0, bootstrap over {oos_months} test months).",
          "fig": "ef.e1_oos", "caption": "Blue: real windows; orange: the same pipeline on the sign flip null. Points above zero: the model ranks the future gain.",
@@ -170,7 +170,7 @@ A window is "admissible" if the label exceeds 0.03.
                 "what is left is still below the null."},
     ],
     "verdict": "**Verdict.** Within this scope, a better in-window score (CNN or label) goes with a *worse* OU after the window, as it "
-               "does on spreads without reversion; your windows look like random walks to the label ({ff_pass} pass against {rw126_pass} "
+               "does on spreads without reversion; my windows look like random walks to the label ({ff_pass} pass against {rw126_pass} "
                "for random walks); the measurement would have seen reversion of $\\phi \\le 0.9$; and trained on the out-of-sample "
                "target itself, the CNN does no better on real windows than on the null ({oos_v1_r_cnn} against {oos_v1_n_cnn}).\n\n**Later, on CRSP.** The question was then asked again on CRSP residual spreads, with a target the window cannot contain: how far a stretched spread closes over the next 10 days, compared with what plain OU predicts. A CNN and a TCN beat OU there, but by no more on real data than on the null, and the network picked in advance failed its rule on the test period. See the [CNN and TCN notebook](../02_cnn_tcn.ipynb).",
     "limitations": "Daily data, 126 day windows, 21 days after (20 in the out-of-sample experiment); one label definition (a "
@@ -285,13 +285,13 @@ NOTEBOOKS["E3"] = {
 # ── E4 ────────────────────────────────────────────────────────────────────────
 NOTEBOOKS["E4"] = {
     "file": "E4_detrending.ipynb",
-    "title": "E4. Detrending: needed for your PoC data, not for the CRSP residuals (point 5, layer 2)",
+    "title": "E4. Detrending: needed for my PoC data, not for the CRSP residuals (point 5, layer 2)",
     "question": "A spread's window often drifts. Removing a line before fitting OU is a second choice on top of the residualization. "
                 "Was it needed, and how much does it change the results?",
-    "scope": CRSP_SCOPE + " Your PoC portfolios and FF5 stock residuals; synthetic markets for the mechanisms.",
+    "scope": CRSP_SCOPE + " My PoC portfolios and FF5 stock residuals; synthetic markets for the mechanisms.",
     "tested_intro": PRIVATE.format(nb="E4"),
     "tested": [("ex.e4_examples", "Left: three different lines for the same window. Right: two forecasts that differ only in what happens to the line.")],
-    "definitions": r"""**Detrending options.** *No trend:* fit $Y_j = a + \phi Y_{j-1}$. *D1 (c):* remove the least squares line $\alpha + \gamma t$, then fit the AR(1) (your PoC's choice, the main fit). *D1 (a):* one regression $Y_j = a + c\,j + \phi Y_{j-1}$. *Demeaned returns:* subtract the window's mean daily residual, which removes the line through the window's two endpoints (Avellaneda and Lee's intercept does the same).
+    "definitions": r"""**Detrending options.** *No trend:* fit $Y_j = a + \phi Y_{j-1}$. *D1 (c):* remove the least squares line $\alpha + \gamma t$, then fit the AR(1) (my PoC's choice, the main fit). *D1 (a):* one regression $Y_j = a + c\,j + \phi Y_{j-1}$. *Demeaned returns:* subtract the window's mean daily residual, which removes the line through the window's two endpoints (Avellaneda and Lee's intercept does the same).
 
 **D2, the forecast:** *(a)* revert to the line's level at the window end; *(b)* also extend the line.
 
@@ -301,7 +301,7 @@ NOTEBOOKS["E4"] = {
     "definition_figs": [],
     "method": ["Per stock window: fit with and without detrending, for all 16 residualizations.",
                "Compare: how much $\\phi$ changes between methods (detrended) against between with and without detrending (hero).",
-               "Per window: $z_\\gamma$, real against the null; on CRSP and on your PoC data.",
+               "Per window: $z_\\gamma$, real against the null; on CRSP and on my PoC data.",
                "On synthetic data: what a trend does to $\\phi$, and where drift comes from."],
     "hero": "ef.e4_hero",
     "hero_read": "Blue: agreement between residualizations; purple: agreement of one residualization with and without detrending. Lower means a bigger change.",
@@ -310,8 +310,8 @@ NOTEBOOKS["E4"] = {
     "hero_say": "Rank correlation of $\\phi$ at $W = 60$: between methods {between}, same method with and without detrending {same}.",
     "alternatives": [
         {"name": "CRSP windows trend more than noise", "why": "residualization errors accumulate in a cumulative sum.",
-         "fig": "ef.e4_trends", "caption": "Only your portfolios sit right of 5%, and a null that keeps their drift moves them left.",
-         "say": "*Evidence:* CRSP {t3_60} of windows beyond the null ($W$ 60), {t3_126} at 126. *Verdict: ruled out on CRSP; holds on your portfolios, explained by their drift.*"},
+         "fig": "ef.e4_trends", "caption": "Only my portfolios sit right of 5%, and a null that keeps their drift moves them left.",
+         "say": "*Evidence:* CRSP {t3_60} of windows beyond the null ($W$ 60), {t3_126} at 126. *Verdict: ruled out on CRSP; holds on my portfolios, explained by their drift.*"},
         {"name": "A trend is harmless", "why": "removing a line should only clean the fit.",
          "fig": "ef.e4_t2", "caption": "Bias of phi is larger with a trend, and almost every random walk passes.",
          "say": "*Evidence:* bias of $\\phi$ {bias_none} without, {bias_trend} with a trend; random walks pass {rw_none} without and {rw_trend} with. *Verdict: ruled out.*"},
@@ -322,7 +322,7 @@ NOTEBOOKS["E4"] = {
          "fig": "ef.e4_t6c", "caption": "The real fingerprint (blue) is clear, but its share of the drift is tiny.",
          "say": "*Evidence:* fingerprint {fp_coef}, explaining {fp_share} of drift variance. *Verdict: present, too small to matter.*"},
     ],
-    "verdict": "**Verdict.** Within this scope, detrending changes $\\phi$ more than switching residualization; it was needed on your "
+    "verdict": "**Verdict.** Within this scope, detrending changes $\\phi$ more than switching residualization; it was needed on my "
                "portfolio data (drift) and is not needed on the CRSP PCA residuals, where windows trend less than noise ({t3_60}).",
     "limitations": "\"No drift\" cannot be told from \"drift masked by reversion\"; the right detrending is not identified; slowly changing drift is untested.",
     "appendix": "display(pd.read_csv(ef.NAR / 'trend_t3_crsp.csv').round(4))",
@@ -373,10 +373,10 @@ NOTEBOOKS["E6"] = {
     "title": "E6. Heterogeneity, or no signal at all? (point 3, pre-registered)",
     "question": "Maybe conditions do predict OU skill, but differently for different stocks, sectors or periods, so that pooled tests "
                 "see nothing. Do tests built to find such group effects find more than the null?",
-    "scope": CRSP_SCOPE + " Train to 2014, validation 2015 to 2018, test closed. Secondary: your pair spreads with your GMM features.",
+    "scope": CRSP_SCOPE + " Train to 2014, validation 2015 to 2018, test closed. Secondary: my pair spreads with my GMM features.",
     "tested_intro": "What a group effect would look like (an illustration, not data). " + PRIVATE.format(nb="E6").split(". Below")[0] + ".",
     "tested": [("ex.e6_examples", "Two groups with opposite slopes: pooled, the dashed line is flat.")],
-    "definitions": r"""**Outcome $y$:** the OU skill over the 21 forecasts after a window (as in E2). **Features:** the operating conditions (E5) and six window shape features ($\phi$, half life, trend slope, residual volatility, ADF and KPSS p-values). **Groups:** stock, sector, calendar year, and clusters from your Bayesian GMM.
+    "definitions": r"""**Outcome $y$:** the OU skill over the 21 forecasts after a window (as in E2). **Features:** the operating conditions (E5) and six window shape features ($\phi$, half life, trend slope, residual volatility, ADF and KPSS p-values). **Groups:** stock, sector, calendar year, and clusters from my Bayesian GMM.
 
 **Endpoints** (fixed before the run): P1 cluster stability (adjusted Rand index between fits on two periods); P2 cluster usefulness (out of sample $R^2$ of cluster means beyond random groups); P3 number of significant per group slopes (Benjamini Hochberg); P4 and P5 spread of slopes across stocks and across years ($I^2$ of a random effects model); P6 nearest neighbours against a global ridge model; P7 the global model's $R^2$; P8 and P9 transfer to similar sectors and clusters.
 
@@ -392,7 +392,7 @@ NOTEBOOKS["E6"] = {
     "hero_say": "CRSP: {n_positive} of {n_endpoints} endpoints positive after Holm (detrended), {n_positive_none} without. Pairs: ridge "
                 "$R^2$ {pairs_p7_real} against {pairs_p7_null}.",
     "alternatives": [
-        {"name": "Stable, useful clusters", "why": "your earlier GMM aimed at reliability regimes.",
+        {"name": "Stable, useful clusters", "why": "my earlier GMM aimed at reliability regimes.",
          "table": "display(pd.read_csv(ef.NAR / 'heterogeneity' / 'crsp_h1_clusters.csv').round(3))",
          "say": "*Evidence:* the adjusted Rand index (ARI: 1 means two clusterings agree exactly, 0 means chance) between fits on the two halves of the training period is {p1_real} (null {p1_null}), between bootstrap fits {gmm_boot_ari}; HDBSCAN (a density based clustering method) labels {hd_noise} of windows as noise, i.e. it finds no clusters. *Verdict: no.*"},
         {"name": "Effects vary across stocks or years", "why": "a slope could differ in sign between groups.",
@@ -401,7 +401,7 @@ NOTEBOOKS["E6"] = {
          "fig": "ef.e6_control", "caption": "P6 rises to 0.8 and above; the pooled model stays at zero.",
          "say": "*Evidence:* P6 detects a planted per group $R^2$ of {h6_r2_d1} in {h6_p6_d1} of simulations, {h6_r2_d025} in {h6_p6_d025}. *Verdict: partly:* effects of about {h6_r2_d1} would be seen, smaller ones not."},
     ],
-    "verdict": "**Verdict: no signal in any group on CRSP**, within the size bound (a per group $R^2$ of about {h6_r2_d1}). On your "
+    "verdict": "**Verdict: no signal in any group on CRSP**, within the size bound (a per group $R^2$ of about {h6_r2_d1}). On my "
                "pairs, a weak global relation ($R^2$ {pairs_p7_real}), not heterogeneity.",
     "limitations": "The control ran on a smaller market; smaller group effects are not excluded; on the pairs the null keeps the features fixed.",
     "appendix": "display(pd.read_csv(ef.NAR / 'heterogeneity' / 'crsp_primary_endpoints.csv').round(4))",
@@ -411,33 +411,33 @@ NOTEBOOKS["E6"] = {
 INPUTS["E7"] = INPUTS["E7"] + ["route/pairs_data_quality.csv", "route/pairs_composition.csv", "route/hmm3_summary.csv",
                                "route/hmm3_rule.csv", "route/clean_screen.csv"]
 
-E7_DATA_SOURCE = r"""**Source.** Your Yahoo Finance DuckDB, `Cointegration-Algorithm/duckdb_database/market_data.ddb`, one table per pair, `pp_cointegrated_<A>_<B>_<years>`, with columns `Date`, `Close_<A>`, `Close_<B>` (and open, high, low, volume). The closes are **log prices**: `data/preprocessing.py` takes the log of every price column. They were downloaded with `yf.download` without an `auto_adjust` argument; recent versions of the yfinance package then return split and dividend adjusted closes, and the stored levels fit that (EQR's first close is $\exp(2.80) \approx 16.4$ dollars in January 2006, lower than a quote of that day would be once later dividends are taken out). The database does not record it, so "adjusted" is likely, not certain."""
+E7_DATA_SOURCE = r"""**Source.** My Yahoo Finance DuckDB, `Cointegration-Algorithm/duckdb_database/market_data.ddb`, one table per pair, `pp_cointegrated_<A>_<B>_<years>`, with columns `Date`, `Close_<A>`, `Close_<B>` (and open, high, low, volume). The closes are **log prices**: `data/preprocessing.py` takes the log of every price column. They were downloaded with `yf.download` without an `auto_adjust` argument; recent versions of the yfinance package then return split and dividend adjusted closes, and the stored levels fit that (EQR's first close is $\exp(2.80) \approx 16.4$ dollars in January 2006, lower than a quote of that day would be once later dividends are taken out). The database does not record it, so "adjusted" is likely, not certain."""
 
 NOTEBOOKS["E7"] = {
     "file": "E7_route.ipynb",
     "title": "E7. The route before the CNN: cointegration, the pairs ML layer and the regime model (§10)",
     "question": "Three earlier steps each looked promising on their own numbers: a cointegration screen, an ML layer on pairs, and a "
                 "regime switching model. Do they hold up against simple baselines?",
-    "scope": "Your Cointegration-Algorithm data and results: Yahoo Finance prices (public), 2006 to 2024 (GOOG/GOOGL to March 2026). "
+    "scope": "My Cointegration-Algorithm data and results: Yahoo Finance prices (public), 2006 to 2024 (GOOG/GOOGL to March 2026). "
              "Checks and the HMM rerun: November 2026.",
     "parts": [
         # ── Part A ──
         {"title": "Part A. The cointegration screen",
-         "when": "Your cointegration engine: April to October 2025. The static screen and the rolling scan: April 2026.",
-         "question": "Your pairs were chosen as candidates for cointegration. Does cointegration hold, over the whole sample and over time?",
-         "tested_intro": "Two of your pairs, EQR/ESS and KO/PEP, with the Engle Granger test (defined below) run on a rolling 504 day "
-                         "window every 21 days, as your `cointegration_scan.py` did; below it, the hedge ratio (the weight on the second price) estimated in each window.",
+         "when": "My cointegration engine: April to October 2025. The static screen and the rolling scan: April 2026.",
+         "question": "My pairs were chosen as candidates for cointegration. Does cointegration hold, over the whole sample and over time?",
+         "tested_intro": "Two of my pairs, EQR/ESS and KO/PEP, with the Engle Granger test (defined below) run on a rolling 504 day "
+                         "window every 21 days, as my `cointegration_scan.py` did; below it, the hedge ratio (the weight on the second price) estimated in each window.",
          "tested": [("ep.e7_coint_example", "Green stretches: windows where the test says cointegrated. The hedge ratio below moves between them.")],
          "definitions": r"""**Cointegration.** Two log prices $a_t$ and $b_t$ are cointegrated if some line $a_t - \alpha - \beta b_t$ is stationary (it keeps returning to its mean), although each price alone wanders. $\beta$ is the **hedge ratio**.
 
 **Engle Granger test:** regress $a_t$ on $b_t$, then test the residual for a unit root; a p-value below 0.05 counts as cointegrated. **Johansen trace test:** a test of the same property from a joint model of both prices. **Half life:** from an AR(1) fitted to the residual, the number of days it takes to close half of a gap.
 
-**The static screen** (your `cointegration_screen.py`, 19 April 2026), on all days of each pair's table: a pair passes if Engle Granger (either direction) or Johansen says cointegrated at 5%, and the half life is below 252 days. **Rolling validity:** the share of 504 day windows, one every 21 days, in which Engle Granger says cointegrated.""",
+**The static screen** (my `cointegration_screen.py`, 19 April 2026), on all days of each pair's table: a pair passes if Engle Granger (either direction) or Johansen says cointegrated at 5%, and the half life is below 252 days. **Rolling validity:** the share of 504 day windows, one every 21 days, in which Engle Granger says cointegrated.""",
          "method": ["Static screen on the 295 candidate pairs: the share passing each part of the screen.",
                     "Rolling scan on 8 pairs: the share of windows in which cointegration holds."],
          "hero": "ef.e7_coint",
          "hero_read": "Left: the share of the 295 pairs that pass each part of the screen, with 90% intervals. Right: for 8 pairs, the share of rolling windows in which cointegration holds.",
-         "if_label": "What you would see if cointegration held",
+         "if_label": "What one would see if cointegration held",
          "if_worked": "Most pairs would pass the screen (left bars near 1), and the right bars would reach close to 1.",
          "hero_caption": "Few pairs pass; where cointegration holds, it holds only part of the time.",
          "hero_say": "{coint_pass} of {coint_screened} pairs pass the screen; rolling validity ranges from {coint_valid_min} to {coint_valid_max} of windows.",
@@ -445,24 +445,24 @@ NOTEBOOKS["E7"] = {
              {"name": "The screen is too strict", "why": "one test over 19 years may reject a relation that holds most of the time.",
               "say": "*Evidence:* the rolling scan only asks for two years at a time, and still finds cointegration in at most "
                      "{coint_valid_max} of windows. *Verdict: ruled out:* shorter windows do not rescue it."}],
-         "verdict": "**Verdict, part A.** Within your Yahoo pairs, cointegration rarely held: {coint_pass} of {coint_screened} pass a full "
+         "verdict": "**Verdict, part A.** Within my Yahoo pairs, cointegration rarely held: {coint_pass} of {coint_screened} pass a full "
                     "sample screen, and in rolling two year windows it held in at most {coint_valid_max} of the time."},
         # ── Part B ──
         {"title": "Part B. The pairs ML layer",
          "when": "Built 10 to 15 April 2026 (`run_models_all_pairs.py`).",
-         "question": "Your LightGBM layer predicted the direction of a pair spread's next day move with AUCs of about 0.6 to 0.7 (AUC "
+         "question": "My LightGBM layer predicted the direction of a pair spread's next day move with AUCs of about 0.6 to 0.7 (AUC "
                      "is defined below). Was that a forecast of the spread, or of something simpler?",
          "data": [
              {"md": "### The data\n\n" + E7_DATA_SOURCE + r"""
 
 **Dates.** 2006-01-03 to 2024-12-31 for all 16 pairs; the layer's test folds (21 days each) run from 2008 (252 day training) or 2009 (504 day training) to late 2024.
 
-**The spread.** $s_t = a_t - \beta_t b_t$, with $\beta_t$ the OLS slope of $a$ on $b$ over the last 252 days (at least 100), **re-estimated every day** (`rolling_ols_beta`, as in your script). It uses only past data, but the hedge ratio itself moves from day to day."""},
+**The spread.** $s_t = a_t - \beta_t b_t$, with $\beta_t$ the OLS slope of $a$ on $b$ over the last 252 days (at least 100), **re-estimated every day** (`rolling_ols_beta`, as in my script). It uses only past data, but the hedge ratio itself moves from day to day."""},
              {"code": "show(ep.e7_layer_data, 'Middle row: the hedge ratio moves a lot within a year and is sometimes negative. Bottom row: the spread swings by several log units, far more than the legs move against each other: with log prices near 4, a change of the hedge ratio by 0.5 moves the spread by about 2.')"},
              {"say": "**What this means for the layer.** The level of its spread, and the features built from it, are dominated by the hedge ratio times the log price level, not by the two prices moving apart. This is the same mechanism that the result below finds in the layer's target."},
              {"md": "**Data quality of the 16 pairs** (the columns and flags are explained in part C, which uses the same table)."},
              {"code": "display(ep.quality_table('layer'))"},
-             {"say": "**How the pairs were chosen.** By hand, by sector: your script's header lists 16 pairs in six sectors (residential "
+             {"say": "**How the pairs were chosen.** By hand, by sector: my script's header lists 16 pairs in six sectors (residential "
                      "REITs, consumer staples, utilities, retail REITs, fast food, energy), on 10 April 2026, before the cointegration "
                      "screen existed (19 April). So no test on the layer's test days chose them; general knowledge of well known pairs "
                      "did, which can carry hindsight (pairs become well known partly because they stayed comparable). "
@@ -483,11 +483,11 @@ NOTEBOOKS["E7"] = {
                     "Score the two baselines on the same days.",
                     "Compare the mean AUC per pair, and measure the hedge ratio share."],
          "hero": "ef.e7_pairs_layer",
-         "hero_read": "Left, per pair: your layer (blue), \"tomorrow moves like today\" (orange) and the reversal on the tradable return (green). Right: the hedge ratio share of each pair's target.",
-         "if_label": "What you would see if the layer worked",
+         "hero_read": "Left, per pair: my layer (blue), \"tomorrow moves like today\" (orange) and the reversal on the tradable return (green). Right: the hedge ratio share of each pair's target.",
+         "if_label": "What one would see if the layer worked",
          "if_worked": "The blue points would sit clearly right of the orange and green ones: the layer would know more than the one line rules.",
          "hero_caption": "Orange matches or beats blue for most pairs.",
-         "hero_say": "Mean AUC: your layer {lgb_auc}, \"like today\" {mom_auc}, reversal on the tradable return {hedged_auc}; the hedge ratio's change is {beta_share} of the target's variance.",
+         "hero_say": "Mean AUC: my layer {lgb_auc}, \"like today\" {mom_auc}, reversal on the tradable return {hedged_auc}; the hedge ratio's change is {beta_share} of the target's variance.",
          "alternatives": [
              {"name": "The layer learned reversal", "why": "a next day reversal in closing prices is a known effect, and a spread should revert.",
               "say": "*Evidence:* on the tradable return the reversal reaches a mean AUC of {hedged_auc}. *Verdict: partly:* there is "
@@ -499,20 +499,20 @@ NOTEBOOKS["E7"] = {
                     "return, a one day reversal reaches {hedged_auc}."},
         # ── Part C ──
         {"title": "Part C. The regime model (HMM)",
-         "when": "Your HMM work: 10 April to early May 2026 (`hmm_level.py`, 16 April). Rerun on 29 and 30 November 2026 to the "
+         "when": "My HMM work: 10 April to early May 2026 (`hmm_level.py`, 16 April). Rerun on 29 and 30 November 2026 to the "
                  "design fixed in advance in `narrative/route/HMM_DESIGN.md` (Step 2, on the 44 screened pairs), and again on 30 "
                  "November on pairs chosen without look-ahead (Rerun 3, the main result below).",
-         "question": "Your 3-state level HMM beat a single regime AR(1)+GARCH model on three pairs. On a fixed set of pairs, against "
+         "question": "My 3-state level HMM beat a single regime AR(1)+GARCH model on three pairs. On a fixed set of pairs, against "
                      "baselines that can also follow a drifting level, does it forecast the spread better, and in which sense?",
          "data": [
              {"md": "### The data\n\n**Source.** The same DuckDB and log closes as part B."},
-             {"say": "**Pairs and dates.** The rerun uses the {dq_pairs} distinct pairs that pass your screen. `coint_flags.csv` has "
+             {"say": "**Pairs and dates.** The rerun uses the {dq_pairs} distinct pairs that pass my screen. `coint_flags.csv` has "
                      "{dq_rows} passing rows because GOOG/GOOGL is listed twice, from tables ending in 2025 and in 2026; both write "
                      "one output file, which ends on 31 March 2026, so the rerun used the 2026 table. The first day per pair ranges "
                      "from {dq_start_min} to {dq_start_max}; the last day is 31 December 2024 (GOOG/GOOGL: 31 March 2026)."},
              {"md": r"""**Walk-forward.** Train on 504 days, forecast each of the next 63 days one day ahead (one **fold**), then move on by 63 days. The first test day is day 505 of each pair.
 
-**Two spreads.** *Hedge ratio 1* (your original run): $s_t = a_t - b_t$. *Engle Granger:* per fold, $\alpha$ and $\beta$ from an OLS of $a$ on $b$ over that fold's 504 training days only, applied to the fold's training and test days, so it uses no future data."""},
+**Two spreads.** *Hedge ratio 1* (my original run): $s_t = a_t - b_t$. *Engle Granger:* per fold, $\alpha$ and $\beta$ from an OLS of $a$ on $b$ over that fold's 504 training days only, applied to the fold's training and test days, so it uses no future data."""},
              {"code": "show(ep.e7_data_legs, 'Top: both legs, as change since the first day. Middle: the hedge ratio 1 spread. Bottom: the Engle Granger spread on the test days, one segment per fold. AEM/NGD and CTRA/MTDR are two of the flagged pairs below.')"},
              {"code": "show(ep.e7_data_grid, 'Look for spreads that trend for years (hedge ratio 1 is then far from the relation between the legs) and for single spikes.')"},
              {"md": "**Data quality per pair.** *Missing days:* trading days (the union of all pair tables' dates) without a row. "
@@ -534,7 +534,7 @@ NOTEBOOKS["E7"] = {
                      "4. **Stale prices** in {dq_stale} pairs, mostly with a low priced leg (gold and silver miners, office REITs), on 2% "
                      "to 5% of days. No sign of forward filling: in no pair are both legs unchanged on the same day on more than 0.2% "
                      "of days."},
-             {"say": "**How the pairs were chosen, and look-ahead.** Your screen (`cointegration_screen.py`, 19 April 2026) tested "
+             {"say": "**How the pairs were chosen, and look-ahead.** My screen (`cointegration_screen.py`, 19 April 2026) tested "
                      "each pair on all days of its table, from the first day to the last. The HMM's test days are day 505 onward of "
                      "the same tables, so the screen saw every test day: {dq_test_in_screen} of the pairs' test periods lie inside "
                      "the screen's period (figure below). **This is look-ahead selection:** the pairs were chosen because their spread "
@@ -545,13 +545,13 @@ NOTEBOOKS["E7"] = {
                      "2. The HMM and the AR(1) baselines are scored on the same selected pairs, so their comparison is fairer, but "
                      "not immune: pairs selected for looking stationary may suit any model that assumes a stable level, and the "
                      "log score gain could be smaller on pairs chosen without look-ahead.\n"
-                     "3. Your original three pairs (16 April) were not chosen by this screen, which came three days later; two of "
+                     "3. My original three pairs (16 April) were not chosen by this screen, which came three days later; two of "
                      "them fail it."},
              {"code": "show(ep.e7_screen_timeline, 'For every pair, the orange bar (the days the screen used) covers the green bar (the test days).')"},
              {"say": "**Rerun 3: pairs chosen without look-ahead.** The 295 candidate pairs themselves came from a whole period search "
                      "(`go_signals_summary.txt`, November 2025: a within industry pair was kept if it passed a correlation and "
-                     "ADF/KPSS check on any date from 2006 to 2024). Rerun 3 therefore goes back to every pair within your 22 "
-                     "industry datasets ({h3_candidates} pairs), keeps the {h3_eligible} with enough history, runs your screen on "
+                     "ADF/KPSS check on any date from 2006 to 2024). Rerun 3 therefore goes back to every pair within my 22 "
+                     "industry datasets ({h3_candidates} pairs), keeps the {h3_eligible} with enough history, runs my screen on "
                      "**2006 to 2014 only** ({h3_pass} pass), drops pairs with a screen hedge ratio below 0.3, a leg with more than "
                      "5% stale days or a data error in the screen period, and every pair with NGD: **{h3_pairs} pairs**, of which "
                      "{h3_overlap} are among the old 44. The models are trained and tested on data from 2015 on only, so the test "
@@ -559,7 +559,7 @@ NOTEBOOKS["E7"] = {
                      "regression, fixed. Two data notes: the per ticker tables hold rows with a close of 0 on market holidays from "
                      "2018 on, which were dropped; and some large moves fall in the test period (SITC's spin-off in September 2024, "
                      "PCG's bankruptcy in 2019), which stay in, because the selection may not use test data."},
-             {"md": "**Pair composition.** Industries come from your `ticker_metadata` table, grouped into broad sectors; GOOG and "
+             {"md": "**Pair composition.** Industries come from my `ticker_metadata` table, grouped into broad sectors; GOOG and "
                     "GOOGL have no entry (two share classes of one company)."},
              {"code": "show(ep.e7_composition, 'Left: sectors of the pairs. Right: tickers that are a leg of more than one pair.')"},
              {"say": "The {dq_pairs} pairs come from {dq_sectors} groups; {dq_multi_tickers} tickers are a leg of more than one pair, "
@@ -569,7 +569,7 @@ NOTEBOOKS["E7"] = {
          "tested_intro": "One pair, EQR/ESS (hedge ratio 1): the spread, and the daily scores of the HMM against two baselines (defined "
                          "below), added up over the test days. A rising line means the HMM scored better on those days.",
          "tested": [("ep.e7_hmm_example", "Log score: the HMM gains mostly in 2010 and 2011. CRPS against the random walk: it ends below zero.")],
-         "definitions": r"""**Regime model:** your 3-state HMM on the spread level: two OU states (each with its own equilibrium and speed) and one random walk state, each with a GARCH(1,1) variance. Tomorrow's forecast is a mixture of the states' Gaussians, weighted by how likely each state is today.
+         "definitions": r"""**Regime model:** my 3-state HMM on the spread level: two OU states (each with its own equilibrium and speed) and one random walk state, each with a GARCH(1,1) variance. Tomorrow's forecast is a mixture of the states' Gaussians, weighted by how likely each state is today.
 
 **Baselines:** AR(1)+GARCH (one regime); the same with a linear trend; the same around a 63 day moving mean (both of these can follow a drifting level); the best of these three per pair, chosen on the first half of the folds; and a random walk + GARCH. New in Rerun 3: **Student t AR(1)+GARCH**, one regime with heavy tailed errors, its degrees of freedom estimated on each training fold.
 
@@ -585,7 +585,7 @@ NOTEBOOKS["E7"] = {
                     "clean pairs, test days 2017 to 2024, with the Student t baseline added."],
          "hero": "ef.e7_hmm3",
          "hero_read": "Rerun 3. Each point: the share of the 43 clean pairs where the HMM is significantly better than one baseline, for the two spreads (blue: hedge ratio 1, purple: the hedge ratio from 2006 to 2014), with a 90% interval. The shaded column is the Student t baseline; the dashed line is the rule's threshold (it applies to the log score only). Left: log score; right: CRPS.",
-         "if_label": "What you would see if the HMM's regimes forecast the spread better",
+         "if_label": "What one would see if the HMM's regimes forecast the spread better",
          "if_worked": "In the left panel, the points in the shaded Student t column would sit above the dashed line, like those of the Gaussian baselines.",
          "hero_caption": "Above the line against Gaussian baselines, at zero against the Student t: heavy tails, not regimes.",
          "hero_say": "Log score: the HMM is better than AR(1)+GARCH in {h3_ls_ar1_a} (hedge ratio 1) and {h3_ls_ar1_b} (fixed hedge "
@@ -597,7 +597,7 @@ NOTEBOOKS["E7"] = {
              {"name": "The gain is drift following", "why": "a model with level states can win just by tracking a level that drifts, which a mean reverting baseline cannot.",
               "say": "*Evidence:* against the trend and local mean baselines the HMM is better about as often ({hmm_ls_trend}, "
                      "{hmm_ls_lm}) as against plain AR(1)+GARCH ({hmm_ls_ar1}). *Verdict: ruled out* by the pre-registered rule."},
-             {"name": "The original CRPS advantage was real", "why": "your original run showed a much sharper CRPS for the HMM.",
+             {"name": "The original CRPS advantage was real", "why": "my original run showed a much sharper CRPS for the HMM.",
               "say": "*Evidence:* the mixture CRPS in `hmm_level.py` subtracted the spread term twice and is wrong even for one "
                      "Gaussian (Step 1 of `narrative/route/HMM_EPISODE.md`). Corrected, the HMM beats the random walk in CRPS in "
                      "{hmm_crps_rw} of pairs. *Verdict: ruled out:* the sharper CRPS was a computing error."},
@@ -647,7 +647,7 @@ NOTEBOOKS["E0"] = {
 
 **What the earlier work assumed without checking.**
 
-1. *PCA residuals are close to the true residuals.* Used by the CRSP replication (the two stage rolling PCA with $k = 18$ in `residual_reversion/factor_residuals.py`) and so by every OU fit on its residuals: E2, E3, E4 (its CRSP part), E5 and E6. Your PoC (E1) did not use PCA: its portfolios are excess returns and its stocks FF5 residuals, which this notebook does not check.
+1. *PCA residuals are close to the true residuals.* Used by the CRSP replication (the two stage rolling PCA with $k = 18$ in `residual_reversion/factor_residuals.py`) and so by every OU fit on its residuals: E2, E3, E4 (its CRSP part), E5 and E6. My PoC (E1) did not use PCA: its portfolios are excess returns and its stocks FF5 residuals, which this notebook does not check.
 2. *The nulls remove reversion and nothing else.* Used wherever real data is compared with sign flipped data: E1 (portfolio moves), E2 (also block sign flips and the block bootstrap), E3 and E4 (disagreement and trends against the null), E5 and E6 (19 sign flip draws).
 3. *The tests could detect a realistic effect.* Used each time a result says "not different from the null": E2's pooled skill and persistence, E5's model gain, E6's endpoints.
 
@@ -661,7 +661,7 @@ NOTEBOOKS["E0"] = {
                    "null for \"no dependence beyond 21 days\", not for \"no reversion\". Power is good only for large, constant "
                    "effects: at an OU share of 0.4 in a fifth of stocks the test detects {pw_c_04} on the true residual at CRSP size, "
                    "but {pw_p_pca_04} through the pipeline on a smaller market.\n"
-                   "* *Leaves untested:* FF5 residuals (your PoC stocks); volatility clustering, jumps and a changing universe; the "
+                   "* *Leaves untested:* FF5 residuals (my PoC stocks); volatility clustering, jumps and a changing universe; the "
                    "power of the persistence statistic (it never rose above its false alarm rate in any power run) and of the "
                    "operating conditions design (no positive control).\n\n"
                    "**What this changes in reading E1 to E6.**\n\n"
@@ -699,7 +699,7 @@ $$\text{VR}(q) = (1 - \pi) + \pi\, \frac{1 - b^q}{q\,(1 - b)}.$$
     "hero": "es.e0_vr",
     "hero_heading": "(c) Planted signal in, measured signal out",
     "hero_read": "Left: VR($q$) for each OU share; dashed: theory, circles: the true residual, squares: the pipeline's residual. Below 1 means reversion. Right: how much of the drop in VR caused by the planted OU (compared with the same market without OU) survives in the pipeline's residual.",
-    "if_label": "What you would see if the pipeline were perfect",
+    "if_label": "What one would see if the pipeline were perfect",
     "if_worked": "The squares would lie on the circles, and the right panel would sit at 1.",
     "hero_run": "**What was run.** `narrative/e0_synthetic.py` (its VR part), one synthetic market per OU share from `simulate_market` "
                 "in `residual_reversion/synthetic.py`: $T$ = {vr_T} days, $N$ = 120 stocks, $K$ = 14 factors (1 market, 10 "
@@ -857,28 +857,28 @@ CONTEXT = {
           "(E6). The working belief was that the PCA residual is close to the true residual and that the sign flip null removes "
           "exactly the reversion; neither had been shown in one place. This notebook shows both, and how much planted reversion "
           "the test can see. What came next: with the tools checked, the real data in the order the project met it, starting "
-          "with your pairs (E7).",
+          "with my pairs (E7).",
     "E7": "The project started in 2025 with a cointegration engine on Yahoo Finance pairs (Engle Granger, error correction, Kalman "
           "hedge ratios), followed by time varying OU with GARCH and, in April and May 2026, regime switching models. In the same "
-          "April you built an ML layer on 16 pairs that reached AUCs of about 0.6 to 0.7 for the next day's direction, and your "
+          "April I built an ML layer on 16 pairs that reached AUCs of about 0.6 to 0.7 for the next day's direction, and my "
           "level HMM beat a single regime model on its three pairs, with a much sharper CRPS. The conclusion at the time was that in every model family the fit did not hold consistently. This notebook checks the three "
           "steps against simple baselines, with a clean rerun of the HMM in November 2026. What came next: instead of a model "
-          "that absorbs bad data, a filter that selects the windows where OU fits, the CNN of your proof of concept (E1).",
-    "E1": "The proof of concept was built from 13 to 27 May 2026, after the regime models (E7), for your thesis application: a CNN "
+          "that absorbs bad data, a filter that selects the windows where OU fits, the CNN of my proof of concept (E1).",
+    "E1": "The proof of concept was built from 13 to 27 May 2026, after the regime models (E7), for my thesis application: a CNN "
           "that recognises 126 day windows on which a one step OU forecast beats the random walk, as a first stability filter. "
           "On its own numbers it worked: an AUC of 0.987 against 0.916 for a logistic baseline "
           "(`results/narrative/route/poc_summary.md`). You later concluded that it predicted the in-window fit, but that a good "
           "fit did not carry beyond the window; that rested on a check run in October 2026 on other data (the "
           "v0 work on 95 stocks), not on the PoC's own windows. The PoC was stage one of a staged plan: first detect windows "
-          "where OU fits, then move to a target on a future horizon (your design notes: \"evaluate predictive adequacy, not "
+          "where OU fits, then move to a target on a future horizon (my design notes: \"evaluate predictive adequacy, not "
           "in-sample fit\"). The in-window result alone does not support that plan, because the label is an exact function of "
           "the window and a plain AR(1) fit computes it; and \"out of sample failed\" rested only on a correlation between the "
           "in-window score and the gain afterwards. This notebook runs that check on the PoC's own windows, with nulls and a "
           "positive control, and closes the gap by training the CNN on the out-of-sample target itself (the last section, "
           "30 November 2026). What came next: the question whether the input to any such filter has a stable meaning at all, "
           "first through detrending (E4).",
-    "E4": "Detrending came up at the end of the proof of concept (May 2026): your OU validity checks found a time trend in most "
-          "windows, so the fit became $Y_t = a + c\\,t + \\phi\\,Y_{t-1}$, and you concluded that with a residualization and a "
+    "E4": "Detrending came up at the end of the proof of concept (May 2026): my OU validity checks found a time trend in most "
+          "windows, so the fit became $Y_t = a + c\\,t + \\phi\\,Y_{t-1}$, and I concluded that with a residualization and a "
           "trend stacked on top of each other, the features could not keep a coherent meaning. No "
           "share of trending windows against a noise benchmark was computed then, and the CRSP pipeline of October and November "
           "2026 fitted no trend at all. This notebook (the checks T0 to T6 and Q5, 28 and 29 November 2026) asks whether "
@@ -895,7 +895,7 @@ CONTEXT = {
           "first version (`environment/e8_skill_diagnostics.py`, without detrending) found pooled OU skill of −0.07 to −0.17 in "
           "every period, equal to the sign flip null; that became \"obstacle 2\": per stock, OU performance "
           "behaved the same as luck. This notebook reruns it with the detrended fit, over a grid of windows and horizons, with "
-          "other nulls and with power checks (your questions Q4, Q6 and Q7 of 28 and 29 November 2026). What came next: since no stock was reliably OU-like, the question moved "
+          "other nulls and with power checks (my questions Q4, Q6 and Q7 of 28 and 29 November 2026). What came next: since no stock was reliably OU-like, the question moved "
           "to whether a spread's own conditions warn when OU stops working (E5).",
     "E5": "The operating conditions idea is yours (28 November 2026): a local OU approximation might stay "
           "usable while the spread's own conditions (volume, volatility, liquidity, correlation with the market) stay near where "
@@ -903,10 +903,10 @@ CONTEXT = {
           "detrending) gave a log loss gain of 1.2% on real data against 0.7% on the null, overlapping intervals: no difference "
           "from the null, which the research notes state as a hypothesis tested once. This notebook reruns it with the detrended "
           "fit. What came next: the last way out, that an effect exists but differs between groups and cancels when pooled (E6).",
-    "E6": "Heterogeneity was the turning point of your path: you found the scenarios too varied to cluster into a group similar "
+    "E6": "Heterogeneity was the turning point of my path: I found the scenarios too varied to cluster into a group similar "
           "enough to train on; its earliest form is the Bayesian GMM reliability attempt of "
           "November 2025. After E5 found nothing pooled, the open question was whether group effects cancel when pooled. This "
-          "notebook runs a test designed and approved before the run (29 November 2026, H1 to H6) on CRSP and on your pairs. What "
+          "notebook runs a test designed and approved before the run (29 November 2026, H1 to H6) on CRSP and on my pairs. What "
           "came next: this is the last check; the conclusions are collected in the main README (`../../README.md`).",
 }
 

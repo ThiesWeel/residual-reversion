@@ -1,7 +1,7 @@
 """Runs the pre-registered heterogeneity tests (DESIGN.md).
 
   python narrative/heterogeneity/run_het.py crsp [--passes 20]     real pass 0, sign flip passes 1..19
-  python narrative/heterogeneity/run_het.py pairs [--passes 20]    your pair spreads and GMM features
+  python narrative/heterogeneity/run_het.py pairs [--passes 20]    my pair spreads and GMM features
   python narrative/heterogeneity/run_het.py synthetic              H6, the positive control
   python narrative/heterogeneity/run_het.py summarize              comparisons and Holm, to results/
 

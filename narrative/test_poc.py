@@ -1,4 +1,4 @@
-"""Tests for narrative/poc_lib.py: its pieces reproduce your PoC code exactly.
+"""Tests for narrative/poc_lib.py: its pieces reproduce my PoC code exactly.
 
 Skipped when the PoC folder is not on this machine. Run: pytest narrative
 """

@@ -2,7 +2,7 @@
 
 From the stored predictions and windows of a run only (no training, except a linear regression for Baseline 2
 without its trend feature). Per test window, trend strength on days 1 to 106: the absolute t-statistic of the
-in-window slope (|t|, your trend_tstat) and the drift over the input days in daily sd units, |b| * 106 / sigma
+in-window slope (|t|, my trend_tstat) and the drift over the input days in daily sd units, |b| * 106 / sigma
 (sigma the sd of the daily changes on days 1 to 106). Then, for V1 and V3, real and null:
   * per decile of |t|: the mean target, the CNN's mean prediction, the CNN's rank correlation with the target
     within the decile, and the share of windows where OU wins (target > 0);

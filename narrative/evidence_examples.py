@@ -1,6 +1,6 @@
 """Example and definition figures of the evidence notebooks: the objects being tested.
 
-Public data only: your PoC's Fama-French portfolios (Ken French's library, public), your Yahoo pair
+Public data only: my PoC's Fama-French portfolios (Ken French's library, public), my Yahoo pair
 prices, and synthetic series. Per stock CRSP series never appear here; the CRSP notebooks show
 synthetic residuals built to match the aggregate CRSP statistics in results/narrative/crsp_residual_stats.csv,
 labelled as synthetic, and the real CRSP examples live in notebooks/private/.

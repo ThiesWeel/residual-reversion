@@ -1,19 +1,19 @@
-"""Shared pieces for the checks on your proof of concept (PoC); set RR_POC_DIR to its folder.
+"""Shared pieces for the checks on my proof of concept (PoC); set RR_POC_DIR to its folder.
 
-Your PoC code is used, not rewritten: load_poc_defs takes functions and classes
-straight from your files (by parsing them, so that importing your scripts does not run their
-logging setup, which would overwrite your log files). Used from your PoC:
+My PoC code is used, not rewritten: load_poc_defs takes functions and classes
+straight from my files (by parsing them, so that importing my scripts does not run their
+logging setup, which would overwrite my log files). Used from my PoC:
   build_ff_portfolio_windows.py  load_rf, load_ff_portfolio_csv, build_log_index,
                                  compute_window_diagnostics, zscore_window
   train_phase3_C.py              Phase3CNN, Phase3Dataset (input channels), the split constants
-The weights are your models/best_model_phase3_C.pt.
+The weights are my models/best_model_phase3_C.pt.
 
-Additions (all checked against your functions in narrative/test_poc.py):
+Additions (all checked against my functions in narrative/test_poc.py):
   diagnostics        compute_window_diagnostics for many windows at once (same numbers)
   beyond             OU against the random walk on the H days after each window, parameters frozen
   honest_label       the label fitted on the first part of a window, scored on the rest (4f)
-  cnn_scores         your CNN's score for many raw windows
-  split_of           which of your train, validation and test sets a window belonged to
+  cnn_scores         my CNN's score for many raw windows
+  split_of           which of my train, validation and test sets a window belonged to
 """
 import ast
 import os
@@ -160,7 +160,7 @@ _MODEL = {}
 
 
 def cnn_inputs(raw: np.ndarray) -> np.ndarray:
-    """Your Phase3Dataset input from raw windows: z-scored window, its difference, the difference squared."""
+    """My Phase3Dataset input from raw windows: z-scored window, its difference, the difference squared."""
     raw = np.asarray(raw, dtype=float)
     sd = raw.std(1, keepdims=True)
     s = np.where(sd > 1e-12, (raw - raw.mean(1, keepdims=True)) / np.where(sd > 1e-12, sd, 1), 0.0).astype(np.float32)
@@ -188,7 +188,7 @@ def cnn_scores(raw: np.ndarray, batch: int = 4096) -> np.ndarray:
 # ── the PoC split ─────────────────────────────────────────────────────────────
 
 def poc_split_sets():
-    """Your train_phase3_C.py split: tickers of both window files in their order, shuffled with seed 42."""
+    """My train_phase3_C.py split: tickers of both window files in their order, shuffled with seed 42."""
     st = pd.read_parquet(WINDOWS / "stock_windows.parquet", columns=["ticker"]).ticker
     ff = pd.read_parquet(WINDOWS / "ff_portfolio_windows.parquet", columns=["ticker"]).ticker
     tickers = np.array(pd.concat([st, ff], ignore_index=True).unique())
@@ -210,7 +210,7 @@ def split_of(ticker: str, mid: pd.Series, sets, cutoff="2020-01-01") -> np.ndarr
 
 
 def ff_portfolio_series():
-    """Yield (ticker, log index) for each FF portfolio, exactly as your build_ff_portfolio_windows.main."""
+    """Yield (ticker, log index) for each FF portfolio, exactly as my build_ff_portfolio_windows.main."""
     f = ff_defs()
     rf = f["load_rf"](FF_FACTORS)
     for csv in sorted(FF_DIR.glob("*.csv")):

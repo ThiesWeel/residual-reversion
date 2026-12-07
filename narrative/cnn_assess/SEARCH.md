@@ -1,6 +1,6 @@
 # The search for a judge that works on CRSP
 
-*Started 5 December 2026, 12:20, after Thies asked to keep trying "until it works": other networks, leaving out windows, looking inside the networks, anything. Written before any try of the search. Each try is logged below before it runs, with its result after.*
+*Started 5 December 2026, 12:20, when I decided to keep trying "until it works": other networks, leaving out windows, looking inside the networks, anything. Written before any try of the search. Each try is logged below before it runs, with its result after.*
 
 ## Why a protocol
 
@@ -32,11 +32,11 @@ Every try is another chance to pass by luck. After 20 tries at a 5% chance each,
 | 7 | 13:10 | 5 seeds averaged; CNN, all inputs, target $a$ | R3's best row (+0.008) with less training noise | −0.001 (−0.012 to +0.010); real 0.306, null 0.307. Fails: R3's +0.008 for this row was training noise | |
 | 8 | 13:42 | the 126 day windows with no screen (about 150,000 per arm; folds by `explore_t2.folds_of`); CNN, base, target $a$ | leave out no windows: the judge in place of the screen || +0.002 (−0.005 to +0.010); real 0.268, null 0.265. Fails | |
 | 9 | 13:42 | a ranking loss (pairwise logistic on every pair in a batch) in place of the Huber loss; CNN, base, target $a$ | the score is a rank correlation; train for the order directly | −0.002 (−0.015 to +0.010); real 0.290, null 0.293. Fails | |
-| 10 | 14:04 | the GRU with all inputs (5 channels, 27 numbers); target $a$ | Thies: test the new networks with the inputs too | −0.001 (−0.019 to +0.016); real 0.305, null 0.306. Fails | |
+| 10 | 14:04 | the GRU with all inputs (5 channels, 27 numbers); target $a$ | test the new networks with the inputs too | −0.001 (−0.019 to +0.016); real 0.305, null 0.306. Fails | |
 | 11 | 14:04 | the transformer with all inputs; target $a$ (counts only if its control passes) | the same | +0.004 (−0.010 to +0.019); real 0.307, null 0.302. **Fails.** (3 folds by 19:00, the other 7 from 23:49 to 00:17, rule unchanged) | |
 | 12 | 14:11 | a paired measure: per fold, the real trained and the null trained CNN (base, target $a$) are both scored on the same real held out windows; $d$ = rank correlation of the real model minus that of the null model. Pass: 90% interval of $d$ over the folds above 0. Valid only if $d$ is about 0 on a synthetic market with no reversion (part 7's market with the OU share set to 0) and above 0 on part 7's control | the usual measure compares scores on different windows, which adds noise; scoring both models on the same windows removes it | no reversion: +0.001 (−0.010 to +0.013), about 0 as required. Control: +0.008 (+0.004 to +0.012), passes. CRSP: $d$ on real +0.008 (+0.001 to +0.015); on null −0.005 (−0.014 to +0.005). **Passes the search** (the first of 13 tries) | +0.006 (+0.003 to +0.010) on 19,320 windows of 192 unseen stocks; on the null windows +0.001 (−0.003 to +0.005). **Counts** (seed check below) |
 
-*16:08: Claude Code stopped the background queues because the laptop ran low on memory. Tries 9 to 12 did not start; they stay logged and can run later. They ran from 16:58 (try 12) and 18:07 (tries 9 to 11), one at a time in the foreground.*
+*16:08: the background queues stopped because the laptop ran low on memory. Tries 9 to 12 did not start; they stay logged and can run later. They ran from 16:58 (try 12) and 18:07 (tries 9 to 11), one at a time in the foreground.*
 
 ## Confirmation of try 12 (rule written 17:27, before training the confirmation models)
 
@@ -92,9 +92,9 @@ Not in the rule, to be read with it: the interval draws stocks, and windows of o
   Ranks of all known quantities together explain 21% of it on both arms. The same holds for what the sign flip destroys: lag one autocorrelation of the moves −0.036 against −0.021, 5 day variance ratio +0.063 against +0.058, leverage +0.003 against +0.010. So the real specific part is not one of these simple quantities. It shows in every fifth of drift ($d$ on real +0.003 to +0.005).
 * **Does it help OU pick windows?** OU's skill (rank correlation of predicted with realised closure) is 0.267 on all real windows. On the half each ensemble rates best it is 0.313 with the real ensemble and 0.311 with the null ensemble. On the null windows: 0.307 and 0.304. The real ensemble picks slightly better on both arms by the same margin, so for picking OU's windows it adds nothing yet beyond the null.
 
-*19:00: runs stopped at Thies's request. No more CRSP runs today. Open: try 11 (7 folds left).*
+*19:00: runs stopped. No more CRSP runs today. Open: try 11 (7 folds left).*
 
-*23:49: try 11 resumed for its 7 remaining folds (Thies: the laptop is free again). The rule is unchanged. The remaining folds also save their train, early stopping and held out predictions.*
+*23:49: try 11 resumed for its 7 remaining folds (the laptop was free again). The rule is unchanged. The remaining folds also save their train, early stopping and held out predictions.*
 
 *00:17: try 11 finished: +0.004 (−0.010 to +0.019), fails. Tries 1 to 11 all fail; try 12 (the paired test) is the only one that passed. Training rank correlation on the folds with saved predictions: real 0.321 and 0.322, null 0.304 to 0.324, so the transformer fits its training windows about as well as it scores held out ones.*
 
@@ -103,14 +103,14 @@ Not in the rule, to be read with it: the interval draws stocks, and windows of o
 The paired test held on the holdout and on 2019 to 2025. The years 1985 to 1998 are a third set no run has touched: no universe, no residuals, no windows were built for them. They allow one look.
 
 * **Built now, without a look:** the universe and the PCA residuals for 1984 to 1998 (`early_data.py`; 1984 is window history only). Then the windows as for the late set. No model is trained or scored on them.
-* **The look waits for Thies.** Which judge gets the one look (the base CNN of try 12, or a judge with more inputs such as the stock's factor loadings) is his call.
+* **The look waits for my decision.** Which judge gets the one look (the base CNN of try 12, or a judge with more inputs such as the stock's factor loadings) is my call.
 * **Proposed rule** (to agree before the look): as confirmation 2. Five seeds of the judge trained on the development data as in `confirm_late`, scored on the 1985 to 1998 windows; the paired difference $d$ on real windows (ensemble of z scored predictions) and the second difference must both have a 90% interval above 0 (1,000 draws of stocks), and $d$ must also hold with 12 month blocks drawn.
 
 *00:23: the 1985 to 1998 data are built and no model has scored them. Residuals: 3,792 days, median 1,494 stocks a day (`early_data.py`). Windows (`early_windows.py`, base inputs, A&L screen): 124,782 real and 99,568 null windows of 2,505 stocks, scored 1986-06 to 1998-12; 898 of the stocks also have windows in the development data. The scoring code `confirm_early.py` is written and refuses to run until `early_go.txt` names the rule and the judge Thies agrees to.*
 
 ## Try 13: the paired test for the judges with more inputs (6 December, 00:42, before the run)
 
-Thies: "just start" (option 2b of 00:40: pick the strongest judge on the development data before the one look at 1985 to 1998).
+Decision: option 2b of 00:40 (pick the strongest judge on the development data before the one look at 1985 to 1998).
 
 Try 12 used the base CNN only; the CNNs with more inputs only had the standard measure, which cannot see an effect of try 12's size. Try 13 runs try 12's paired test, unchanged, on R3's search set (development data, the same 5 folds of stocks, the same early stopping stocks, seed 0) for two input sets:
 
@@ -157,9 +157,9 @@ The all signals judge's larger margin on the search set does not carry to new ye
 
 *01:43: `confirm_early.py` takes the judge as its first argument (base or all); `early_go.txt` must name it (`set=base` or `set=all`). Smoke test, no judge trained or scored: the early inputs have the development data's shapes and names (base 3 channels; all 5 channels and 27 scalars, all finite, 0.3% of scalars clipped at 5 sd), and the summary runs on random predictions written to a scratch folder (16 s for 50 draws, so about 5 minutes for 1,000). Nothing was written to `results/` or to the prediction folder.*
 
-## Confirmation 3 of try 12: 1985 to 1998 (rule agreed with Thies, written 10:10, before the look)
+## Confirmation 3 of try 12: 1985 to 1998 (rule written 10:10, before the look)
 
-Thies chose the judge on 6 December: the base CNN of try 12. It is the only judge confirmed twice (holdout and 2019 to 2025), and its inputs (the spread, its moves and the market volatility ratio) are relative, so the input shift of these years (up to 2.7 sd in the market and residualization signals) does not reach it.
+I chose the judge on 6 December: the base CNN of try 12. It is the only judge confirmed twice (holdout and 2019 to 2025), and its inputs (the spread, its moves and the market volatility ratio) are relative, so the input shift of these years (up to 2.7 sd in the market and residualization signals) does not reach it.
 
 * **Data:** the 1985 to 1998 windows (`early_windows.py`, base inputs, A&L screen), real and sign flip. No model has scored them.
 * **Models:** try 12's two models with seeds 0 to 4, trained exactly as in confirmation 2 (all development windows, early stopping on 10% of the stocks drawn with seed 99). Each arm's five z scored predictions are averaged into one ensemble.

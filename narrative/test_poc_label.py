@@ -21,7 +21,7 @@ def test_label_invariant_to_shift_scale_trend_and_zscore():
 
 def test_mse_gain_negative_only_through_the_clip():
     # without the clip phi is the least squares slope and the random walk (phi = 1) is nested, so the
-    # squared error gain cannot be negative; your clip at 0.999 makes it negative when phi_raw > 0.9995
+    # squared error gain cannot be negative; my clip at 0.999 makes it negative when phi_raw > 0.9995
     import poc_label_null as nl
     raws = nl.simulate(60, 3000, 0.0, seed=1)
     lab = nl.poc_labels(raws)

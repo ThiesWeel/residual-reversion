@@ -1,7 +1,7 @@
 """The HMM rerun driven by a config file (hmm_config.yaml format).
 
 Every setting comes from the config: the clean screen (clean_screen.apply_config), the spreads, the
-walk-forward, the HMM (hmm_general.py, a port of your hmm_level.py that reproduces it exactly with the
+walk-forward, the HMM (hmm_general.py, a port of my hmm_level.py that reproduces it exactly with the
 Rerun 3 settings), the baselines, the tests and the decision rule (locked to R3-9).
 
   python narrative/route/run_hmm_config.py --config narrative/route/hmm_config_rerun4.yaml [--workers 3]

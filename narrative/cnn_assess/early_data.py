@@ -9,7 +9,7 @@ the main panel.
 
 Writes, private (CRSP): outputs/crsp/panel_top25_1984_1998.pkl (the universe cache) and
 outputs/crsp/residuals_early_k18.pkl ({"dY", "spectrum", "k"}). Prints only counts. No model is trained or scored
-here: the one look at these years waits for a rule agreed with Thies (narrative/cnn_assess/SEARCH.md, Phase 3).
+here: the one look at these years waits for a rule fixed in advance (narrative/cnn_assess/SEARCH.md, Phase 3).
 """
 import sys
 import time

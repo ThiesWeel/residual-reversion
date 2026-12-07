@@ -36,7 +36,7 @@ def diff(cfg, ref=None) -> list:
 def table(cfg, meta, ref=None) -> pd.DataFrame:
     ref = ref if ref is not None else load(RUN1)[0]
     return pd.DataFrame([{"setting": k, "value": v, "differs_from_run1": "yes" if ref.get(k) != v else "",
-                          "does": meta.get(k, {}).get("does", ""), "original (your PoC)": meta.get(k, {}).get("original", ""),
+                          "does": meta.get(k, {}).get("does", ""), "original (my PoC)": meta.get(k, {}).get("original", ""),
                           "chosen by": meta.get(k, {}).get("chosen_by", ""), "locked": "locked" if k in LOCKED else ""}
                          for k, v in cfg.items()])
 
@@ -57,14 +57,14 @@ def save_run(cfg, meta, reasons, path, name="Run 2") -> Path:
     if not d:
         raise ValueError("nothing differs from run 1; there is nothing to rerun")
     lines = [f"# {name}: a config saved from notebooks/cnn_procedure/cnn_procedure.ipynb on {date.today()}.",
-             "# Changes against run 1 (cnn_config_run1.yaml), each with your reason:"]
+             "# Changes against run 1 (cnn_config_run1.yaml), each with my reason:"]
     lines += [f"#   {k}: {old} -> {new}   reason: {reasons[k]}" for k, old, new in d]
     lines.append("# Every other setting is run 1's. The decision rule is unchanged.")
     body = {}
     for k, v in cfg.items():
         m = dict(meta.get(k, {"does": "", "original": "", "chosen_by": ""}))
         if any(k == x for x, _, _ in d):
-            m["chosen_by"] = f"you ({name}: {reasons[k]})"
+            m["chosen_by"] = f"me ({name}: {reasons[k]})"
         body[k] = {"value": v, **m}
     Path(path).write_text("\n".join(lines) + "\n" + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=200),
                           encoding="utf-8")

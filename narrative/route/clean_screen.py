@@ -1,8 +1,8 @@
 """Rerun 3, the clean screen: candidates, eligibility, screen on 2006 to 2014, drops (HMM_DESIGN.md R3-1 to R3-5).
 
-Your screen's functions are taken unchanged from
+My screen's functions are taken unchanged from
 Cointegration-Algorithm/scripts/cointegration_screen.py (parsed, so its module code does not run).
-Prices from the per ticker tables of your Yahoo DuckDB; nothing is written there.
+Prices from the per ticker tables of my Yahoo DuckDB; nothing is written there.
 
   python narrative/route/clean_screen.py
 Writes results/narrative/route/clean_screen.csv (every candidate, with eligibility, screen results and
@@ -58,7 +58,7 @@ def apply_config(cfg: dict):
     if cfg["candidate_set"] != "within_industry_datasets" or cfg["price_table"] != "{ticker}_daily" or not cfg["log_prices"]:
         raise ValueError("only the Rerun 3 candidate set, price table and log prices are implemented")
     if cfg["screen_logic"] != "(engle_granger or johansen) and halflife":
-        raise ValueError("only your screen logic is implemented")
+        raise ValueError("only my screen logic is implemented")
     DB = HERE.parents[2] / cfg["price_db"]
     DROP_NONPOSITIVE = cfg["holiday_rows"] == "drop_nonpositive"
     SCREEN = (cfg["screen_start"], cfg["screen_end"])

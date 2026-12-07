@@ -1,7 +1,7 @@
 """The sixteen residualization comparison, rerun with the detrended OU fit.
 
 The comparison itself is scripts/run_residualization_dependence.py (on
-your idea); this script repeats its evaluation loop with the fit of narrative/detrend.py, D1 (c).
+my idea); this script repeats its evaluation loop with the fit of narrative/detrend.py, D1 (c).
 It does not recompute the eigenvalue pass: the Onatski count is read from that script's output
 (outputs/crsp/dependence_spectrum.csv, median over 2000 to 2014), as it was fixed there.
 

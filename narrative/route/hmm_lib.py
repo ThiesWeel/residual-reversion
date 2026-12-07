@@ -8,7 +8,7 @@ compute_all_garch_variances, fit_garch, crps_gaussian, crps_gaussian_mixture and
 Additions:
   crps_mixture        the mixture CRPS in its standard closed form (the check of Step 1)
   fold_scores         one walk-forward fold, with the score of every test day for every model:
-                      your HMM (predictive variance as coded, and corrected), your AR(1)+GARCH and
+                      my HMM (predictive variance as coded, and corrected), my AR(1)+GARCH and
                       random walk + GARCH (same logic as baseline_ar1_garch and baseline_rw_garch, but
                       returning daily scores; checked to give the same means), and two new baselines:
                       AR(1)+GARCH with a linear trend, and AR(1)+GARCH around a causal 63 day mean
@@ -117,7 +117,7 @@ def _gauss_path(y_te, mean_fn, resid_fn, garch, h0):
 
 
 def ar1_garch_days(u_tr, u_te):
-    """Your baseline_ar1_garch, returning the daily scores."""
+    """My baseline_ar1_garch, returning the daily scores."""
     y_ar, x_ar = u_tr[1:], u_tr[:-1]
     phi = float(np.clip(np.cov(x_ar, y_ar)[0, 1] / (np.var(x_ar) + EPS), -0.9999, 0.9999))
     mu = float(np.mean(y_ar - phi * x_ar))
@@ -129,7 +129,7 @@ def ar1_garch_days(u_tr, u_te):
 
 
 def rw_garch_days(u_tr, u_te):
-    """Your baseline_rw_garch, returning the daily scores."""
+    """My baseline_rw_garch, returning the daily scores."""
     resid = np.diff(u_tr)
     g = H["fit_garch"](resid)
     h0 = _garch_init(resid, *g)
@@ -178,10 +178,10 @@ def local_mean_garch_days(u_hist, n_tr, u_te, L=LOCAL_MEAN):
 
 
 def hmm_days(u_tr, u_te):
-    """Your HMM (fit_hmm and the test loop of run_walk_forward), daily scores for two variance forms:
+    """My HMM (fit_hmm and the test loop of run_walk_forward), daily scores for two variance forms:
     'coded' (predict_one_step: omega + (alpha + beta) h, one GARCH step too many) and 'corrected'
     (h itself, the variance for the next day after update_garch_one_step). Both use crps_mixture;
-    'coded' also reports your crps_gaussian_mixture, for the Step 1 comparison."""
+    'coded' also reports my crps_gaussian_mixture, for the Step 1 comparison."""
     S = H["N_STATES"]
     u_obs, u_lag = u_tr[1:], u_tr[:-1]
     A, pi, mus, phis, gp, ll, gamma = H["fit_hmm"](u_obs, u_lag, S=S, n_restarts=H["N_RESTARTS"])

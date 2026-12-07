@@ -3,7 +3,7 @@
 Pairs: results/narrative/route/clean_pairs.csv (clean_screen.py, screen on 2006 to
 2014). Data from 2015-01-01 only. Per pair and spread variant ((a) hedge ratio 1; (b) log a - alpha -
 beta log b with alpha, beta from the screen period), walk-forward folds of 504 training days and 63 test
-days; every model of Step 2 through hmm_lib.fold_scores (your HMM and baselines unchanged), plus the
+days; every model of Step 2 through hmm_lib.fold_scores (my HMM and baselines unchanged), plus the
 new Student t AR(1)+GARCH baseline (ar1_tgarch_days below). Daily scores per task to
 outputs/narrative/hmm3/<pair>_<variant>_s63.parquet (private, resumable).
 

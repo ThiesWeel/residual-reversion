@@ -22,7 +22,7 @@ lag one. The script therefore also reports
                 hedged_ret_{t+1} = (log_a_{t+1} - log_a_t) - beta_t (log_b_{t+1} - log_b_t),
                 with the reversal baseline on its direction (the one day reversal in closing prices
                 that the check was meant to test)
-  fixed1        the spread log_a - log_b (hedge ratio 1), as in your q_t and meta-gate experiment
+  fixed1        the spread log_a - log_b (hedge ratio 1), as in my q_t and meta-gate experiment
                 (scripts/qt_feature_set_experiment.py), with the reversal baseline on its direction
   beta_share    the share of the variance of the layer's target that the hedge ratio change explains
 
