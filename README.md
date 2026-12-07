@@ -14,7 +14,24 @@
 * **[Assessing OU with networks](notebooks/02_assessing_ou.ipynb).** A network that predicts closure against OU, and a judge that predicts OU's error, with a synthetic control and a paired test.
 * **[Discussion](https://thiesweel.github.io/residual-reversion/discussion.html).** What the results do and do not show, competing explanations, what we learned, and what to test next.
 
-## 1. Where the question comes from
+## Results and conclusions
+
+* **Why OU cannot simply be trusted.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, judge OU against a null, and need a judge on top of it.
+* **How we tested without a ground truth.** Real minus null measures what the null cannot explain, which is reversion together with anything else that lives in the signs of the moves, such as momentum, skew and the leverage effect. Weaker reversion, or reversion only in stressed periods, could hide.
+* **Does OU find real reversion?** Plain OU finds a small effect that the null cannot explain.
+* **Can a network predict closure better than OU?** A network beats OU's prediction, but what it adds is not reversion.
+* **Can a layer above OU judge the fit?** A judge above OU learns a small, real part of when OU will be wrong. It does not yet help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
+
+## Discussion
+
+The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size in our synthetic markets, so our reading is a weak signal, though that is an interpretation. One caveat cuts the other way. After the PCA the forecast skill test leans against reversion, more so for longer fit windows, so on real data it may be partly blind. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The residualization shapes the results more than any judge does, so the research plan starts there. It tests candidate residualizations for false alarms, power and stability, then checks the null with a date-shared flip and a null that keeps the conditional asymmetry of the signs.
+
+## How we got there
+
+Each step below opens with a click.
+
+<details markdown="1">
+<summary><strong>1. Where the question comes from</strong></summary>
 
 Can a neural network tell, from a window of a spread (a stock's residual returns added up over time), when OU can be trusted? That was my master's thesis proposal from May 2026, accepted by the Time Series Intelligence group at the Pattern Recognition Lab, FAU. I continued it as an independent project.
 
@@ -22,7 +39,10 @@ The universe is, each day, the largest 25% of US common stocks by market value a
 
 ![The universe: how many stocks qualify each day, and how many former members left the data each year](figures/universe.png)
 
-## 2. Why OU cannot simply be trusted
+</details>
+
+<details markdown="1">
+<summary><strong>2. Why OU cannot simply be trusted</strong></summary>
 
 The plan is a chain from returns to an ML layer on top of OU, and every link is a choice.
 
@@ -40,7 +60,10 @@ The residual also depends on the market's path. The PCA on a day looks back 252 
 
 **Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, judge OU against a null, and need a judge on top of it.
 
-## 3. How we tested without a ground truth
+</details>
+
+<details markdown="1">
+<summary><strong>3. How we tested without a ground truth</strong></summary>
 
 We run the same pipeline on the real residuals and on the null, the same residuals with a random sign on every daily move. The null keeps the size of every move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
 
@@ -52,7 +75,10 @@ Whatever a model finds in the null is not reversion, so only real minus null cou
 
 **Verdict.** Real minus null measures what the null cannot explain, which is reversion together with anything else that lives in the signs of the moves, such as momentum, skew and the leverage effect. Weaker reversion, or reversion only in stressed periods, could hide.
 
-## 4. Does OU find real reversion?
+</details>
+
+<details markdown="1">
+<summary><strong>4. Does OU find real reversion?</strong></summary>
 
 As a forecast of the next moves, OU barely differs from the null. Real minus null in forecast skill stays between −0.003 and +0.008 up to 60-day windows, and falls to −0.051 at 252 days (left).
 
@@ -62,7 +88,10 @@ As a prediction of how much a stretched spread closes over the next 10 days, it 
 
 **Verdict.** Plain OU finds a small effect that the null cannot explain.
 
-## 5. Can a network predict closure better than OU?
+</details>
+
+<details markdown="1">
+<summary><strong>5. Can a network predict closure better than OU?</strong></summary>
 
 We trained a CNN and a TCN to predict how much of a stretched spread closes over the next 10 days, from 126-day windows of the spread, its daily moves and market volatility, against OU's own prediction,
 
@@ -74,7 +103,10 @@ A rule fixed before the test run picked one setup on the development data, a CNN
 
 **Verdict.** A network beats OU's prediction, but what it adds is not reversion.
 
-## 6. Can a layer above OU judge the fit?
+</details>
+
+<details markdown="1">
+<summary><strong>6. Can a layer above OU judge the fit?</strong></summary>
 
 A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat c|$, the gap between the realised and the predicted closure of section 5, both measured in units of $\sigma_{\text{pre}}$, the standard deviation of the stock's daily residual over the 252 days before the window. It reads the spread and signals from outside the model (volatility, liquidity), from the residualization (how the factor structure moved) and from OU's own fit.
 
@@ -87,15 +119,13 @@ A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat
 
 **Verdict.** A judge above OU learns a small, real part of when OU will be wrong. It does not yet help pick OU's windows. From 2019 to 2025, OU's skill on the half each judge rates best is 0.313 with the real judge and 0.311 with the null judge, against 0.267 on all windows.
 
-## 7. What we do not claim
+</details>
+
+## What we do not claim
 
 We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is small, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
 
 **Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
-
-## 8. Discussion
-
-The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size in our synthetic markets, so our reading is a weak signal, though that is an interpretation. One caveat cuts the other way. After the PCA the forecast skill test leans against reversion, more so for longer fit windows, so on real data it may be partly blind. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The residualization shapes the results more than any judge does, so the research plan starts there. It tests candidate residualizations for false alarms, power and stability, then checks the null with a date-shared flip and a null that keeps the conditional asymmetry of the signs.
 
 ## Where to look
 

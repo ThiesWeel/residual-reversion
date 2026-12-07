@@ -64,6 +64,9 @@ The last row is the only difference between the two nulls, and what the date-sha
 
 **Why this paper.** Our null gives every move a random sign of +1 or −1, the same sign weights (Rademacher weights) that appear in the wild bootstrap (Davidson and Flachaire 2008). This is a methodological analogy, not a guarantee that our test is valid. Comparing the real statistic with simulated draws is a Monte Carlo test (Barnard 1963; Dufour 2006). When we built the test, this was the closest existing framework for a null that keeps the size of every move and removes its direction, so we used it.
 
+<details markdown="1">
+<summary>The paper, its assumptions, and why our setting differs</summary>
+
 **What the paper assumes.** The paper proves its result for a regression, with errors that are independent of each other and symmetric around zero. Under those conditions, flipping signs at random gives a valid test.
 
 **Why our setting is different.** Our moves are residuals of a rolling PCA. They depend on each other across stocks and across days, so the paper's proof does not cover our test. What the test needs instead is that the real signs look like one more random draw of the flip, given the sizes of the moves. In symbols, with $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes,
@@ -76,15 +79,25 @@ for every way $D$ of flipping the signs. This is called joint conditional sign s
 
 Breaking an assumption does not mean the method fails. Empirical finance often relies on methods whose assumptions hold only roughly, such as treating errors as zero-mean white noise when they are not. But how much these departures matter has to be measured before the test can be relied on, and we have not measured it. The negative $z$ limitation under [Limits](#limits) could very well be a manifestation of this.
 
+</details>
+
 ## Why fitting a trend does not fix it
 
 The PCA's slow drift looks like a trend, so an obvious fix is to fit one. But the drift wanders like a random walk of its own rather than following a line ([Methods](notebooks/01_methods.ipynb), section 3), so a line takes out only part of it, and the line brings its own problems. Over a short window a fitted line and a pull back explain the same wiggles, so $\hat\phi$ comes out too low and OU bets on more reversion than there is (Kendall 1954; Dickey and Fuller 1979; [Methods](notebooks/01_methods.ipynb), section 1). Taking a fitted line out of a pure random walk even leaves swings that look regular, as if the series kept coming back (Nelson and Kang 1981). Carrying the line forward turns part of the forecast into momentum. The null check in Methods already removes a line from every window, and the negative $z$ remains, growing with the fit window.
 
+<details markdown="1">
+<summary>The numbers on real data</summary>
+
 On real data OU's skill drops from −0.13 without a trend to −0.25 with a line removed and −0.40 with the line carried forward, and in none of the three is it above the null ($z$ of −4.1, −2.2 and −1.6 with 60 day fits). With 252 day fits and 21 day forecasts $z$ falls to −8.4 and −9.1, the same pattern as in the synthetic markets ([Methods](notebooks/01_methods.ipynb), section 3, with the table). A more flexible trend would absorb more of the drift, but also more of any real reversion, since both live in the same slow moves. So for this PCA artifact the fix has to come from the null, not from the fit. Flipping the returns and rerunning the PCA puts the drift in the null too.
+
+</details>
 
 ## Why filtering windows does not help
 
 If OU fails because it is also fitted to windows that never revert, it should do better on windows that pass a formal stationarity test. We kept only forecasts whose 60 day window rejects a unit root in a Dickey-Fuller test (constant, no lags, 5%), on the CRSP subsample with $k = 18$, against 3 draws of the null (`narrative/ou_gated.py`, `results/narrative/q7_gated.csv`).
+
+<details markdown="1">
+<summary>The results and why filtering backfires</summary>
 
 | 1999 to 2025 | Real | Null |
 |---|---|---|
@@ -92,6 +105,8 @@ If OU fails because it is also fitted to windows that never revert, it should do
 | OU's pooled skill on passing windows | −0.329 | −0.314 |
 
 The null's spreads are random walks, yet 6.9% pass instead of 5%, so the test's critical values do not fit our noise with its fat tails and volatility clusters. On the windows that pass, OU forecasts worse than on all windows where its fit looks reverting (−0.258), and real stays below the null in 3 of 4 periods. Filtering selects the windows where noise faked reversion hardest, the most underestimated $\hat\phi$, so OU bets hardest on a pull back that does not come. Real passes slightly more often than the null, and the next section gives a likely reason that is not stationarity.
+
+</details>
 
 ## The short bounce in real residuals
 
@@ -120,7 +135,8 @@ We have not checked whether the PCA itself creates part of this bounce. The drif
 | 4 | The paired test finds a small signal | reversion, asymmetry between up and down moves, common daily moves, or momentum | the paired test with the two nulls of row 1 |
 | 5   | OU's fit depends on the market's path                         | the PCA's memory, or estimation noise                                               | settled                                                                                             |
 
-**How each test would decide.**
+<details markdown="1">
+<summary>How each test would decide</summary>
 
 1. **Three alternatives, three tests.**
     * **What reversion means here.** The clearest reversion we measured in real residuals is the short bounce of the previous section, so reversion in this table may mostly be that bounce, not a slow pull toward a level.
@@ -136,6 +152,8 @@ We have not checked whether the PCA itself creates part of this bounce. The drif
     * **What the two new nulls would show.** Rerunning the paired test with the date-shared flip tests whether common daily moves carry the edge. Rerunning it with the null that keeps the asymmetry between up and down moves tests whether that asymmetry carries it.
     * **What would remain.** If the edge survives both nulls, it comes from dependence between signs over time. That is reversion or momentum, and none of these tests can tell the two apart.
 5. **Settled.** In the [regime history notebook](notebooks/01b_effect_of_regime_history.ipynb), on synthetic markets whose last 400 days are identical in every history, a stock's fit still differs between histories, and the difference ends exactly when the earlier blocks leave the PCA's 252-day windows. Estimation noise would not end on that day, so it is the PCA's memory.
+
+</details>
 
 We do not read any of the positive results as confirmation of reversion until rows 1 and 4 are settled, and for the judge even then only as dependence between signs over time, reversion or momentum.
 
@@ -171,11 +189,16 @@ Ideally, we would work with a structural relationship between equities, for exam
 
 * **1. False alarms.** Does a method create or hide reversion when there is none? Run it on synthetic markets with no reversion, and on real returns with a sign flip shared by all stocks on each date and the residualization rerun on every draw. $z$ should be about 0 at fit windows of 60, 116 and 160 days. This decides which methods are safe to test on.
 
+    <details markdown="1">
+    <summary>The math of the false-alarm check</summary>
+
     We need no formula for how often a random walk looks like OU. On one window of $T$ days it often does, since with an intercept $T(\hat\phi - 1)$ follows the Dickey-Fuller distribution with a mean of about $-5.4$, so on 60 days $\hat\phi \approx 0.91$ from pure noise. The null has the same $T$, the same overlap and the same bias, so real minus null cancels it. What needs a rule is the check across markets. If the test is valid, each market's $z$ is roughly standard normal and each market raises a false alarm with probability $\alpha$. Over $M$ markets with no reversion, a method passes at each window length if
 
     $$|\bar z| < \frac{2}{\sqrt{M}} \qquad \text{and} \qquad K \sim \text{Binomial}(M, \alpha), \quad \mathbb{E}[K] = M\alpha, \quad \operatorname{sd}(K) = \sqrt{M\alpha(1-\alpha)},$$
 
     with $K$ the number of false alarms. With 10 markets the band for $\bar z$ is $\pm 0.63$ and only 0.5 false alarms are expected at $\alpha = 0.05$, too few to measure a rate. With $M = 100$ it is $\pm 0.2$ and $5 \pm 2.2$ false alarms, so step 1 needs at least 100 markets. On real returns, $M$ is the number of draws of the date-shared flip.
+
+    </details>
 * **2. Power.** Does a method keep reversion that is there? Plant OU of known strength in the same markets and in real residuals, and measure how much each method recovers. This decides which safe method sees the most.
 * **3. Stability.** Does the residual depend on the path and the window? Measure how much the loadings move from day to day and how results change with the PCA window, as in [notebook 1b](notebooks/01b_effect_of_regime_history.ipynb). This decides whether a fitted $\hat\phi$ means anything on its own.
 * **4. Candidate methods.** Rolling PCA as the baseline, a longer or exponentially weighted PCA, observed factors such as sector returns, and a factor model whose loadings follow a Kalman filter, each through steps 1 to 3. The winner is the residualization for every later step.
