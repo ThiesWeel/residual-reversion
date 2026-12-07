@@ -12,6 +12,7 @@
 * **[Methods](notebooks/01_methods.ipynb).** How the residuals are built and why $k = 18$, the null and how much reversion it can detect, and where we looked for stronger reversion without finding it.
 * **[The effect of regime history](notebooks/01b_effect_of_regime_history.ipynb).** On a synthetic market, how the path before a window moves OU's fit on days that are identical in every history.
 * **[Assessing OU with networks](notebooks/02_assessing_ou.ipynb).** A network that predicts closure against OU, and a judge that predicts OU's error, with a synthetic control and a paired test.
+* **[Discussion](https://thiesweel.github.io/residual-reversion/discussion.html).** What the results do and do not show, competing explanations, what we learned, and what to test next.
 
 ## 1. Where the question comes from
 
@@ -91,6 +92,10 @@ A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat
 We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is small, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
 
 **Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
+
+## 8. Discussion
+
+The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size, so the most likely reading is a weak signal, not a blind test. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since momentum, skew and the leverage effect also live in the signs. The two next tests, in order, are a null that keeps skew and the leverage effect, and the judge as a risk filter in a simple trade after costs.
 
 ## Where to look
 
