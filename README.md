@@ -76,7 +76,7 @@ A rule fixed before the test run picked one setup on the development data, a CNN
 
 ## 6. Can a layer above OU judge the fit?
 
-A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat c|$, from the spread and from signals outside the model (volatility, liquidity), from the residualization (how the factor structure moved) and from OU's own fit.
+A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat c|$, the gap between the realised and the predicted closure of section 5, both measured in units of $\sigma_{\text{pre}}$, the standard deviation of the stock's daily residual over the 252 days before the window. It reads the spread and signals from outside the model (volatility, liquidity), from the residualization (how the factor structure moved) and from OU's own fit.
 
 * **The standard test finds nothing.** CNN, TCN, GRU, transformer and boosting judges rank OU's error about as well on the null as on real data.
 * **The judges work.** On a synthetic market where OU's accuracy switches and market volatility shows it, they pass. On real data OU's accuracy barely changes beyond noise, so there is little to judge.
