@@ -21,13 +21,13 @@ Our reading is a weak signal, with the residualization's dependence on the marke
 
 ## Competing explanations
 
-|     | Observation                                                   | Explanations we cannot yet separate                                                  | Test that would separate them                                                                |
-| --- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| 1   | OU's closure prediction beats the null                        | reversion, asymmetry between up and down moves, or common daily moves across stocks | the sign of the effect, a date-shared flip, and a null that keeps the asymmetry of the signs |
-| 2   | The gap is larger on the test period than on development data | the years from 2019, or the test stocks                                              | the development stocks scored in the test years                                              |
-| 3   | Networks beat OU, equally on the null                         | they learn the size of OU's bet and the dates                                        | settled                                                                                      |
-| 4   | The paired test finds a small signal                          | structure in OU's errors, or another sign asymmetry                                  | the paired test on a null that keeps the asymmetry                                           |
-| 5   | OU's fit depends on the market's path                         | the PCA's memory, or estimation noise                                                | settled                                                                                      |
+|     | Observation                                                   | Explanations we cannot yet separate                                                 | Test that would separate them                                                                |
+| --- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 1   | OU's closure prediction beats the null                        | reversion, asymmetry between up and down moves, or common daily moves across stocks | a flip that keeps common daily moves, and a null that keeps the asymmetry between up and down moves |
+| 2   | The gap is larger on the test period than on development data | the years from 2019, or the test stocks                                             | the development stocks scored in the test years                                              |
+| 3   | Networks beat OU, equally on the null                         | they learn the size of OU's bet and the dates                                       | settled                                                                                      |
+| 4   | The paired test finds a small signal                          | structure in OU's errors, or another sign asymmetry                                 | the paired test on a null that keeps the asymmetry                                           |
+| 5   | OU's fit depends on the market's path                         | the PCA's memory, or estimation noise                                               | settled                                                                                      |
 
 **How each test would decide.**
 
