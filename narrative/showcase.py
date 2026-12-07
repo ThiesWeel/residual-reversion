@@ -429,22 +429,49 @@ def hero(save=None):
     a1.set_ylabel("forecast skill, real minus null")
     a1.set_title("Forecasting where a spread goes:\nclose to the null, worse at long windows", loc="left")
     a1.legend(fontsize=10, loc="lower left")
-    rows = (("OU", "closure_spearman"), ("CNN", "cnn_spearman"))
-    for i, (name, key) in enumerate(rows):
-        for k, (kind, c, lab) in enumerate((("real", REAL, "real data"), ("sign_flip", NULL, "null"))):
-            v = m[kind][key]
-            a2.errorbar(v[0], i + (k - 0.5) * 0.28, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt="o", color=c, capsize=3,
-                        markersize=7, label=lab if i == 0 else None)
-    a2.set_yticks([0, 1], [r[0] for r in rows])
-    a2.set_ylim(1.6, -0.6)
-    a2.set_xlabel("rank correlation with how far the gap closes\n(test period, 90% interval)")
-    a2.set_title("Ranking how far a stretched spread closes:\nOU beats the null; the CNN adds no more on real data", loc="left")
-    a2.legend(fontsize=10, loc="lower right")
+    dd = _json(PICK)["differences"]
+    rows = (("OU, real minus null", dd["closure real minus null"], REAL),
+            ("CNN, real minus null", dd["cnn real minus null"], REAL),
+            ("CNN minus OU, real data", dd["cnn minus closure, real"], FOURTH),
+            ("CNN minus OU, null", dd["cnn minus closure, null"], NULL))
+    for i, (name, v, c) in enumerate(rows):
+        a2.errorbar(v[0], i, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt="o", color=c, capsize=3, markersize=7)
+    a2.axvline(0, color=TEXT2, linewidth=0.9)
+    a2.set_yticks(range(len(rows)), [r[0] for r in rows])
+    a2.set_ylim(len(rows) - 0.4, -0.6)
+    a2.set_xlabel("difference in rank correlation with how far the gap closes\n(test period, 90% interval)")
+    a2.set_title("Ranking how far a stretched spread closes:\nOU beats the null; the CNN gains as much on the null", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, aggregate results only. Left: pooled skill of per stock OU forecasts against a random "
                  "walk, real minus the sign flip null (results/narrative/q6_null_grid.csv); bars: spread of the null "
                  "draws. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
                  "development data (results/narrative/cnn_crsp/v2/explore/test_pick.json).")
+    _out(fig, save)
+
+
+
+def bounce(save=None):
+    """The short bounce: lag 1 to 5 autocorrelation of real daily residual moves, and lag 1 by period."""
+    plt = _plt()
+    q = pd.read_csv(NAR / "q6_autocorrelation.csv")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.8), gridspec_kw={"width_ratios": [1.3, 1]})
+    a = q[q.period == "all"].sort_values("lag")
+    a1.bar(a.lag, a.autocorr, color=REAL, width=0.6)
+    a1.errorbar(a.lag, a.autocorr, yerr=[a.autocorr - a.lo90, a.hi90 - a.autocorr], fmt="none", color=TEXT, capsize=3)
+    a1.axhline(0, color=TEXT2, linewidth=0.9)
+    a1.set_xticks(a.lag)
+    a1.set_xlabel("lag (trading days)")
+    a1.set_ylabel("autocorrelation of daily\nresidual moves")
+    a1.set_title("A move is partly undone the next day, then almost nothing", loc="left")
+    b = q[(q.lag == 1) & (q.period != "all")]
+    a2.bar(b.period, b.autocorr, color=REAL, width=0.6)
+    a2.errorbar(b.period, b.autocorr, yerr=[b.autocorr - b.lo90, b.hi90 - b.autocorr], fmt="none", color=TEXT, capsize=3)
+    a2.axhline(0, color=TEXT2, linewidth=0.9)
+    a2.set_ylabel("lag 1 autocorrelation")
+    a2.set_title("The bounce fades over time", loc="left")
+    plt.tight_layout()
+    _source(fig, "CRSP daily data, PCA residuals with k = 18, aggregate results only; 90% intervals from months drawn "
+                 "with replacement (results/narrative/q6_autocorrelation.csv). The null sets every autocorrelation to 0.")
     _out(fig, save)
 
 
@@ -493,8 +520,8 @@ def plan(save=None):
     ax.text(xs[3], 0.62, "choice 2: fit a trend\nor not?", ha="center", va="center", fontsize=10.5, color=TEXT, style="italic")
     ax.text(xs[5], 0.75, "the goal of\nthe proposal", ha="center", va="center", fontsize=10.5, color=FOURTH)
     fig.suptitle("The plan was a chain, and its first links are choices with no ground truth", x=0.01, ha="left", fontsize=11)
-    _source(fig, "the construction of Avellaneda and Lee (2010), plus the ML layer of my proposal; k from "
-                 "results/narrative/k_rules_summary.csv (CRSP, median over days).")
+    _source(fig, "the construction of Avellaneda and Lee (2010), plus the ML layer of my proposal; k from the CRSP spectrum, median over days "
+                 "(results/narrative/k_rules_summary.csv).")
     _out(fig, save)
 
 

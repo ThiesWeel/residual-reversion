@@ -94,7 +94,7 @@ def num(nb, key):
 EVIDENCE = [
     ("E3", "rank_median", "disagree on which stocks revert fastest (rank correlation {})"),
     ("E0", "pw_c_80", "have an OU share (the part of the residual that reverts) of {}"),
-    ("E0", "pw_p_80", "or {} after our PCA step"),
+    ("E0", "pw_p_80", "or {} after my PCA step"),
 ]
 
 
