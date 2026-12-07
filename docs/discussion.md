@@ -71,6 +71,12 @@ Breaking an assumption does not mean the method fails. Empirical finance often r
 * **Nineteen draws are few.** With 19 draws the test works at the 5% level, but it cannot show anything stronger than $p = 0.05$, and the null's spread, and so every $z$, rests on 19 values. For the networks, each draw also mixes the randomness of the null with the randomness of training. A final analysis would use 999 draws and train several times per draw.
 * **The paired test needs its own calibration.** It gives about 0 on one synthetic market without reversion (point 4 of the competing explanations below). Its second difference would need its own null distribution, checked on several synthetic markets, before it carries more weight.
 
+## Why fitting a trend does not fix it
+
+The PCA's slow drift is a trend, so an obvious fix is to fit one. It brings its own problems. Over a short window a fitted line and a pull back explain the same wiggles, so $\hat\phi$ comes out too low and OU bets on more reversion than there is (Kendall 1954; Dickey and Fuller 1979; [Methods](notebooks/01_methods.ipynb), section 1). Carrying the line forward turns part of the forecast into momentum. The null check in Methods already removes a line from every window, and the negative $z$ remains, growing with the fit window.
+
+On real data OU's skill drops from −0.13 without a trend to −0.25 with a line removed and −0.40 with the line carried forward, and in none of the three is it above the null ($z$ of −4.1, −2.2 and −1.6 with 60 day fits). With 252 day fits and 21 day forecasts $z$ falls to −8.4 and −9.1, the same pattern as in the synthetic markets ([Methods](notebooks/01_methods.ipynb), section 3, with the table). A more flexible trend would absorb more of the drift, but also more of any real reversion, since both live in the same slow moves. So the fix has to come from the null, not from the fit. Flipping the returns and rerunning the PCA puts the drift in the null too.
+
 ## Competing explanations
 
 |     | Observation                                                   | Explanations we cannot yet separate                                                 | Test that would separate them                                                                       |
