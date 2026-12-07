@@ -51,12 +51,7 @@ We do not read any of the positive results as confirmation of reversion until ro
 
 ### What exactly is flipped
 
-The flip happens after the residualization and before everything else.
-
-1. **The PCA runs on the real returns.** The factors and each day's residual move are estimated as usual. We never flip returns and re-estimate the PCA.
-2. **Every residual move is flipped.** Each daily residual move of each stock, over the whole history, gets an independent random sign. That includes the fit days and the scored days.
-3. **Everything after it is rebuilt from the flipped moves.** Spreads, windows, filters and screens, OU's fit on the 116 fit days, the scoring on the next 10 days, and the networks' training and scoring.
-4. **The judges' signals are mixed.** The spread and OU's own fit come from the flipped series. The signals from outside the model and from the residualization describe the market and the PCA, so they come from the real data on both sides.
+The flip happens after the residualization and before everything else. The PCA runs once on the real returns. Then every daily residual move of every stock, over the whole history, gets an independent random sign, fit days and scored days alike, and everything after it is rebuilt from the flipped moves, from the spreads, windows and screens to OU's fit and the networks' training and scoring. Only the judges' signals from outside the model and from the residualization come from the real data on both sides, because they describe the market and the PCA, not the spread.
 
 So the null asks whether the direction of the residual moves matters for OU, given the residuals as the PCA built them. It does not ask what would happen if the returns themselves had no direction, which would need flipped returns and a new PCA.
 
