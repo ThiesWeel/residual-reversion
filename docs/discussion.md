@@ -67,7 +67,7 @@ for every way $D$ of flipping the signs. This is called joint conditional sign s
 
 Breaking an assumption does not mean the method fails. Empirical finance often relies on methods whose assumptions hold only roughly, such as treating errors as zero-mean white noise when they are not. But how much these departures matter has to be measured before the test can be relied on, and we have not measured it. The negative $z$ limitation discussed below could very well be a manifestation of this.
 
-**Limits we know of.**
+### Limits we know of.
 
 * **The negative $z$.** To check the test, we ran it on synthetic markets with no reversion planted, 10 markets in all ([Methods](notebooks/01_methods.ipynb), section 3). In each we compare OU's forecast skill on the residuals with its skill on 19 flipped copies, as $z$, the distance in units of the null's spread. With nothing planted, $z$ should average about 0. On the true residual, taken straight from the simulation, it does (+0.32, within noise for 10 markets). On the residual after our PCA it averages −1.04, about three standard errors below 0, and the test never raises a false alarm. The effect grows with the fit window. With 10 day forecasts the mean $z$ after the PCA is −1.18 with 60 day fits, −3.39 with 116 day fits and −4.57 with 160 day fits, lower than on the true residual in all 10 markets at every length, while the true residual stays about 0. A longer window holds more of the slow drift the PCA adds. Real data lean the same way. With 60 day fits, OU's forecast skill on the real residuals is below every draw of the null under PCA with $k = 18$ ([Methods](notebooks/01_methods.ipynb), section 4), so part of that gap may be the PCA rather than the market. The only difference between the two is the PCA, so the PCA puts a pattern into the signs of the residual moves that the flip removes. In these markets that pattern makes OU look worse, more like slow drift than reversion, so after the PCA the test leans against finding reversion. We do not know why, and an average $z$ does not tell us how often the test rejects. The check is to run the flip before and after the PCA on the same synthetic markets, on more than 10 of them, measure how the signs line up across stocks and days, and count rejections at several significance levels.
 * **Nineteen draws are few.** With 19 draws the test works at the 5% level, but it cannot show anything stronger than $p = 0.05$, and the null's spread, and so every $z$, rests on 19 values. For the networks, each draw also mixes the randomness of the null with the randomness of training. A final analysis would use 999 draws and train several times per draw.
@@ -138,7 +138,7 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 
 ## What we would test next
 
-The most important next step is a residualization we can trust, then a better-controlled null, not a better network. We have not run these steps. They are the research plan this project leads to.
+As discussed in the limits we know of, it is clear that the residualization method is playing a very fundamental function. It directly leads to noise, drift and other factor which makes the whole idea of fitting ML models treicky as we can not say something wiht vertainyty about he signal to noise ratio.  most important next step is a residualization we can trust, then a better-controlled nullfre
 
 **Choosing the residualization.**
 
