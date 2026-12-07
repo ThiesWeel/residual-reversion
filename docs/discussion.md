@@ -60,6 +60,10 @@ The flip happens after the residualization and before everything else.
 
 So the null asks whether the direction of the residual moves matters for OU, given the residuals as the PCA built them. It does not ask what would happen if the returns themselves had no direction, which would need flipped returns and a new PCA.
 
+This has a consequence. The flipped series is a set of residuals that no PCA would have produced from any returns, and the residualization is not neutral. The PCA is re-estimated every day on a moving window, so a little factor return leaks into a residual and is taken out again a few days later, which can make the residual move out and back. That is reversion created by the estimation, not by the stock. Our null removes it along with any reversion in the market, so real minus null counts it as reversion. We do not know how large this part is. The regime history notebook shows how much the PCA's memory moves a fit, and the unexplained mean $z$ of −1.04 below is a further hint that the PCA affects the signs.
+
+A cleaner null would flip the returns and rerun the whole residualization, so that the PCA's artifacts appear in the null too. A sign per stock and day on the returns would destroy the factors themselves, because stocks would no longer move together, so the flip would have to be shared by all stocks on a day. It is expensive, since the PCA is re-estimated every day for every draw, and we have not run it.
+
 ### What the flip keeps and what it removes
 
 | Property of the residuals | Our null (a sign per stock and day) | A date-shared flip (one sign per day) |
@@ -130,14 +134,15 @@ The most important next experiment is a better-controlled null, not a better net
 1. **Check joint sign symmetry and explain the negative $z$.** Run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count rejections at several nominal levels. Everything else rests on whether the flip is valid for our residuals.
 2. **A date-shared flip**, and a flip shared within industry clusters, on all three questions (OU's forecast skill, the closure ranking and the judges). It is cheap and reuses the whole pipeline. The outcome reads as follows.
 
-    | Outcome | Reading |
-    |---|---|
-    | Both nulls give similar results | same-day sign alignment across stocks does not drive the result |
-    | The per-stock flip gives the larger effect | removing common directional structure matters |
-    | The date-shared flip gives the larger effect | the same-day sign pattern interacts with the temporal structure, which needs its own investigation |
+| Outcome | Reading |
+|---|---|
+| Both nulls give similar results | same-day sign alignment across stocks does not drive the result |
+| The per-stock flip gives the larger effect | removing common directional structure matters |
+| The date-shared flip gives the larger effect | the same-day sign pattern interacts with the temporal structure, which needs its own investigation |
 
-3. **A null that keeps the asymmetry between up and down moves**, by drawing each sign from a probability that depends on the size of the move and of the next move, never on earlier signs (point 1 above). A null that conditions on earlier signs would bring reversion back, so what it conditions on must be chosen with care. The closure ranking and the paired test of the judges are rerun under it.
-4. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
-5. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
+3. **A date-shared flip of the returns, with the PCA rerun** on every draw. Its null contains the PCA's own artifacts, so real minus null no longer counts reversion created by the estimation. It is the most expensive of these steps.
+4. **A null that keeps the asymmetry between up and down moves**, by drawing each sign from a probability that depends on the size of the move and of the next move, never on earlier signs (point 1 above). A null that conditions on earlier signs would bring reversion back, so what it conditions on must be chosen with care. The closure ranking and the paired test of the judges are rerun under it.
+5. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
+6. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
 
-The first three decide what the closure result is. Only then is it worth asking whether it pays.
+The first four decide what the closure result is. Only then is it worth asking whether it pays.
