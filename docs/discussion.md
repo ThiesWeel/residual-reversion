@@ -41,7 +41,7 @@ A cleaner null would flip the returns and rerun the whole residualization, so th
 | Leverage effect (down moves followed by larger moves)       | removed                             | removed                               |
 | Same-day sign alignment across stocks (common daily moves) | removed | kept |
 
-The last row is the only difference between the two nulls, and what the date-shared flip would test. It is also how the networks of point 3 of the competing explanations below can learn which days close more for all stocks. So real minus null measures all directional structure beyond the sizes of the moves at once, and is evidence for four claims to very different degrees.
+The last row is the only difference between the two nulls, and what the date-shared flip would test. It is related to point 3 of the competing explanations below, where the networks learn in which market states gaps close more for all stocks on a day. So real minus null measures all directional structure beyond the sizes of the moves at once, and is evidence for four claims to very different degrees.
 
 1. **Directional structure.** Shown, and small.
 2. **Mean reversion.** Consistent with the results, but not identified (see the competing explanations below).
