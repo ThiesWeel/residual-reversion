@@ -95,7 +95,7 @@ We do not claim that this reversion can be traded after costs, nor that short bu
 
 ## 8. Discussion
 
-The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size, so the most likely reading is a weak signal, not a blind test. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since momentum, skew and the leverage effect also live in the signs. The two next tests, in order, are a null that keeps skew and the leverage effect, and the judge as a risk filter in a simple trade after costs.
+The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size, so the most likely reading is a weak signal, not a blind test. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The next tests, in order, are a date-shared flip, an explanation of why the real residuals score below the null when nothing is planted, and a null that keeps the conditional asymmetry of the signs.
 
 ## Where to look
 
