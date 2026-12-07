@@ -8,17 +8,19 @@ Three results, with three levels of confidence.
 * **Networks add nothing beyond the null.** A CNN and a TCN rank closure better than OU, but by as much or more on the null, where reversion is removed. What they learn is how big OU's bet is and in which market states gaps close more overall, not reversion.
 * **A judge of OU's error learns a little from real data.** A network trained on real data ranks how wrong OU will be slightly better than the same network trained on the null, when both are scored on the same real windows. The gain, +0.004 to +0.006 on a rank correlation of about 0.25, held on unseen stocks and in two unseen periods. It is too small to pick better windows.
 
+Three weaknesses run through all of this, and [Three weaknesses](#three-weaknesses) returns to them. The positive results are small, and the paired test was found after a search. The null is not fully justified for our residuals. And the synthetic markets that measure what the tests can see are cleaner than real markets.
+
 ### Weak signal, or a test that cannot see it?
 
 These are different conclusions, and the experiments separate them only in part.
 
 * **The tests could see an effect of moderate size, in our synthetic markets.** Planted steady reversion is found 80% of the time from an OU share of about 0.5 after PCA. On a synthetic market where OU's accuracy switches with market volatility, every judge passes, on fewer windows than the real development data. So, at least in our synthetic markets, the tests can see steady reversion and switches as clear as in the control, and finding nothing on real data is evidence that effects of that kind are absent. Real markets are noisier and less regular than our synthetic ones, so this holds only as far as the synthetic markets resemble them.
-* **Sample size is not what limits us.** On 2019 to 2025, with 61,440 windows, the paired test $d = \rho(R, a) - \rho(N, a)$ is measured to within about $\pm 0.0015$. Here $a = |y - \hat c|$ is OU's error on a window, $\rho$ the rank correlation, and $R$ and $N$ the judges trained on real data and on the null, both scored on the same real windows. An effect large enough to matter for trading would stand out clearly.
+* **The estimate is precise, but it was chosen after a search.** On 2019 to 2025, with 61,440 windows, the paired test $d = \rho(R, a) - \rho(N, a)$ is $+0.0045$. Here $a = |y - \hat c|$ is OU's error on a window, $\rho$ the rank correlation, and $R$ and $N$ the judges trained on real data and on the null, both scored on the same real windows. Its 90% interval is $+0.0032$ to $+0.0058$ when whole stocks are resampled, which allows for the overlap of a stock's windows, and $+0.0025$ to $+0.0066$ when 12 month blocks are resampled, which allows for stocks sharing dates. So sample size is not what limits this test. But the paired test was try 12 of 14 in a logged search, so the interval holds for the test we chose, not for the search as a whole.
 * **What the tests cannot rule out.** In the same synthetic markets, the tests miss reversion below an OU share of about 0.5 and reversion that switches on only in stressed periods (never found after PCA, even when planted), so such reversion could exist in real data unseen. The stress case is lost in the residualization itself. On the true residual it is found from an OU share of about 0.8, after the PCA never. That fits the regime history notebook, where what the PCA removes depends on the market's recent path, and a stressed period is exactly when that path changes most. Beyond that, the judges never saw information such as the stock's factor loadings, order flow or news.
 * **The power numbers hold for 60 day fits.** The forecast skill test on real data also fits OU on 60 days, so the numbers match it. But after the PCA the test leans further against reversion as the fit window grows. In our markets with no reversion the PCA lowers $z$ by about 1.6 with 60 day fits, 3.6 with 116 day fits and 4.8 with 160 day fits. Notebook 2 fits OU on 116 days. We ran this check only for OU's forecast skill, so we do not know whether the same pull makes the closure ranking and the judges blinder too.
 * **The target is noisy by construction.** OU's error on a window is dominated by the noise of the next 10 days, so even a perfect judge of the expected error would rank it only partly.
 
-Our reading is a weak signal, with the residualization's dependence on the market's path adding noise that no judge on the window can remove.
+The evidence is consistent with a weak signal. In our synthetic markets the tests rule out steady reversion of moderate strength, but not weaker reversion or reversion that depends on the market's regime, and after the PCA the forecast skill test leans against reversion. The residualization's dependence on the market's path is a plausible source of extra noise that no judge on the window can remove. Our reading is a weak signal, but that is our interpretation, not something the tests establish.
 
 ## What the null can and cannot show
 
@@ -51,7 +53,7 @@ The last row is the only difference between the two nulls, and what the date-sha
 
 ### Theoretical background, and its limits
 
-**Why this paper.** Our null gives every move a random sign of +1 or −1. In statistics, that is the idea behind the wild bootstrap with random signs (Davidson and Flachaire 2008), and comparing the real statistic with simulated draws is a Monte Carlo test (Barnard 1963; Dufour 2006). When we built the test, this was the closest existing framework for a null that keeps the size of every move and removes its direction, so we used it.
+**Why this paper.** Our null gives every move a random sign of +1 or −1, the same sign weights (Rademacher weights) that appear in the wild bootstrap (Davidson and Flachaire 2008). This is a methodological analogy, not a guarantee that our test is valid. Comparing the real statistic with simulated draws is a Monte Carlo test (Barnard 1963; Dufour 2006). When we built the test, this was the closest existing framework for a null that keeps the size of every move and removes its direction, so we used it.
 
 **What the paper assumes.** The paper proves its result for a regression, with errors that are independent of each other and symmetric around zero. Under those conditions, flipping signs at random gives a valid test.
 
@@ -73,9 +75,9 @@ Breaking an assumption does not mean the method fails. Empirical finance often r
 
 ## Why fitting a trend does not fix it
 
-The PCA's slow drift is a trend, so an obvious fix is to fit one. It brings its own problems. Over a short window a fitted line and a pull back explain the same wiggles, so $\hat\phi$ comes out too low and OU bets on more reversion than there is (Kendall 1954; Dickey and Fuller 1979; [Methods](notebooks/01_methods.ipynb), section 1). Carrying the line forward turns part of the forecast into momentum. The null check in Methods already removes a line from every window, and the negative $z$ remains, growing with the fit window.
+The PCA's slow drift looks like a trend, so an obvious fix is to fit one. But the drift wanders like a random walk of its own rather than following a line ([Methods](notebooks/01_methods.ipynb), section 3), so a line takes out only part of it, and the line brings its own problems. Over a short window a fitted line and a pull back explain the same wiggles, so $\hat\phi$ comes out too low and OU bets on more reversion than there is (Kendall 1954; Dickey and Fuller 1979; [Methods](notebooks/01_methods.ipynb), section 1). Carrying the line forward turns part of the forecast into momentum. The null check in Methods already removes a line from every window, and the negative $z$ remains, growing with the fit window.
 
-On real data OU's skill drops from −0.13 without a trend to −0.25 with a line removed and −0.40 with the line carried forward, and in none of the three is it above the null ($z$ of −4.1, −2.2 and −1.6 with 60 day fits). With 252 day fits and 21 day forecasts $z$ falls to −8.4 and −9.1, the same pattern as in the synthetic markets ([Methods](notebooks/01_methods.ipynb), section 3, with the table). A more flexible trend would absorb more of the drift, but also more of any real reversion, since both live in the same slow moves. So the fix has to come from the null, not from the fit. Flipping the returns and rerunning the PCA puts the drift in the null too.
+On real data OU's skill drops from −0.13 without a trend to −0.25 with a line removed and −0.40 with the line carried forward, and in none of the three is it above the null ($z$ of −4.1, −2.2 and −1.6 with 60 day fits). With 252 day fits and 21 day forecasts $z$ falls to −8.4 and −9.1, the same pattern as in the synthetic markets ([Methods](notebooks/01_methods.ipynb), section 3, with the table). A more flexible trend would absorb more of the drift, but also more of any real reversion, since both live in the same slow moves. So for this PCA artifact the fix has to come from the null, not from the fit. Flipping the returns and rerunning the PCA puts the drift in the null too.
 
 ## Competing explanations
 
@@ -152,4 +154,8 @@ The most important next experiment is a better-controlled null, not a better net
 5. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
 6. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
 
-The first four decide what the closure result is. Only then is it worth asking whether it pays.
+The first four clarify what the closure result represents. Only then is it worth asking whether it pays.
+
+## What remains open
+
+Even if the closure result and the judge's signal survive every null above, that shows only that the signs of residual moves depend on each other over time. Such dependence can be reversion or momentum, and the nulls alone cannot tell which. We do not read any positive result here as reversion until that is settled.
