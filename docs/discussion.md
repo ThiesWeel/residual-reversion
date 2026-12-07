@@ -24,7 +24,7 @@ Our reading is a weak signal, with the residualization's dependence on the marke
 |     | Observation                                                   | Explanations we cannot yet separate                                                 | Test that would separate them                                                                       |
 | --- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | 1   | OU's closure prediction beats the null                        | reversion, asymmetry between up and down moves, or common daily moves across stocks | a flip that keeps common daily moves, and a null that keeps the asymmetry between up and down moves |
-| 2   | The gap is larger on the test period than on development data | the years from 2019, or the test stocks                                             | the development stocks scored in the test years                                                     |
+| 2 | The gap is larger on the test period than on development data | the years from 2019 (for example COVID), or the test stocks | the development stocks scored in the test years, and the gap by year |
 | 3   | Networks beat OU, equally on the null                         | they learn the size of OU's bet and the market's state                              | settled                                                                                             |
 | 4 | The paired test finds a small signal | reversion, asymmetry between up and down moves, common daily moves, or momentum | the paired test with the two nulls of row 1 |
 | 5   | OU's fit depends on the market's path                         | the PCA's memory, or estimation noise                                               | settled                                                                                             |
@@ -45,7 +45,7 @@ Our reading is a weak signal, with the residualization's dependence on the marke
     * **What would remain.** If the edge survives both nulls, it comes from dependence between signs over time. That is reversion or momentum, and none of these tests can tell the two apart.
 5. **Settled.** In the [regime history notebook](notebooks/01b_effect_of_regime_history.ipynb), on synthetic markets whose last 400 days are identical in every history, a stock's fit still differs between histories, and the difference ends exactly when the earlier blocks leave the PCA's 252-day windows. Estimation noise would not end on that day, so it is the PCA's memory.
 
-We do not read any of the positive results as confirmation of reversion until the first row is settled.
+We do not read any of the positive results as confirmation of reversion until rows 1 and 4 are settled, and for the judge even then only as dependence between signs over time, reversion or momentum.
 
 ## What the null can and cannot show
 
@@ -75,7 +75,7 @@ So real minus null measures **all directional structure** beyond the sizes of th
 Real minus null is therefore evidence for four claims to very different degrees.
 
 1. **Directional structure.** Shown, and small.
-2. **Mean reversion.** Consistent with the results, but not identified. The null cannot tell it apart from the other parts of directional structure.
+2. **Mean reversion.** Consistent with the results, but not identified. The null cannot tell it apart from the other parts of directional structure, and reversion and momentum partly cancel, so if momentum is present the measured effect understates the reversion.
 3. **Nonlinear predictability.** No evidence. The networks add nothing beyond what they also find on the null.
 4. **Economically exploitable predictability.** Not tested. No result here includes costs, and the judge does not pick better windows.
 
@@ -92,7 +92,7 @@ Two further limits of the current design.
 * **The negative $z$ is not yet explained.** With no reversion planted, the estimated residual scores below the null on average (mean $z$ of −1.04). This is consistent with a conservative test, but a mean $z$ does not show a conservative rejection rate. The PCA may add departures from sign symmetry, building spreads and windows may add finite-sample effects, or the simulated markets and the null may not match in their joint dependence. The check is to run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count how often the test rejects at several nominal levels.
 * **Nineteen draws are coarse.** With $B = 19$ the test is valid at 5% under exchangeability, but no $p$-value below 0.05 can be told apart, and the null's spread, and so every $z$, is estimated from 19 values. For the networks, each draw also mixes the variation of the null with the variation of training. A final analysis would use 999 draws and repeat training within draws.
 
-The paired test of the judges is a predictive comparison. It asks whether training on real data rather than the null helps rank OU's errors on real data. It is not by itself a randomization test of reversion. It gives about 0 on one synthetic market without reversion, but its second difference would need its own null distribution and calibration on several synthetic markets before it carries more weight. The open question is whether the real-trained judge learns structure related to reversion or other sign asymmetries, so the paired test should be rerun under a null that keeps those asymmetries before it is read as being about reversion.
+The paired test of the judges (point 4 above) gives about 0 on one synthetic market without reversion. Its second difference would still need its own null distribution and calibration on several synthetic markets before it carries more weight.
 
 ## Robustness and generalizability
 
@@ -136,7 +136,7 @@ The most important next experiment is a better-controlled null, not a better net
     | The per-stock flip gives the larger effect | removing common directional structure matters |
     | The date-shared flip gives the larger effect | the same-day sign pattern interacts with the temporal structure, which needs its own investigation |
 
-3. **A null that keeps the conditional asymmetry of the signs**, by modelling the probability of an up move given the previous moves and the volatility state, and removing only the dependence that reversion needs. A null that keeps every conditional dependence also keeps reversion, so what it conditions on must be chosen with care. The paired test of the judges is rerun under it.
+3. **A null that keeps the asymmetry between up and down moves**, by drawing each sign from a probability that depends on the size of the move and of the next move, never on earlier signs (point 1 above). A null that conditions on earlier signs would bring reversion back, so what it conditions on must be chosen with care. The closure ranking and the paired test of the judges are rerun under it.
 4. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
 5. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
 
