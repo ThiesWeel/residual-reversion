@@ -62,7 +62,7 @@ for every way $D$ of flipping the signs. This is called joint conditional sign s
 
 **We have reasons to expect it is broken.** Every property the flip removes in the table above is a way of breaking it: signs that depend on earlier signs (reversion and momentum), asymmetry between up and down moves, the leverage effect, and common daily moves across stocks. Each of these makes some patterns of signs more likely than their flipped versions. 
 
-Breaking an assumption does not mean the method fails. Empirical finance often relies on methods whose assumptions hold only roughly, such as treating errors as zero-mean white noise when they are not. But how much these departures matter has to be measured before the test can be relied on, and we have not measured it. The negative $z$ below limitation discussed below could very well a manifestation of this.
+Breaking an assumption does not mean the method fails. Empirical finance often relies on methods whose assumptions hold only roughly, such as treating errors as zero-mean white noise when they are not. But how much these departures matter has to be measured before the test can be relied on, and we have not measured it. The negative $z$ limitation discussed below could very well be a manifestation of this.
 
 **Limits we know of.**
 
