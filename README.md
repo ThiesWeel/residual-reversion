@@ -134,7 +134,6 @@ We do not claim that this reversion can be traded after costs, nor that short bu
 * [`residual_reversion/factor_residuals.py`](residual_reversion/factor_residuals.py), the rolling PCA residuals for a changing universe.
 * [`narrative/power_check.py`](narrative/power_check.py), the null test and its power on simulated markets with planted reversion.
 * [`tests/`](tests/) and the `test_*.py` files next to the scripts, unit tests, and [`tests/test_readme_public_numbers.py`](tests/test_readme_public_numbers.py), which checks the numbers on this page against their results files.
-* Design notes with their decision rules, written before each run, in [`narrative/cnn_crsp/DESIGN.md`](narrative/cnn_crsp/DESIGN.md), [`narrative/regime_history/DESIGN.md`](narrative/regime_history/DESIGN.md), [`narrative/cnn_assess/DESIGN.md`](narrative/cnn_assess/DESIGN.md) with the search log [`narrative/cnn_assess/SEARCH.md`](narrative/cnn_assess/SEARCH.md), and [`narrative/heterogeneity/DESIGN.md`](narrative/heterogeneity/DESIGN.md).
 * Earlier work, including a regime-switching HMM on pair spreads that added nothing beyond fat tails, is in [`archive/`](archive/).
 
 ## How it was built
