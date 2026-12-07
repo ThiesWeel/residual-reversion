@@ -1,8 +1,8 @@
-"""Figures, tables and quoted numbers for notebooks/02_cnn_tcn.ipynb, one call each.
+"""Figures, tables and quoted numbers for notebooks/02_assessing_ou.ipynb, one call each.
 
 Reads only aggregate results (results/narrative/cnn_crsp/v2/): fold level and test period summaries, no per stock
-rows, no identifiers. The builder (make_cnn_tcn_presentation.py) fills the notebook text from numbers(), and
-tests/test_presentations.py checks that the text matches them.
+rows, no identifiers. The notebook builder that used these (make_cnn_tcn_presentation.py) and its text test are archived in
+archive/notebook_builders/; notebooks/02_assessing_ou.ipynb is now edited by hand.
 """
 import json
 import sys

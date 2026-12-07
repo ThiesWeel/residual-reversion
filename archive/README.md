@@ -37,5 +37,6 @@ The eight step plan: residualization choice, market level reversion and reversal
 | `environment/` | `e8b` and `e8c`, direction and persistence diagnostics |
 | `notebook_builders/` | the one time builders of the first HMM and CNN procedure notebooks |
 
-* `notebooks/03_hmm.ipynb`: the HMM on pair spreads (Yahoo Finance data), archived on 7 December 2026 because it sits outside the PCA residual story. Its builder is `narrative/route/make_hmm_presentation.py`.
+* `notebooks/03_hmm.ipynb`: the HMM on pair spreads (Yahoo Finance data), archived on 7 December 2026 because it sits outside the PCA residual story. Its builder is `notebook_builders/make_hmm_presentation.py`, checked by `notebook_builders/test_presentations.py`.
 * `notebooks/01_methods_old.ipynb`, `01a_common_factors.ipynb`, `_style_sample.ipynb`, `evidence/` (E0 to E7), `cnn_procedure/` and `hmm_procedure/`: earlier notebooks, archived on 7 December 2026. Methods v2 became `notebooks/01_methods.ipynb`.
+* `notebook_builders/` also holds, since 7 December 2026, the builders that are no longer used: `make_hmm_presentation.py` and its test `test_presentations.py` (the archived HMM notebook), `make_cnn_tcn_presentation.py` (the CNN and TCN notebook, merged by hand into `notebooks/02_assessing_ou.ipynb`), and `make_evidence_notebooks.py` and `make_private_examples.py` (the archived evidence notebooks).
