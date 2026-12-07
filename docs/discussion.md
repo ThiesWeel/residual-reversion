@@ -41,6 +41,17 @@ We do not read any of the positive results as confirmation of reversion until th
 
 ## What the null can and cannot show
 
+### What exactly is flipped
+
+The flip happens after the residualization and before everything else.
+
+1. **The PCA runs on the real returns.** The factors and each day's residual move are estimated as usual. We never flip returns and re-estimate the PCA.
+2. **Every residual move is flipped.** Each daily residual move of each stock, over the whole history, gets an independent random sign. That includes the fit days and the scored days.
+3. **Everything after it is rebuilt from the flipped moves.** Spreads, windows, filters and screens, OU's fit on the 116 fit days, the scoring on the next 10 days, and the networks' training and scoring.
+4. **The judges' signals are mixed.** The spread and OU's own fit come from the flipped series. The signals from outside the model and from the residualization describe the market and the PCA, so they come from the real data on both sides.
+
+So the null asks whether the direction of the residual moves matters for OU, given the residuals as the PCA built them. It does not ask what would happen if the returns themselves had no direction, which would need flipped returns and a new PCA.
+
 ### What the flip keeps and what it removes
 
 | Property of the residuals | Our null (a sign per stock and day) | A date-shared flip (one sign per day) |
@@ -68,9 +79,8 @@ $$P(\mathbf{s} \mid \mathbf{m}) = P(D\,\mathbf{s} \mid \mathbf{m})$$
 
 for every diagonal matrix $D$ of independent $\pm 1$ entries. That is stronger than zero-mean moves, and stronger than each stock being symmetric on its own. Dependence in the data does not by itself break the test. What matters is whether the joint distribution of the signs is unchanged by the flips we sample, and we have not shown that it is.
 
-Three further limits of the current design.
+Two further limits of the current design.
 
-* **The null is conditional on the residualization.** We flip the residual moves after the PCA. We do not re-estimate the PCA on flipped returns. This answers whether the directional structure of the residuals matters, given how they were built.
 * **The negative $z$ is not yet explained.** With no reversion planted, the estimated residual scores below the null on average (mean $z$ of −1.04). This is consistent with a conservative test, but a mean $z$ does not show a conservative rejection rate. The PCA may add departures from sign symmetry, building spreads and windows may add finite-sample effects, or the simulated markets and the null may not match in their joint dependence. The check is to run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count how often the test rejects at several nominal levels.
 * **Nineteen draws are coarse.** With $B = 19$ the test is valid at 5% under exchangeability, but no $p$-value below 0.05 can be told apart, and the null's spread, and so every $z$, is estimated from 19 values. For the networks, each draw also mixes the variation of the null with the variation of training. A final analysis would use 999 draws and repeat training within draws.
 
