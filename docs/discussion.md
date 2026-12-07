@@ -54,17 +54,17 @@ The last row is the only difference between the two nulls, and what the date-sha
 
 **What the paper assumes.** The paper proves its result for a regression, with errors that are independent of each other and symmetric around zero. Under those conditions, flipping signs at random gives a valid test.
 
-**Why our setting is different.** Our moves are residuals of a rolling PCA. They depend on each other across stocks and across days, and the sign of a move can depend on earlier moves. So the paper's proof does not cover our test.
-
-**What our test would need.** The flip is exact only if the real signs look like one more random draw of the flip, given the sizes of the moves. In symbols, with $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes,
+**Why our setting is different.** Our moves are residuals of a rolling PCA. They depend on each other across stocks and across days, so the paper's proof does not cover our test. What the test needs instead is that the real signs look like one more random draw of the flip, given the sizes of the moves. In symbols, with $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes,
 
 $$P(\mathbf{s} \mid \mathbf{m}) = P(D\,\mathbf{s} \mid \mathbf{m})$$
 
-for every way $D$ of flipping the signs. This is called joint conditional sign symmetry. It asks more than moves averaging zero, and more than each stock being symmetric on its own. Dependence in the data is allowed, as long as flipping does not change how likely a pattern of signs is. We have not shown that this holds for our residuals.
+for every way $D$ of flipping the signs. This is called joint conditional sign symmetry.
 
-**Three further limits.**
+**We have reasons to expect it is broken.** Every property the flip removes in the table above is a way of breaking it: signs that depend on earlier signs (reversion and momentum), asymmetry between up and down moves, the leverage effect, and common daily moves across stocks. Each of these makes some patterns of signs more likely than their flipped versions. Breaking an assumption does not mean the method fails. Empirical finance often relies on methods whose assumptions hold only roughly, such as treating errors as zero-mean white noise when they are not. But how much these departures matter has to be measured before the test can be relied on, and we have not measured it. The negative $z$ below is a first sign that they do matter.
 
-* **The negative $z$ is not explained.** In synthetic markets with no reversion, the residual after the PCA scores below the null on average (mean $z$ of −1.04). A mean $z$ alone does not tell us how often the test rejects. The check is to run the flip before and after the PCA on the same synthetic markets, measure how the signs line up across stocks and days, and count rejections at several significance levels.
+**Limits we know of.**
+
+* **The negative $z$.** In synthetic markets with no reversion, the residual after the PCA scores below the null on average (mean $z$ of −1.04). A mean $z$ alone does not tell us how often the test rejects. The check is to run the flip before and after the PCA on the same synthetic markets, measure how the signs line up across stocks and days, and count rejections at several significance levels.
 * **Nineteen draws are few.** With 19 draws the test works at the 5% level, but it cannot show anything stronger than $p = 0.05$, and the null's spread, and so every $z$, rests on 19 values. For the networks, each draw also mixes the randomness of the null with the randomness of training. A final analysis would use 999 draws and train several times per draw.
 * **The paired test needs its own calibration.** It gives about 0 on one synthetic market without reversion (point 4 of the competing explanations below). Its second difference would need its own null distribution, checked on several synthetic markets, before it carries more weight.
 
