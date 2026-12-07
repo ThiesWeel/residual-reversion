@@ -58,15 +58,19 @@ Real minus null is therefore evidence for four claims to very different degrees.
 
 ### How far the theory carries
 
-We framed the test as a Monte Carlo test with random signs, as in the wild bootstrap (Davidson and Flachaire 2008). That paper does not validate our test. Its result concerns regression $t$-statistics with independent errors that are symmetric around zero. Our moves are residuals of a rolling, cross-sectional PCA, they are dependent across stocks and days, and their sign can depend on the previous move. The flip is an exact randomization test only if the signs are exchangeable given the sizes of the moves, and we have not shown that.
+We framed the test as a Monte Carlo test with random signs, as in the wild bootstrap (Davidson and Flachaire 2008). That paper does not validate our test. Its result concerns regression $t$-statistics with independent errors that are symmetric around zero. Our moves are residuals of a rolling, cross-sectional PCA, they are dependent across stocks and days, and their sign can depend on the previous move. The flip is an exact randomization test only under joint conditional sign symmetry. With $\mathbf{s}$ the signs of all moves and $\mathbf{m}$ their sizes, it needs
+
+$$P(\mathbf{s} \mid \mathbf{m}) = P(D\,\mathbf{s} \mid \mathbf{m})$$
+
+for every diagonal matrix $D$ of independent $\pm 1$ entries. That is stronger than zero-mean moves, and stronger than each stock being symmetric on its own. Dependence in the data does not by itself break the test. What matters is whether the joint distribution of the signs is unchanged by the flips we sample, and we have not shown that it is.
 
 Three further limits of the current design.
 
 * **The null is conditional on the residualization.** We flip the residual moves after the PCA. We do not re-estimate the PCA on flipped returns. This answers whether the directional structure of the residuals matters, given how they were built.
-* **The negative $z$ is not yet explained.** With no reversion planted, the estimated residual scores below the null on average (mean $z$ of −1.04). This is consistent with a conservative test, but it does not show that the rejection rate is conservative. The null may remove useful structure beyond reversion, the PCA may add asymmetry, or the null distribution may be miscalibrated. We would check this on simulated markets with known dependence before correcting anything.
+* **The negative $z$ is not yet explained.** With no reversion planted, the estimated residual scores below the null on average (mean $z$ of −1.04). This is consistent with a conservative test, but a mean $z$ does not show a conservative rejection rate. The PCA may add departures from sign symmetry, building spreads and windows may add finite-sample effects, or the simulated markets and the null may not match in their joint dependence. The check is to run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count how often the test rejects at several nominal levels.
 * **Nineteen draws are coarse.** With $B = 19$ the test is valid at 5% under exchangeability, but no $p$-value below 0.05 can be told apart, and the null's spread, and so every $z$, is estimated from 19 values. For the networks, each draw also mixes the variation of the null with the variation of training. A final analysis would use 999 draws and repeat training within draws.
 
-The paired test of the judges is a predictive comparison. It asks whether training on real data rather than the null helps rank OU's errors on real data. It is not by itself a randomization test of reversion. It gives about 0 on one synthetic market without reversion, but its second difference would need its own null distribution and calibration on several synthetic markets before it carries more weight.
+The paired test of the judges is a predictive comparison. It asks whether training on real data rather than the null helps rank OU's errors on real data. It is not by itself a randomization test of reversion. It gives about 0 on one synthetic market without reversion, but its second difference would need its own null distribution and calibration on several synthetic markets before it carries more weight. The open question is whether the real-trained judge learns structure related to reversion or other sign asymmetries, so the paired test should be rerun under a null that keeps those asymmetries before it is read as being about reversion.
 
 ## Robustness and generalizability
 
@@ -99,12 +103,19 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 
 ## What we would test next
 
-In order of information gained per unit of effort.
+The most important next experiment is a better-controlled null, not a better network. In order.
 
-1. **A date-shared flip**, and a flip shared within industry clusters. Both are cheap and reuse the whole pipeline. If the closure result survives a null that keeps same-day sign alignment, that alignment does not explain it.
-2. **Why the real residuals score below the null** when nothing is planted. Simulated markets with known dependence (cross-sectional shocks, skew, leverage) show which of them moves the null, before any correction.
-3. **A null that keeps the conditional asymmetry of the signs**, by modelling the probability of an up move given the previous moves and the volatility state, and removing only the dependence that reversion needs. This is the hardest step, because a null that keeps every conditional dependence also keeps reversion, so what it conditions on must be chosen with care.
-4. **More draws and separated training noise.** 999 draws for the final tests, and repeated training within each draw for the networks.
+1. **Check joint sign symmetry and explain the negative $z$.** Run the flip before and after the PCA on the same simulated markets, measure the sign balance and the sign dependence across stocks and days, and count rejections at several nominal levels. Everything else rests on whether the flip is valid for our residuals.
+2. **A date-shared flip**, and a flip shared within industry clusters, on all three questions (OU's forecast skill, the closure ranking and the judges). It is cheap and reuses the whole pipeline. The outcome reads as follows.
+
+    | Outcome | Reading |
+    |---|---|
+    | Both nulls give similar results | same-day sign alignment across stocks does not drive the result |
+    | The per-stock flip gives the larger effect | removing common directional structure matters |
+    | The date-shared flip gives the larger effect | the same-day sign pattern interacts with the temporal structure, which needs its own investigation |
+
+3. **A null that keeps the conditional asymmetry of the signs**, by modelling the probability of an up move given the previous moves and the volatility state, and removing only the dependence that reversion needs. A null that keeps every conditional dependence also keeps reversion, so what it conditions on must be chosen with care. The paired test of the judges is rerun under it.
+4. **More draws and separated training noise**, once the null is settled. Hundreds to thousands of draws for the null's spread and for comparing nulls, and repeated training within each draw for the networks. More draws do not fix an invalid null.
 5. **The judge as a risk filter in a simple trade**, after costs, real against null. It decides whether the small signal has economic value.
 
-The first three come first because they decide what the closure result is. Only then is it worth asking whether it pays.
+The first three decide what the closure result is. Only then is it worth asking whether it pays.
