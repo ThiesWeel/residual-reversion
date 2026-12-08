@@ -110,6 +110,26 @@ The null's spreads are random walks, yet 6.9% pass instead of 5%, so the test's 
 
 </details>
 
+<details markdown="1">
+<summary>How often the test finds real reversion on short windows</summary>
+
+The test allows for the bias of $\hat\phi$ by moving its bar, and on short windows the bar is so low that slow reversion rarely clears it. We simulated windows of a stationary AR(1) with Gaussian noise, fitted them with the package's own OU fit and tested $T(\hat\phi - 1)$ against a 5% bar taken from random walks of the same length, 100,000 windows per cell (`narrative/df_power.py`, `results/narrative/df_power.csv`). The table shows how often the test rejects a unit root.
+
+| True $\phi$ | Half life | 60 days | 116 days | 160 days |
+|---|---|---|---|---|
+| 0.70 | 1.9 days | 92% | 100% | 100% |
+| 0.80 | 3.1 days | 61% | 99% | 100% |
+| 0.85 | 4.3 days | 40% | 89% | 99% |
+| 0.90 | 6.6 days | 22% | 57% | 83% |
+| 0.95 | 13.5 days | 10% | 21% | 33% |
+| 0.97 | 23 days | 8% | 12% | 16% |
+| 1 (random walk) | none | 5% | 5% | 5% |
+| Bar on $\hat\phi$ | | below 0.78 | below 0.88 | below 0.91 |
+
+On the 60 day windows of our filter, a spread with a one-week half life passes about 1 time in 5. So the windows that pass are mostly those whose $\hat\phi$ came out low, and on short windows that is often noise. The table uses the coefficient form of the test on clean noise. Our filter uses the t-statistic form, whose power is similar but not identical, and fat tails change the numbers somewhat.
+
+</details>
+
 ## The short bounce in real residuals
 
 The clearest sign structure in real residuals is short. A daily move is partly undone over the next one or two days (`results/narrative/q6_autocorrelation.csv`, 90% intervals from months drawn with replacement).
@@ -225,7 +245,7 @@ with $K$ the number of false alarms. With 10 markets the band for $\bar z$ is $\
 
 **Asking whether it pays.**
 
-* **9. The judge as a risk filter** in a simple trade, after costs, real against null. This decides whether the small signal has economic value.
+* **9. The judge as a risk filter** in a simple trade, after costs, real against null, and against the Dickey-Fuller test as a filter on the same windows. The judges' scores and OU's errors are stored per window, so the comparison with the test needs no retraining. This decides whether the small signal has economic value, and whether a network picks better windows than the classical test.
 
 The outcome of step 6 reads as follows.
 
