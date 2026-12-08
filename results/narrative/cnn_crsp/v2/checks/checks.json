@@ -53,7 +53,7 @@
       }
      }
     },
-    "skip day 1, as asked (|Y_M| to days M+2..M+H)": {
+    "skip day 1 (|Y_M| to days M+2..M+H)": {
      "model": {
       "real": {
        "mean": 0.29442035098741937,
@@ -249,7 +249,7 @@
       ]
      }
     },
-    "skip day 1, as asked (|Y_M| to days M+2..M+H)": {
+    "skip day 1 (|Y_M| to days M+2..M+H)": {
      "model": {
       "real": [
        0.2938224547038095,

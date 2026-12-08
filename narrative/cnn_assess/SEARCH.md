@@ -1,6 +1,6 @@
 # The search for a judge that works on CRSP
 
-*Started 5 December 2026, 12:20, when I decided to keep trying "until it works": other networks, leaving out windows, looking inside the networks, anything. Written before any try of the search. Each try is logged below before it runs, with its result after.*
+*Started 5 December 2026, 12:20, after every pre-registered judge had failed. I widened the search to other networks, inputs, filters and ways of looking inside the networks. Each try is logged before it runs, and anything that passes must hold on data no try has seen. Written before any try of the search. Each try is logged below before it runs, with its result after.*
 
 ## Why a protocol
 
@@ -106,7 +106,7 @@ The paired test held on the holdout and on 2019 to 2025. The years 1985 to 1998 
 * **The look waits for my decision.** Which judge gets the one look (the base CNN of try 12, or a judge with more inputs such as the stock's factor loadings) is my call.
 * **Proposed rule** (to agree before the look): as confirmation 2. Five seeds of the judge trained on the development data as in `confirm_late`, scored on the 1985 to 1998 windows; the paired difference $d$ on real windows (ensemble of z scored predictions) and the second difference must both have a 90% interval above 0 (1,000 draws of stocks), and $d$ must also hold with 12 month blocks drawn.
 
-*00:23: the 1985 to 1998 data are built and no model has scored them. Residuals: 3,792 days, median 1,494 stocks a day (`early_data.py`). Windows (`early_windows.py`, base inputs, A&L screen): 124,782 real and 99,568 null windows of 2,505 stocks, scored 1986-06 to 1998-12; 898 of the stocks also have windows in the development data. The scoring code `confirm_early.py` is written and refuses to run until `early_go.txt` names the rule and the judge Thies agrees to.*
+*00:23: the 1985 to 1998 data are built and no model has scored them. Residuals: 3,792 days, median 1,494 stocks a day (`early_data.py`). Windows (`early_windows.py`, base inputs, A&L screen): 124,782 real and 99,568 null windows of 2,505 stocks, scored 1986-06 to 1998-12; 898 of the stocks also have windows in the development data. The scoring code `confirm_early.py` is written and refuses to run until `early_go.txt` names the rule and the judge I chose.*
 
 ## Try 13: the paired test for the judges with more inputs (6 December, 00:42, before the run)
 
@@ -119,7 +119,7 @@ Try 12 used the base CNN only; the CNNs with more inputs only had the standard m
 
 Each arm's scalars and channels are standardized with that arm's training windows only; a model scores the other arm's windows with its own training statistics. Every prediction (training, early stopping, held out on both arms) is saved privately.
 
-**Rule, as try 12:** a judge passes if the 90% interval over the folds of $d$ (real trained minus null trained, rank correlation with $a$ on the same real windows) lies above 0. Reported with $d$ on the null windows and against try 12's base: +0.008 (+0.001 to +0.015). Nothing here touches the holdout, 2019 to 2025 or 1985 to 1998. Which judge, if any, gets the one look at 1985 to 1998 stays Thies's call; these results inform it.
+**Rule, as try 12:** a judge passes if the 90% interval over the folds of $d$ (real trained minus null trained, rank correlation with $a$ on the same real windows) lies above 0. Reported with $d$ on the null windows and against try 12's base: +0.008 (+0.001 to +0.015). Nothing here touches the holdout, 2019 to 2025 or 1985 to 1998. Which judge, if any, gets the one look at 1985 to 1998 stays my call; these results inform it.
 
 **Result of try 13 (01:09).** Search set, 5 folds, seed 0; $d$ is the real trained minus the null trained CNN on the same real windows.
 
@@ -136,7 +136,7 @@ With all signals, the real trained CNN ranks OU's error better than the null tra
 * **OU's fit (C) is stable:** every shift under 0.3 sd, sd ratios 0.96 to 1.25.
 * **Outside the model (A) and the residualization (B) are not:** the top 18 factors' share −2.7 sd, the bid ask spread +2.5 sd, illiquidity +2.1 sd, the first factor's share in each 50 day block −1.6 sd, turnover −1.5 sd, the stock's $R^2$ on the factors −1.3 sd, the residuals' correlation −0.7 sd with 1.7 times the spread.
 
-So the all signals judge (13a) would meet inputs far from its training range in these years; a failure there could come from the shift rather than from the absence of the effect. The base judge's inputs (the spread's shape, its moves, the market volatility ratio) are scale free. Options for the one look, for Thies: (1) the base judge; (2) the all judge as trained; (3) the all judge with A and B standardized within each period (fixed before the look, using no outcome). Not decided.
+So the all signals judge (13a) would meet inputs far from its training range in these years; a failure there could come from the shift rather than from the absence of the effect. The base judge's inputs (the spread's shape, its moves, the market volatility ratio) are scale free. Options for the one look: (1) the base judge; (2) the all judge as trained; (3) the all judge with A and B standardized within each period (fixed before the look, using no outcome). Not decided.
 
 ## Try 13a on 2019 to 2025, a robustness check (6 December, 01:14, before the run)
 

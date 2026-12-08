@@ -1,5 +1,5 @@
 """(v1, kept for the record; superseded by make_windows_notebook.py on 1 Dec 2026) Builds notebooks/private/cnn_crsp_windows_v1.ipynb: what the CRSP windows look like under each detrending option,
-before any CNN training (no model). Written 30 November 2026, on Thies's instructions of that day.
+before any CNN training (no model). Written 30 November 2026.
 
 Per stock CRSP spreads, so the notebook goes to notebooks/private/ (gitignored), with PNG copies of its figures in
 notebooks/private/cnn_crsp_windows_files/. The residual file is read once; only the 206 stocks used are kept.

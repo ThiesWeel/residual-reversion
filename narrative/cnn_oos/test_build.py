@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1])]
@@ -26,6 +27,7 @@ def test_v1_in_window_gain_is_the_poc_label_on_106_days():
     assert np.allclose(b.v1_fit(W)["inwin"], pl.diagnostics(W[:, :b.M])["label"], atol=1e-12)
 
 
+@pytest.mark.skipif(not pl.POC.exists(), reason="PoC folder not on this machine (set RR_POC_DIR)")
 def test_features_match_compute_window_diagnostics():
     W = _windows(2, 10)
     f = b.v1_fit(W)

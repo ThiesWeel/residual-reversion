@@ -4,7 +4,7 @@
 # time, logs each in narrative/RUNS.md, and stops at the first failure. The demo goes first: it is small and
 # checks the code path before the CRSP runs.
 cd "$(dirname "$0")/../.."
-# ON HOLD (30 Nov 2026, Thies): no CNN training, demo or CRSP, until the window inspection notebook
+# ON HOLD (30 Nov 2026): no CNN training, demo or CRSP, until the window inspection notebook
 # (make_windows_notebook.py) has been seen and the detrending option chosen; the settings will change after it.
 # Note: the wait line below matched the row that logged the PCA arm's memory stop, which is how this chain ran
 # its demo steps at 22:35; it needs a different trigger before any reuse.

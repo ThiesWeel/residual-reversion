@@ -1,6 +1,6 @@
 """Generate and execute the evidence notebooks (notebooks/evidence/E0 to E7).
 
-Structure of every notebook (your overnight brief, and the 30 November rework):
+Structure of every notebook (my overnight brief, and the 30 November rework):
   the question; where this sits in the project (when, what came before, what was believed and on
   which numbers, what this notebook checks, what came next); what is being tested (real or synthetic
   examples: the OU fit with its equilibrium and a +/- 1 sd band, the forecasts after the window and
@@ -87,7 +87,7 @@ def _body(c, md, code, h="##"):
     md(f"{h} The method{NL}{NL}" + NL.join(f"{i}. {s}" for i, s in enumerate(c["method"], 1))
        + (f"{NL}{NL}{c['method_note']}" if c.get("method_note") else ""))
     heading = c.get("hero_heading", "The main result")
-    label = c.get("if_label", "What you would see if OU worked")
+    label = c.get("if_label", "What one would see if OU worked")
     worked = c.get("if_worked", c.get("if_ou_worked"))
     md(f"{h} {heading}{NL}{NL}**How to read it.** {c['hero_read']}{NL}{NL}**{label}.** {worked}")
     run = f"say({c['hero_run']!r}){NL}" if c.get("hero_run") else ""

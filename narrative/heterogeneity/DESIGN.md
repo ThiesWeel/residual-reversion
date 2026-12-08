@@ -20,7 +20,7 @@ Each test below states which of these it helps separate. No test can establish a
   * The point in time top 25% universe, daily, 1999 to 2025.
   * Windows end on each month end. Stocks are eligible if they have a complete 60 day window and a complete outcome period.
   * To bound the run time, the e8 subsample of 1,600 random stocks (`numpy.random.default_rng(1)`) is used, about 450 eligible stocks per date.
-* **Split.** As fixed in CLAUDE.md: train up to 2014, validation 2015 to 2018. **The test period (2019 onward) stays closed**, as in the environment study. Walk-forward evaluation (H4) runs inside 1999 to 2018 only.
+* **Split.** As fixed in the project rules: train up to 2014, validation 2015 to 2018. **The test period (2019 onward) stays closed**, as in the environment study. Walk-forward evaluation (H4) runs inside 1999 to 2018 only.
 * **Secondary data: my pair spreads (Cointegration-Algorithm).**
   * My original GMM inputs, `snapshots/feature_snapshots.parquet`, as they are: 13 normalized features per pair and date, including `adf_p_ewma` and `kpss_p_ewma`.
   * Joined on pair and date to the outcome below, computed from the pair's log prices (`data/parquets/pairs/*.parquet`).

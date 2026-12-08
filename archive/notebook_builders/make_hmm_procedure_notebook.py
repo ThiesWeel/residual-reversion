@@ -18,7 +18,7 @@ CELLS = [
 
 *Created once on 30 November 2026 (`narrative/route/make_hmm_procedure_notebook.py`, which refuses to overwrite it). This notebook is yours to edit.*
 
-**What it is for.** The full rerun (`narrative/route/run_hmm_config.py`) takes every setting from one config file. This notebook shows that config, lets you change settings in one cell, walks through the whole procedure on one pair with your settings, and saves a config for a full rerun, with a reason for every change.
+**What it is for.** The full rerun (`narrative/route/run_hmm_config.py`) takes every setting from one config file. This notebook shows that config, lets you change settings in one cell, walks through the whole procedure on one pair with my settings, and saves a config for a full rerun, with a reason for every change.
 
 **How to use it.** Run the cells in order. Change settings only in the cell marked **EDIT HERE**. The walk through fits one pair; `MAX_FOLDS` limits the number of folds so that it runs in a few minutes. The decision rule of Rerun 3 (R3-9) is locked and cannot be changed here."""),
     ("code", """import sys
@@ -39,8 +39,8 @@ Override any setting in Python, then run this cell: it prints what differs from 
     ("code", """# ── EDIT HERE ─────────────────────────────────────────────────────────────────
 # cfg["states"] = ["ou", "rw", "ou"]                       # e.g. ["ou", "ou"] or ["ou", "rw", "ou", "ou"]
 # cfg["state_errors"] = ["student_t", "student_t", "student_t"]   # one entry per state: gaussian or student_t
-# cfg["restarts"] = 5                                      # EM restarts per fold (your code: 1)
-# cfg["em_max_iter"] = 100                                 # EM iterations (your code: 20)
+# cfg["restarts"] = 5                                      # EM restarts per fold (my code: 1)
+# cfg["em_max_iter"] = 100                                 # EM iterations (my code: 20)
 # cfg["forecast_variance"] = ["corrected", "as_coded"]     # the first one is the main model
 # cfg["step_days"] = 21                                    # test days per fold
 
@@ -94,7 +94,7 @@ Cumulative daily log score difference of the HMM against each single regime base
     ("code", "display(hw.plot_t_comparison(DAILY))"),
     ("md", """## Points for you to check
 
-Fits on a boundary, states that collapse or go unused, unstable or unconverged restarts, and settings that differ from your original `hmm_level.py`."""),
+Fits on a boundary, states that collapse or go unused, unstable or unconverged restarts, and settings that differ from my original `hmm_level.py`."""),
     ("code", "display(hw.checks(cfg, meta, EXTRAS, ST))"),
     ("md", """## Save for a rerun
 

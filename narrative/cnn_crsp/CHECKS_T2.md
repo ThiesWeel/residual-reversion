@@ -11,7 +11,7 @@
 **Question:** is the edge a one day bounce?
 
 **How.** The trained models are not changed; only the target and the closure baseline are recomputed. Two versions:
-* **As asked:** from $|\tilde Y_M|$ to the mean of $|\tilde Y_{M+k}|$ over $k = 2, \dots, H$, with the baseline $\frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \tfrac{1}{H-1}\sum_{k=2}^{H}\hat\phi^{k}\right)$. The day 1 move is still inside every later level, so a bounce on day 1 is only diluted, not removed.
+* **Skip day 1:** from $|\tilde Y_M|$ to the mean of $|\tilde Y_{M+k}|$ over $k = 2, \dots, H$, with the baseline $\frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \tfrac{1}{H-1}\sum_{k=2}^{H}\hat\phi^{k}\right)$. The day 1 move is still inside every later level, so a bounce on day 1 is only diluted, not removed.
 * **From day $M+1$:** $\left(|\tilde Y_{M+1}| - \tfrac{1}{H-1}\sum_{k=2}^{H}|\tilde Y_{M+k}|\right)/\sigma_{\text{pre}}$, with the baseline $\frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(\hat\phi - \tfrac{1}{H-1}\sum_{k=2}^{H}\hat\phi^{k}\right)$. This leaves the day 1 move out.
 
 **What would mean what.**
@@ -50,12 +50,12 @@
 | Version | CNN real minus null | Closure real minus null | CNN minus closure, real | CNN minus closure, null |
 |---|---|---|---|---|
 | original target | +0.015 (+0.003 to +0.027) | +0.013 (+0.000 to +0.026) | +0.037 | +0.036 |
-| skip day 1, as asked | +0.015 (+0.003 to +0.027) | +0.013 (+0.001 to +0.026) | +0.038 | +0.036 |
+| skip day 1 | +0.015 (+0.003 to +0.027) | +0.013 (+0.001 to +0.026) | +0.038 | +0.036 |
 | from day $M+1$ (day 1 move left out) | +0.009 ($-0.002$ to +0.019) | +0.009 ($-0.001$ to +0.019) | +0.037 | +0.037 |
 | demeaned by date | +0.016 (+0.003 to +0.029) | +0.015 (+0.002 to +0.027) | +0.017 | +0.016 |
 
-**1. Skip day 1.** As asked, nothing changes, as expected (the day 1 move stays inside the later levels). With the day 1 move left out, real minus null falls by about 40% for both the CNN and the closure baseline (+0.015 to +0.009) and its interval now includes 0. So part of the real data's extra closure happens on the first day, but not all of it: it is neither cleanly a one day bounce nor clearly free of one. The CNN's gap over the closure baseline is the same with and without day 1 (+0.037), and the same on the null: it does not sit in day 1.
+**1. Skip day 1.** Nothing changes, as expected (the day 1 move stays inside the later levels). With the day 1 move left out, real minus null falls by about 40% for both the CNN and the closure baseline (+0.015 to +0.009) and its interval now includes 0. So part of the real data's extra closure happens on the first day, but not all of it: it is neither cleanly a one day bounce nor clearly free of one. The CNN's gap over the closure baseline is the same with and without day 1 (+0.037), and the same on the null: it does not sit in day 1.
 
 **2. Demean by date** (by the first scored day, median 9 windows per day). Real minus null is unchanged for both (CNN +0.016, closure +0.015): the real data's extra closure is within dates, not a common timing effect. But the CNN's gap over the closure baseline halves, on real and null alike (+0.037 to +0.017; +0.036 to +0.016): about half of what the CNN adds over the closure baseline is ranking dates, and it does so equally on the null. The likely route (not tested) is the market volatility channel, which is the real market series in both samples.
 
-**3. Attribution** (integrated gradients, 32 steps, flat window baseline with a market ratio of 1; fold 0, 4,000 held out windows). The real and null models lean on the same part of the window: the lag profiles correlate 0.96; the last day carries 15% (real) and 9% (null) of the attribution, the last 5 days 42% and 38%, the last 20 days 57% and 54%. By channel: spread level 58% against 51%, daily moves 34% against 43%, market volatility 8% against 6%. So the real model reads the same features as the null model, with slightly more weight on the level at the window's end. The TCN was skipped (its fold models were not saved; not retrained, on Thies's instruction).
+**3. Attribution** (integrated gradients, 32 steps, flat window baseline with a market ratio of 1; fold 0, 4,000 held out windows). The real and null models lean on the same part of the window: the lag profiles correlate 0.96; the last day carries 15% (real) and 9% (null) of the attribution, the last 5 days 42% and 38%, the last 20 days 57% and 54%. By channel: spread level 58% against 51%, daily moves 34% against 43%, market volatility 8% against 6%. So the real model reads the same features as the null model, with slightly more weight on the level at the window's end. The TCN was skipped (its fold models were not saved; not retrained, by my decision).

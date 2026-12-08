@@ -138,7 +138,7 @@ The sentence stays only if recent volatility goes with $a$ in both arms (90% int
 
 ### Part 4: the stock's place in the factor structure (added 5 December 2026, 07:50, before any computation with it)
 
-*Why, from R2 (`narrative/regime_history/REPORT.md`, synthetic): how a regime history moves a stock's OU fit depends on the stock's place in the factor structure. The residualization signals alone predict almost none of the move (R2 0.01; 0.05 with the stock level ones raw, as these networks get them). With the stock's market loading and industry they reach 0.24 to 0.26, of a ceiling of 0.46. On CRSP the networks never got that place. Thies, 5 December: "you get permission to do calculations of whatever you want, if you think it's aligned with my plan".*
+*Why, from R2 (`narrative/regime_history/REPORT.md`, synthetic): how a regime history moves a stock's OU fit depends on the stock's place in the factor structure. The residualization signals alone predict almost none of the move (R2 0.01; 0.05 with the stock level ones raw, as these networks get them). With the stock's market loading and industry they reach 0.24 to 0.26, of a ceiling of 0.46. On CRSP the networks never got that place.*
 
 A new group **E** of 13 scalars at the last fit day, from real data in both arms (like A and B):
 
@@ -175,7 +175,7 @@ R3's all rows are reused. Reported, not tested: the test period for all+E. Order
 
 **Rule:** the measure can show a working judge if, on part 5's positive control, the CNN's real minus null selection gain has a 90% interval above 0. Same trained models as part 5 (retrained with the same seeds, with the predictions kept). No CRSP run with this measure until I decide.
 
-**Result (08:41): the measure does not show a working judge either** (`poscontrol.json`, `selection_gain`): CNN real minus null −0.093 (−0.158 to −0.032). A check after the result, no training: the judge's predictions go with OU's predicted closure (0.55 to 0.71 on the test windows), and its best rated half has smaller predicted closures (mean 0.49 to 0.57 against 0.80 to 0.83). A judge of $a$ learns to avoid OU's big bets. The target, not only the measure, needs a new design; that is Thies's call.
+**Result (08:41): the measure does not show a working judge either** (`poscontrol.json`, `selection_gain`): CNN real minus null −0.093 (−0.158 to −0.032). A check after the result, no training: the judge's predictions go with OU's predicted closure (0.55 to 0.71 on the test windows), and its best rated half has smaller predicted closures (mean 0.49 to 0.57 against 0.80 to 0.83). A judge of $a$ learns to avoid OU's big bets. The target, not only the measure, needs a new design; that is my call.
 
 ### Part 5c: targets without the bet size, on the positive control only (added 5 December 2026, 08:45, before computing them)
 

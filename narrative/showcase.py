@@ -468,7 +468,7 @@ def bounce(save=None):
     a2.errorbar(b.period, b.autocorr, yerr=[b.autocorr - b.lo90, b.hi90 - b.autocorr], fmt="none", color=TEXT, capsize=3)
     a2.axhline(0, color=TEXT2, linewidth=0.9)
     a2.set_ylabel("lag 1 autocorrelation")
-    a2.set_title("The bounce fades over time", loc="left")
+    a2.set_title("A step down after 1999 to 2006, flat since", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, PCA residuals with k = 18, aggregate results only; 90% intervals from months drawn "
                  "with replacement (results/narrative/q6_autocorrelation.csv). The null sets every autocorrelation to 0.")

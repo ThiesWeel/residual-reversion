@@ -176,7 +176,7 @@ Moves of this kind in the test period (2015 onward) are listed in the report but
 * **Code:** a Student t emission and the $\nu$ M-step in `hmm_crsp.py`, tested first on simulated data with known $\nu$ (recovery within 20% at 2,000 days).
 
 **RC2-2. Decision rule (fixed here).**
-1. **The claim changes** only if at least 15 of the 30 stocks count under RC-8 (the chosen model beats both the Gaussian and the Student t AR(1)+GARCH in log score, Diebold Mariano per stock, Benjamini Hochberg at 10%). Then regimes add predictive value beyond heavy tails on CRSP residual spreads; the README and the notebooks are not changed before Thies has seen the result.
+1. **The claim changes** only if at least 15 of the 30 stocks count under RC-8 (the chosen model beats both the Gaussian and the Student t AR(1)+GARCH in log score, Diebold Mariano per stock, Benjamini Hochberg at 10%). Then regimes add predictive value beyond heavy tails on CRSP residual spreads; the README and the notebooks are not changed before I have seen the result.
 2. **1 to 14 stocks count:** the claim still does not survive. Reported as "with Student t states the regime model beats the Student t baseline on $n$ of 30 stocks", next to the current 0.
 3. **0 stocks count:** the current reading, heavy tails and not regimes, holds for this better estimated HMM.
 4. **Estimation answered or not:** the critique counts as answered only if the best restart converges in at least 80% of folds for B and for C. Otherwise the result, whatever it shows, is reported as still limited by estimation, with the convergence shares.

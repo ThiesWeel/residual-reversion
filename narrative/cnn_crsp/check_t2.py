@@ -146,7 +146,7 @@ def checks_12(rows):
         arch, variant = row.split(":")
         P = {s: pd.read_parquet(PRIV / f"pred_{arch}_{variant}_{s}.parquet") for s in ("real", "sign_flip")}
         r = {}
-        for label, tcol, ccol in (("original", "y", "closure"), ("skip day 1, as asked (|Y_M| to days M+2..M+H)", "y_skip1", "closure_skip1"),
+        for label, tcol, ccol in (("original", "y", "closure"), ("skip day 1 (|Y_M| to days M+2..M+H)", "y_skip1", "closure_skip1"),
                                   ("from day M+1 (day 1 move left out)", "y_from1", "closure_from1")):
             r[label] = {"model": per_fold(P, "pred", tcol), "closure": per_fold(P, ccol, tcol)}
         dm = {}

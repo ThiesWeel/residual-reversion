@@ -39,7 +39,7 @@ display(cnn_cfg.table(cfg, meta, REF))"""),
 # cfg["huber_delta"] = 0.1                               # a wider Huber loss
 # cfg["torch_seed"] = 1                                  # another training seed
 
-SERIES = 0           # which portfolio the walk through shows (index in your portfolio files)
+SERIES = 0           # which portfolio the walk through shows (index in my portfolio files)
 WINDOW = 600         # which window of it (window number; the start is WINDOW * window_step days in)
 QUICK = True         # run the quick retrain (section e)
 QUICK_FRAC, QUICK_EPOCHS = 0.05, 3
@@ -49,7 +49,7 @@ changes = cnn_cfg.diff(cfg, REF)
 print("settings that differ from run 1:" if changes else "no setting differs from run 1")
 for k, old, new in changes:
     print(f"  {k}: {old}  ->  {new}")"""),
-    ("md", "## (b) The decisions\n\nEvery decision, what was done, where in the code, what your PoC did, who decided, and the alternative not taken."),
+    ("md", "## (b) The decisions\n\nEvery decision, what was done, where in the code, what my PoC did, who decided, and the alternative not taken."),
     ("code", "display(cw.decision_table())"),
     ("md", "## (c) Step by step\n\n### One portfolio's log index, and how windows are cut from it"),
     ("code", """TK, X = cw.one_series(SERIES)
@@ -114,7 +114,7 @@ pts = []
 for k, v in cfg.items():
     o = meta[k]["original"]
     if o and not o.startswith("the same") and not o.startswith("none") and not k.startswith("rule_"):
-        pts.append(("differs from your PoC", k, f"{v}  (your PoC: {o})"))
+        pts.append(("differs from my PoC", k, f"{v}  (my PoC: {o})"))
 for n in ("v1_real", "v1_null", "v2_real", "v2_null", "v3_real", "v3_null"):
     j = json.loads((cw.RES / f"train_{n}.json").read_text())
     pts.append(("target clipping", n, f"clipped to [{j['clip'][0]:.3f}, {j['clip'][1]:.3f}] (2% of training targets by construction)"))
@@ -122,9 +122,9 @@ for n in ("v1_real", "v1_null", "v2_real", "v2_null", "v3_real", "v3_null"):
         pts.append(("size of V2", n, f"{j['train']:,} training, {j['val']:,} validation, {j['test']:,} test windows"))
 for what, why in (("one training seed per run", "no spread over seeds; the real minus null gap could be compared with it"),
                   ("overlapping windows", "windows start every 5 days, so neighbouring test windows share 121 of 126 days; the month bootstrap keeps months together, not tickers"),
-                  ("V2 thresholds", "20% cap, twice the long-run drift, 53 day halves, a factor of 3: chosen in your instructions, not tuned; the filter passes matched random walks about as often as real windows"),
+                  ("V2 thresholds", "20% cap, twice the long-run drift, 53 day halves, a factor of 3: chosen in my instructions, not tuned; the filter passes matched random walks about as often as real windows"),
                   ("V3 history", "756 days (3 years) before the window; windows without it are dropped"),
-                  ("Baseline 2 model", "linear regression for the rank correlation, your balanced logistic regression for the AUC"),
+                  ("Baseline 2 model", "linear regression for the rank correlation, my balanced logistic regression for the AUC"),
                   ("the null target is more predictable than the real one", "see the trend analysis above: whether trend strength explains it")):
     pts.append(("looks arbitrary or open", what, why))
 chk = cw.PRIVATE / "run1_check" / "pred_v1_real.parquet"

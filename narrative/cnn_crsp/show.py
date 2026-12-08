@@ -170,7 +170,7 @@ def test_conditions():
                         index=[r[0] for r in rows]).rename_axis("condition")
 
 
-CHECK_NAMES = {"original": "original target", "skip day 1, as asked (|Y_M| to days M+2..M+H)": "day 1 diluted",
+CHECK_NAMES = {"original": "original target", "skip day 1 (|Y_M| to days M+2..M+H)": "day 1 diluted",
                "from day M+1 (day 1 move left out)": "day 1 left out", "demeaned by date": "demeaned by date"}
 
 

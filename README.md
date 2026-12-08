@@ -28,9 +28,9 @@ As a forecast of the next moves, OU is about as good on the null as on real data
 
 ![Left: OU's forecast skill, real minus null, by window and horizon. Right: the closure ranking, real minus null, for OU and the CNN, and the CNN's gain over OU on real data and on the null](figures/hero.png)
 
-### 3. What survives is a one-day bounce
+### 3. The clearest survivor is a one-day bounce
 
-Real residual moves are partly undone the next day, by about 2% on average (lag one autocorrelation −0.020), less so in recent years, and hardly at all after two days. OU on windows of 60 to 160 days is built for slow reversion to a level, so it cannot forecast with this bounce. Part of it may be the bid-ask bounce in closing prices.
+Real residual moves are partly undone the next day, by about 2% on average (lag one autocorrelation −0.020), with a step down after 1999 to 2006 and flat since, and hardly at all after two days. OU on windows of 60 to 160 days is built for slow reversion to a level, so it cannot forecast with this bounce. Part of it may be the bid-ask bounce in closing prices, though a pure bid-ask bounce shows only at lag 1 (Roll 1984), and lag 2 is negative too.
 
 ![Left: autocorrelation of daily residual moves at lags 1 to 5. Right: the lag one autocorrelation by period](figures/bounce.png)
 
@@ -104,7 +104,7 @@ Whatever a model finds in the null is not reversion, so only real minus null cou
 
 As a forecast of the next moves, OU barely differs from the null. Real minus null in forecast skill stays between −0.003 and +0.008 up to 60-day windows, and falls to −0.051 at 252 days (figure 2 above, left).
 
-As a prediction of how much a stretched spread closes over the next 10 days, it does better, 0.292 against 0.234 on the null in the test period (figure 2 above, right), on windows screened the same way. The difference, +0.059 (90% interval +0.021 to +0.094), is what the null cannot explain. Every interval on this page is a 90% interval, the 5th to 95th percentile of 1,000 to 2,000 bootstrap resamples, of test months for the closure gap and of whole stocks for the judge. On other stocks before 2019 it was only +0.013.
+As a prediction of how much a stretched spread closes over the next 10 days, it does better, 0.292 against 0.234 on the null in the test period (figure 2 above, right), on windows screened the same way. The difference, +0.059 (90% interval +0.021 to +0.094), is what the null cannot explain. Intervals are 90%. For the closure gap they come from 2,000 resamples of test months, and for the judge's paired test from 1,000 resamples of whole stocks. In figure 2 the bars on the left are the spread of the 19 null draws, and in figure 5 the synthetic controls use a t-interval over five folds of stocks and the real-data rows resamples of months. On other stocks before 2019 it was only +0.013.
 
 
 **Verdict.** Plain OU finds a small effect that the null cannot explain.
