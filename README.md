@@ -117,7 +117,7 @@ The first choice is what counts as common to all stocks. Standard counting rules
 
 We estimate the factors by principal component analysis (PCA) over the past 252 days, in two stages so that stocks can enter and leave the universe, and keep $k = 18$ factors, close to the 15 eigenportfolios of Avellaneda and Lee. No rule finds the right $k$, OU's forecast skill is never above the null with $k$ = 6, 18 or 50, or with the market alone. The closure ranking and the judges were run only at $k = 18$.
 
-The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market we let histories start with random blocks of calm, stress and rotation, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a quarter of the fit's own noise, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
+The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market we let histories start with random blocks of calm, stress and rotation, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a fifth of the fit's own noise once the fit holds only identical days, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
 
 
 **Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, compare OU with a null, and try a judge on top of it as an exploratory step.
@@ -193,6 +193,7 @@ Daily data, one family of factor models, synthetic markets for the regime histor
 * [`residual_reversion/factor_residuals.py`](residual_reversion/factor_residuals.py), the rolling PCA residuals for a changing universe.
 * [`narrative/power_check.py`](narrative/power_check.py), the null test and its power on simulated markets with planted reversion.
 * [`tests/`](tests/) and the `test_*.py` files next to the scripts, unit tests, and [`tests/test_readme_public_numbers.py`](tests/test_readme_public_numbers.py), which checks the numbers on this page against their results files.
+* [References](https://thiesweel.github.io/residual-reversion/references.html), every work cited on these pages, with its DOI.
 * Earlier work, including a regime-switching HMM on pair spreads that added nothing beyond fat tails, is in [`archive/`](archive/).
 
 ## How it was built

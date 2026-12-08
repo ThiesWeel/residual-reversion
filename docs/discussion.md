@@ -262,3 +262,9 @@ Steps 1 to 4 choose the residualization, and steps 5 to 7 clarify what the closu
 ## What remains open
 
 The residualization shapes our results more than any judge does, so a residualization that passes steps 1 to 3 comes before any claim about reversion. Even if the closure result and the judge's signal survive every null above, that shows only that the signs of residual moves depend on each other over time. Such dependence can be reversion or momentum, and the nulls alone cannot tell which. We do not read any positive result here as reversion until that is settled.
+
+---
+
+The works cited on this page are listed, with their DOIs, on the [References](references.md) page.
+
+Wharton Research Data Services (WRDS) was used in preparing this project. This service and the data available thereon constitute valuable intellectual property and trade secrets of WRDS and/or its third-party suppliers. Data source: CRSP®, Center for Research in Security Prices, University of Chicago Booth School of Business. No CRSP data is included in this repository.

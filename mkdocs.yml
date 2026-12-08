@@ -39,6 +39,7 @@ nav:
   - Regime history: notebooks/01b_effect_of_regime_history.ipynb
   - Assessing OU: notebooks/02_assessing_ou.ipynb
   - Discussion: discussion.md
+  - References: references.md
   - Code:
     - Overview: code.md
     - The package:
