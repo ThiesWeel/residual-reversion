@@ -1,10 +1,49 @@
 # Where does mean reversion in US equity residuals survive a null? OU, PCA residuals and ML judges
 
-**TL;DR.** We tested whether US stock residuals mean-revert, and whether a machine learning layer on top of an Ornstein-Uhlenbeck (OU) model can tell when OU will be wrong. An OU fit finds reversion almost everywhere, but a null that keeps every move's size and removes its direction shows that most of it is estimation bias. What survives is small. OU ranks how far stretched spreads close better than the null (+0.059), the clearest reversion in the residuals is a one-day bounce, and networks on top learn nothing the null cannot explain, apart from a judge signal of +0.004 to +0.006 that is statistically detectable but economically negligible.
+## Summary
 
-**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. We asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market we show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge, a second model that predicts for each window how far OU's prediction of the next 10 days will miss. We built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null.
+**The research question.** Statistical arbitrage removes common factors from stock returns, fits an Ornstein-Uhlenbeck (OU) model to what is left, and trades the residuals whose fit suggests fast reversion (Avellaneda and Lee 2010). We asked how much of that apparent reversion is real, and whether a neural network on top of OU can tell when OU will be wrong.
 
-*Scope.* Daily CRSP data, 1999 to 2025, the largest 25% of US common stocks each day. Residuals from rolling PCA ($k = 18$). A test period from 2019, kept closed until the end. The years 1985 to 1998 were built only for one final check of the judge.
+**Why that is hard.** Fitting OU with an intercept on a window of $T$ days means fitting an AR(1) and reading reversion off $\hat\phi < 1$,
+
+$$Y_t = c + \phi\, Y_{t-1} + \varepsilon_t .$$
+
+On a random walk ($\phi = 1$) the least squares estimate is biased below one. Dickey and Fuller (1979) derived the distribution of $T(\hat\phi - 1)$, and with an intercept its mean is about $-5.4$ whatever $T$, so
+
+$$\hat\phi \approx 1 - \frac{5.4}{T}, \qquad T = 60: \quad \hat\phi \approx 0.91, \ \text{a half life of about 7 days}.$$
+
+In our simulation of 20,000 random walks of 60 days, a plain fit calls 77% of them mean reverting, with $0 < \hat\phi < 1$ and a mean reversion time $-1/\ln\hat\phi$ under 30 days, Avellaneda and Lee's filter ([Methods, The trend](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#the-trend)).
+
+The Dickey-Fuller test allows for this bias by moving its bar, and on short windows the bar is so low that slow reversion rarely clears it. On 60 days it rejects a unit root only when $T(\hat\phi - 1) < -13.1$, that is when $\hat\phi < 0.78$. It finds a spread with a one-week half life ($\phi = 0.9$) about 1 time in 5, and one with a two-week half life ($\phi = 0.95$) about 1 time in 10. Longer windows help, to 57% and 83% for $\phi = 0.9$ at 116 and 160 days. Failing the test says little ([df_power.csv](results/narrative/df_power.csv), from `narrative/df_power.py`).
+
+So we judge every result against a null. Each daily residual move gets a random sign, which keeps the size of every move, with its fat tails and volatility clusters, and removes its direction. The null's spreads are random walks with the same bias as the real ones, so the bias cancels in real minus null ([Methods, section 2](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#2-how-we-test-without-a-ground-truth); [Discussion, What the null can and cannot show](https://thiesweel.github.io/residual-reversion/discussion.html#what-the-null-can-and-cannot-show)).
+
+The null also shows that filtering by the test backfires. It passes 6.9% of null windows instead of 5%, since its critical values do not fit fat tailed, clustered noise. On the windows that pass, OU forecasts worse than on all windows whose fit looks reverting. The filter keeps truly reverting windows too, but also the windows where noise faked reversion hardest, and on our data those dominate. Real stays below the null in 3 of 4 periods ([Methods, section 4](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#4-looking-for-reversion-under-specific-conditions); [Discussion, Why filtering windows does not help](https://thiesweel.github.io/residual-reversion/discussion.html#why-filtering-windows-does-not-help)).
+
+A longer window shrinks the bias, since it is about $-5.4/T$ in $\hat\phi$, but it lets in more of the bias the rolling PCA adds to the residuals ([Methods, section 3](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#3-what-the-test-can-see); see the last finding). No single fit, test or window length settles it.
+
+**How we tested it.**
+
+* **Data without survivors.** Daily CRSP data, 1999 to 2025, the largest 25% of US common stocks each day (about 1,000), delisted stocks included. Residuals come from a rolling PCA with 18 factors ([Methods, The residual](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#the-residual) and [How many factors](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#how-many-factors)).
+* **The null for every result.** The sign flip above, applied after the PCA and run through the same pipeline as the real residuals. Only real minus null counts.
+* **Power checks.** On synthetic markets with planted reversion of known strength, the test finds steady reversion of moderate size, and misses weak reversion or reversion only in stressed periods ([Methods, section 3](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#3-what-the-test-can-see)).
+* **No peeking.** Decision rules were fixed before each run, the test period from 2019 stayed closed until the end, and every try in the network search was logged before it ran.
+* **A lesson from the first model.** Our first CNN scored an AUC of 0.987 because its label was a function of its own input. Since then every target is scored out of sample and against the null ([Notebook 2, section 3](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#3-a-network-beats-ous-prediction-on-the-null-too); [Discussion, How the research changed](https://thiesweel.github.io/residual-reversion/discussion.html#how-the-research-changed)).
+
+**What we found.**
+
+* **Most apparent reversion is estimation bias.** It shows up just as strongly on the null ([Methods, sections 3 and 4](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#3-what-the-test-can-see)).
+* **A small real effect survives.** OU ranks how far stretched spreads close better than the null, by +0.059 in the test period (90% interval +0.021 to +0.094), though by only +0.013 on the development data ([Notebook 2, section 2](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#2-ous-prediction-beats-the-null-on-screened-windows)).
+* **The clearest reversion is a one-day bounce** (lag one autocorrelation −0.020). Measured from bid-ask midpoints, about a fifth of it is bid-ask bounce, and almost none since 2015. It is too fast for OU fitted on 60 to 160 days ([Notebook 2, section 9](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#9-what-the-signal-is-and-what-it-is-not); [Discussion, The short bounce](https://thiesweel.github.io/residual-reversion/discussion.html#the-short-bounce-in-real-residuals)).
+* **Networks learn almost nothing the null cannot explain.** A CNN beats OU's prediction, but by more on the null ([Notebook 2, section 3](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#3-a-network-beats-ous-prediction-on-the-null-too)). Judges, networks that predict how far OU's prediction will miss on each window (CNN, TCN, GRU, transformer, boosting), do about as well on the null ([Notebook 2, sections 5](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#5-no-judge-beats-the-null) and [6](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#6-the-judges-work-but-real-data-give-them-little)). One paired test kept an edge of +0.004 to +0.006 on 192 unseen stocks and in two periods never built before (1985 to 1998, 2019 to 2025; [Notebook 2, section 8](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#8-a-sharper-test)). It is statistically detectable but economically negligible, and it was try 12 of 14 ([Discussion, Limits](https://thiesweel.github.io/residual-reversion/discussion.html#limits)).
+* **The residualization shapes the results.** In synthetic markets with nothing to find, the rolling PCA makes OU look worse than the null (z of $-1.18$, $-3.39$ and $-4.57$ at 60, 116 and 160 days; [Methods, section 3](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#3-what-the-test-can-see)), so the residualization itself adds a bias that OU misreads, larger over longer windows and most likely from re-estimating the loadings every day, and the same day gets a different OU fit depending on the market's path before it ([The effect of regime history](https://thiesweel.github.io/residual-reversion/notebooks/01b_effect_of_regime_history.html#5-what-this-means)).
+
+**What it means.**
+
+* **A weak signal, or a test that cannot see it?** In synthetic markets the tests find steady reversion from an OU share of about 0.5 after the PCA, so its absence on real data is evidence against it. They miss weaker reversion, and reversion only in stressed periods is never found after the PCA, so such reversion could exist unseen. Our reading is a weak signal, but that is our interpretation, not something the tests establish ([Discussion](https://thiesweel.github.io/residual-reversion/discussion.html#weak-signal-or-a-test-that-cannot-see-it)).
+* **Competing explanations.** The closure result and the paired test could come from reversion, but also from asymmetry between up and down moves, daily moves shared across stocks, momentum, or the PCA's own artifacts, since the sign flip removes all of these. Each has a test that would separate it, a flip shared by all stocks on a date, a null that keeps the asymmetry, and the PCA rerun on flipped returns ([Discussion](https://thiesweel.github.io/residual-reversion/discussion.html#competing-explanations)).
+* **Economic relevance.** On the half of the windows each judge rates best, OU's skill is 0.313 with the judge trained on real data and 0.311 with the one trained on the null. We have not run a trade after costs, and we do not claim any of this can be traded ([Discussion](https://thiesweel.github.io/residual-reversion/discussion.html#economic-relevance)).
+* **What we would test next.** The residualization first. Each candidate (a longer or exponentially weighted PCA, sector factors, loadings that follow a Kalman filter, a graph-based factor model) is checked for false alarms on markets with nothing to find, for how much planted reversion it keeps, and for how much its residuals depend on the market's path. Then better nulls, and only then a trade ([Discussion](https://thiesweel.github.io/residual-reversion/discussion.html#what-we-would-test-next)).
 
 **The notebooks**
 
@@ -14,7 +53,7 @@
 * **[Assessing OU with networks](notebooks/02_assessing_ou.ipynb).** A network that predicts closure against OU, and a judge that predicts OU's error, with a synthetic control and a paired test.
 * **[Discussion](https://thiesweel.github.io/residual-reversion/discussion.html).** What the results do and do not show, competing explanations, what we learned, and what to test next.
 
-## What we found
+## The findings in five figures
 
 ### 1. Noise looks like OU, so every result is read against a null
 

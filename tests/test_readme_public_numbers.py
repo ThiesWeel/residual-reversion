@@ -84,7 +84,7 @@ def test_counting_rules():
     strong = [int(k[r]) for r in ("k_bai_ng", "k_onatski", "k_gap", "k_ah")]      # rules that count only strong factors
     assert (f"moving nearly all stocks give {min(strong)} to {max(strong)}, and the noise edge of random matrix theory, "
             f"which also counts industry and style factors, gives {int(k['k_mp'])}") in README
-    assert f"($k = {int(k['k_mp'])}$)" in README and f"keep $k = {int(k['k_mp'])}$ factors" in README
+    assert f"rolling PCA with {int(k['k_mp'])} factors" in README and f"keep $k = {int(k['k_mp'])}$ factors" in README
 
 
 def num(nb, key):
