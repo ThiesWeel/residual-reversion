@@ -87,7 +87,7 @@ A judge is a network that predicts for each window how far OU's closure predicti
 
 ## Discussion
 
-The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size in our synthetic markets, so our reading is a weak signal, though that is an interpretation. One caveat cuts the other way. After the PCA the forecast skill test leans against reversion, more so for longer fit windows, so on real data it may be partly blind. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The residualization shapes the results more than any judge does, so the research plan starts there. It tests candidate residualizations for false alarms, power and stability, then checks the null with a date-shared flip and a null that keeps the conditional asymmetry of the signs.
+The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) sets out what the results do and do not show, the competing explanations and the tests that would separate them, and the research plan, which starts with the residualization.
 
 ## How we got there
 
@@ -180,11 +180,9 @@ A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat
 
 </details>
 
-## What we do not claim
+## Limits
 
-We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is statistically detectable but economically negligible, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
-
-**Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
+Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years. The judge's signal holds for one network only, found in a logged search of 14 tries. The full list is in the [discussion](https://thiesweel.github.io/residual-reversion/discussion.html#limits).
 
 ## Where to look
 
