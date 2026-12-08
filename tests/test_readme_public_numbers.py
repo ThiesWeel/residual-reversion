@@ -169,3 +169,27 @@ def test_bounce_lagged_factors():
     a = b[(b.residual == "regression sample, after") & (b.lag == 1) & (b.period == "all")].iloc[0]
     assert f"leaves lag 1 at {s3(a['autocorr'])} (90% interval {s3(a['lo90'])} to {s3(a['hi90'])};" in README
     assert a["hi90"] < 0                                    # the rule fixed before the run: the bounce survives
+
+
+def test_judge_reads_ou_bet_and_selection():
+    d = load(NAR / "cnn_assess" / "search" / "inside.json")
+    real, null = (d[k]["share_of_output_explained"]["bet (closure, gap, phi)"] for k in ("base_real", "base_sign_flip"))
+    assert f"which explain {real:.0%} of it on real data and {null:.0%} on the null" in README
+    j = pd.read_csv(NAR / "judge_vs_df_filter.csv")
+    best = lambda sc: j[(j.measure == "closure ranking, best half of real windows") & (j.score == sc)].value.iloc[0]
+    every = j[j.measure == "closure ranking, all real windows"].value.iloc[0]
+    assert (f"OU's closure ranking rises from {every:.3f} to {best('R'):.3f} with the judge trained on real data, "
+            f"and to {best('N'):.3f} with the one trained on the null") in README
+
+
+
+def test_dickey_fuller_power():
+    d = pd.read_csv(NAR / "df_power.csv")
+    get = lambda w, phi, col: d[(d.window == w) & np.isclose(d.phi, phi)][col].iloc[0]
+    assert (f"$T(\\hat\\phi - 1) < {get(60, 0.9, 'bar_5pct'):.1f}$, that is when "
+            f"$\\hat\\phi < {get(60, 0.9, 'phi_hat_bar'):.2f}$") in README
+    assert f"$-{abs(get(60, 1.0, 'mean_T_bias')):.1f}$ on 60 days" in README
+    assert round(1 / get(60, 0.9, "reject_rate")) == 5 and round(1 / get(60, 0.95, "reject_rate")) == 10
+    assert "about 1 time in 5" in README and "about 1 time in 10" in README
+    assert (f"to {get(116, 0.9, 'reject_rate'):.0%} and {get(160, 0.9, 'reject_rate'):.0%} "
+            f"for $\\phi = 0.9$ at 116 and 160 days") in README
