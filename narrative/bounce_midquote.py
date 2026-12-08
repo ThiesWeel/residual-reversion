@@ -13,10 +13,7 @@ The closing-price table is reported both on all eligible days and on the same da
 
   python narrative/bounce_midquote.py            reads dlyprc, dlybid, dlyask from the CRSP DuckDB file
   MQ_PARQUET_DIR=... python narrative/bounce_midquote.py   reads the same columns from yearly parquet exports
-A Roll (1984) consistency check per period: the effective spread implied by the drop in lag one autocorrelation from
-closing prices to midquotes, s = 2 sigma sqrt(-(rho_close - rho_mid)), with sigma the median daily residual sd of the
-stocks, against the median quoted closing spread (ask - bid) / midquote on the same stock days.
-Writes results/narrative/q6_autocorrelation_midquote.csv and results/narrative/bounce_roll_check.csv (aggregates only).
+Writes results/narrative/q6_autocorrelation_midquote.csv (aggregates only).
 """
 import os
 import sys
@@ -30,7 +27,6 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]
 from ou_null_diagnosis import autocorr  # noqa: E402
 
 OUT = HERE.parent / "results" / "narrative" / "q6_autocorrelation_midquote.csv"
-ROLL = HERE.parent / "results" / "narrative" / "bounce_roll_check.csv"
 
 
 def quotes(permnos, start, end) -> pd.DataFrame:
@@ -79,22 +75,6 @@ def main():
     out.to_csv(OUT, index=False)
     print(out[out.period == "all"].round(4).to_string(index=False))
     print(out[out.lag == 1].round(4).to_string(index=False))
-    from ou_null_diagnosis import PERIODS
-    per = np.select([dates <= pd.Timestamp(x) for _, x in PERIODS], [p_ for p_, _ in PERIODS], "")
-    rel = np.where(both, (ask - bid) / mid, np.nan)
-    rows = []
-    for p_name, _ in PERIODS:
-        m = per == p_name
-        sd = np.nanstd(np.where(both[m], dY[m], np.nan), axis=0, ddof=1)
-        sigma = float(np.nanmedian(sd[np.isfinite(sd) & (np.sum(both[m], 0) > 50)]))
-        r1 = out[(out.lag == 1) & (out.period == p_name)].set_index("returns")["autocorr"]
-        drop = r1["close, days with valid quotes"] - r1["midquote, days with valid quotes"]
-        rows.append({"period": p_name, "rho1_close": r1["close, days with valid quotes"], "rho1_mid": r1["midquote, days with valid quotes"],
-                     "sigma_median": sigma, "roll_spread_bp": 1e4 * 2 * sigma * np.sqrt(max(-drop, 0)),
-                     "quoted_spread_median_bp": 1e4 * float(np.nanmedian(rel[m]))})
-    roll = pd.DataFrame(rows)
-    roll.to_csv(ROLL, index=False)
-    print(roll.round(4).to_string(index=False))
 
 
 if __name__ == "__main__":
