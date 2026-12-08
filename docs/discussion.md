@@ -209,7 +209,7 @@ The test that would decide it is a simple OU trade, sized or filtered by the jud
 
 ## How the research changed
 
-* **The proof of concept looked too good.** The first CNN predicted whether a local OU model was admissible with an AUC of 0.987. Its label turned out to be an exact function of the z-scored window the CNN was given, and 27% of pure 126-day random walks passed the label's threshold. The network recomputed its label from its input instead of predicting anything. Since then every target is scored out of sample, and every result against a null.
+* **The proof of concept looked too good.** The first CNN was meant as a pre-selection of windows: it would pick out the windows where a local OU model works, so that OU could be fitted there directly, without a Dickey-Fuller test or other checks of each window. It predicted whether a local OU model was admissible with an AUC of 0.987. Its label turned out to be an exact function of the z-scored window the CNN was given, and 27% of pure 126-day random walks passed the label's threshold. The network recomputed its label from its input instead of predicting anything. Since then every target is scored out of sample, and every result against a null.
 * **Fama-French factors gave way to PCA.** Neither has a ground truth. PCA is the standard in statistical arbitrage, and it let us test the choice of $k$ directly.
 * **A probabilistic target was dropped.** A forecast score (CRPS) failed its positive control on synthetic data, because it mixes reversion with how well the variance is fitted. The closure target replaced it.
 * **Regime-switching models added only fat tails.** The HMMs beat Gaussian errors but never beat fat-tailed ones, so we archived them.
