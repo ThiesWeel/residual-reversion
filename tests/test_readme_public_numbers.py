@@ -193,3 +193,12 @@ def test_dickey_fuller_power():
     assert "about 1 time in 5" in README and "about 1 time in 10" in README
     assert (f"to {get(116, 0.9, 'reject_rate'):.0%} and {get(160, 0.9, 'reject_rate'):.0%} "
             f"for $\\phi = 0.9$ at 116 and 160 days") in README
+
+
+def test_eligibility_condition():
+    e = pd.read_csv(NAR / "eligibility_window_check.csv")
+    lost = e[(e.part == "test") & (e.what == "windows, real")].share_lost_to_rule.iloc[0]
+    assert f"That drops {lost:.1%} of the test windows" in README
+    g = e[(e.part == "test") & (e.bootstrap == "months")].set_index("what").gap
+    assert (f"the gap is {s3(g['closure gap, universe through the last fit day'])} instead of "
+            f"{s3(g['closure gap, published rule'])}") in README
