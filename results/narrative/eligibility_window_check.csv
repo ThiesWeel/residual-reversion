@@ -1,0 +1,13 @@
+part,what,published,recovered,lost_unrecoverable,share_lost_to_rule,bootstrap,gap,lo90,hi90,windows_real,windows_null
+dev,"windows, real",93378.00000,244.00000,97.00000,0.00364,,,,,,
+dev,"windows, null",84762.00000,224.00000,94.00000,0.00374,,,,,,
+dev,"closure gap, published rule",,,,,months,0.01359,0.00513,0.02219,93378.00000,84762.00000
+dev,"closure gap, universe through the last fit day",,,,,months,0.01287,0.00468,0.02101,93622.00000,84986.00000
+test,"windows, real",3478.00000,7.00000,3.00000,0.00287,,,,,,
+test,"windows, null",3297.00000,5.00000,2.00000,0.00212,,,,,,
+test,"closure gap, published rule",,,,,months,0.05867,0.02262,0.09496,3478.00000,3297.00000
+test,"closure gap, published rule",,,,,stocks,0.05867,0.01714,0.09869,3478.00000,3297.00000
+test,"closure gap, published rule",,,,,stocks and months,0.05867,-0.00605,0.12478,3478.00000,3297.00000
+test,"closure gap, universe through the last fit day",,,,,months,0.05785,0.01906,0.09425,3485.00000,3302.00000
+test,"closure gap, universe through the last fit day",,,,,stocks,0.05785,0.02032,0.10093,3485.00000,3302.00000
+test,"closure gap, universe through the last fit day",,,,,stocks and months,0.05785,-0.01013,0.12702,3485.00000,3302.00000
