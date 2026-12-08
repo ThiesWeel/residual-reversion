@@ -202,3 +202,16 @@ def test_eligibility_condition():
     g = e[(e.part == "test") & (e.bootstrap == "months")].set_index("what").gap
     assert (f"the gap is {s3(g['closure gap, universe through the last fit day'])} instead of "
             f"{s3(g['closure gap, published rule'])}") in README
+
+
+def test_dickey_fuller_filter_pass_rates():
+    q = pd.read_csv(NAR / "q7_gated.csv")
+    a = q[(q.gate == "adf") & (q.period == "all") & (q.fit == "detrended (D1 c, D2 a)")].set_index("kind").pass_rate
+    assert f"it passes {100 * a['sign_flip']:.1f}% of null windows instead of 5%" in README
+    assert f"Real windows pass {100 * a['real']:.1f}% of the time against {100 * a['sign_flip']:.1f}% on the null" in README
+
+
+def test_synthetic_null_z():
+    z = pd.read_csv(NAR / "null_window_z.csv")
+    m = z[z.residual == "pca"].groupby("window").pooled_z.mean()
+    assert f"is ${m[60]:.2f}$, ${m[116]:.2f}$ and ${m[160]:.2f}$ at 60, 116 and 160 days" in README
