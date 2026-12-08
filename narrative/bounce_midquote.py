@@ -35,8 +35,8 @@ def quotes(permnos, start, end) -> pd.DataFrame:
         q = pd.concat([pd.read_parquet(f) for f in sorted(Path(d).glob("ba_*.parquet"))])
     else:
         import duckdb
-        from residual_reversion.config import CRSP_DB
-        con = duckdb.connect(str(CRSP_DB), read_only=True)
+        from residual_reversion.config import CRSP_DB_PATH
+        con = duckdb.connect(str(CRSP_DB_PATH), read_only=True)
         con.register("p", pd.DataFrame({"permno": list(permnos)}))
         q = con.sql(f"select permno, dlycaldt, dlyprc, dlybid, dlyask from dsf_v2 where permno in (select permno from p) "
                     f"and dlycaldt between '{start}' and '{end}'").df()

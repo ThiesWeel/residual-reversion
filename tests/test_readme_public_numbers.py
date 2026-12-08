@@ -53,7 +53,14 @@ def test_closure_baseline():
     d = DIFF["closure real minus null"]
     assert (f"it does better, {m['real']['closure_spearman'][0]:.3f} against {m['sign_flip']['closure_spearman'][0]:.3f} "
             f"on the null in the test period") in README
-    assert f"The difference, {s3(mean(d))} (90% interval {interval(d)}), is what the null cannot explain." in README
+    assert f"The difference, {s3(mean(d))}, is what the null cannot explain." in README
+    assert f"Resampling test months gives a 90% interval of {interval(d)}" in README
+    ci = pd.read_csv(NAR / "closure_stock_interval.csv").set_index("bootstrap")
+    assert np.allclose(ci.gap, mean(d), atol=5e-4)
+    st, both = ci.loc["stocks"], ci.loc["stocks and months"]
+    assert f"and resampling stocks {s3(st.lo90)} to {s3(st.hi90)}, but resampling both gives {s3(both.lo90)} to {s3(both.hi90)}" in README
+    assert both.lo90 < 0 < both.hi90                      # the rule fixed before the run (C1) applies
+    assert "not distinguishable from 0 once stocks and months are both resampled" in README
     assert f"On other stocks before 2019 it was only {s3(ORIG['closure']['real_minus_null']['mean'])}." in README
 
 
@@ -96,8 +103,8 @@ def num(nb, key):
 
 EVIDENCE = [
     ("E3", "rank_median", "disagree on which stocks revert fastest (rank correlation {})"),
-    ("E0", "pw_c_80", "have an OU share (the part of the residual that reverts) of {}"),
-    ("E0", "pw_p_80", "or {} after our PCA step"),
+    ("E0", "pw_c_80", "In a one-factor market of 370 stocks the true residual gets there at {}."),
+    ("E0", "pw_p_80", "about {} after our PCA step"),
 ]
 
 
@@ -111,7 +118,11 @@ def test_power_level():
     pc = pc[(pc.source == "synthetic") & (pc.fit == "d1c_d2a")].sort_values("pi")
     import numpy as np
     assert f"{np.interp(0.8, pc.pooled_detect_rate, pc.pi):.1f}" == num("E0", "pw_c_80")
-    assert "The test finds it 80% of the time once a fifth of the stocks" in README
+    assert f"In a one-factor market of 370 stocks the true residual gets there at {num('E0', 'pw_c_80')}." in README
+    pp = pd.read_csv(NAR / "power_pca.csv")
+    pp = pp[pp.kind == "constant"]
+    at80 = {r: np.interp(0.8, g.sort_values("pi").pooled_detect_rate, g.sort_values("pi").pi) for r, g in pp.groupby("residual")}
+    assert f"of about {at80['true']:.2f} on the true residual, and about {at80['pca']:.1f} after our PCA step" in README
 
 
 def test_universe_and_split_settings():
@@ -134,3 +145,27 @@ def test_bounce_midquote():
     early = [1 - get(mid, 1, p) / get(close, 1, p) for p in ("1999-2006", "2007-2014")]
     later = [1 - get(mid, 1, p) / get(close, 1, p) for p in ("2015-2018", "2019-2025")]
     assert all(0.2 < x < 0.3 for x in early) and all(abs(x) < 0.1 for x in later)   # "about a quarter before 2015"
+
+
+def test_dickey_fuller_size():
+    d = pd.read_csv(NAR / "df_ttest_size.csv").set_index("moves")
+    g = d.loc["gaussian"]
+    assert f"On Gaussian random walks of 60 days it passes {100 * g.pass_rate_5pct:.1f}%" in README
+    assert 0.2 < g.share_of_null_excess < 0.3 and "about a quarter of the excess comes from the asymptotic p-values" in README
+
+
+def test_judge_against_dickey_fuller():
+    j = pd.read_csv(NAR / "judge_vs_df_filter.csv")
+    get = lambda m, sc="": j[(j.measure == m) & (j.score.fillna("") == sc)].iloc[0]
+    r, df = get("rho(score, a), real windows", "R").value, get("rho(score, a), real windows", "DF").value
+    assert f"(rank correlation {r:.2f} against {abs(df):.2f})" in README
+    dd = get("DD")
+    assert f"(difference {s3(dd.value)}, 90% interval {s3(dd.lo90)} to {s3(dd.hi90)};" in README
+    assert not (dd.value > 0 and dd.lo90 > 0) and "it does not beat the test" in README
+
+
+def test_bounce_lagged_factors():
+    b = pd.read_csv(NAR / "bounce_lagged_factors.csv")
+    a = b[(b.residual == "regression sample, after") & (b.lag == 1) & (b.period == "all")].iloc[0]
+    assert f"leaves lag 1 at {s3(a['autocorr'])} (90% interval {s3(a['lo90'])} to {s3(a['hi90'])};" in README
+    assert a["hi90"] < 0                                    # the rule fixed before the run: the bounce survives
