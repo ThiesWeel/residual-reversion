@@ -1,5 +1,5 @@
 site_name: Residual reversion
-site_description: Can a layer above a local OU model tell when the fit can be trusted? Mean reversion in US equity residuals, judged against a sign-flip null.
+site_description: Where does mean reversion in US equity residuals survive a null? OU, PCA residuals and ML judges, every result read against a sign-flip null.
 site_author: Thies Weel
 site_url: https://thiesweel.github.io/residual-reversion/
 repo_url: https://github.com/ThiesWeel/residual-reversion

@@ -1,24 +1,24 @@
-# Machine learning on top of local mean-reversion models for US equity residuals
+# Where does mean reversion in US equity residuals survive a null? OU, PCA residuals and ML judges
 
-**TL;DR.** I tested whether US stock residuals mean-revert, and whether a machine learning layer on top of an Ornstein-Uhlenbeck (OU) model can tell when OU will be wrong. An OU fit finds reversion almost everywhere, but a null that keeps every move's size and removes its direction shows that most of it is estimation bias. What survives is small. OU ranks how far stretched spreads close better than the null (+0.059), the clearest reversion in the residuals is a one-day bounce, and networks on top learn nothing the null cannot explain, apart from a judge signal of +0.004 to +0.006 that is statistically detectable but economically negligible.
+**TL;DR.** We tested whether US stock residuals mean-revert, and whether a machine learning layer on top of an Ornstein-Uhlenbeck (OU) model can tell when OU will be wrong. An OU fit finds reversion almost everywhere, but a null that keeps every move's size and removes its direction shows that most of it is estimation bias. What survives is small. OU ranks how far stretched spreads close better than the null (+0.059), the clearest reversion in the residuals is a one-day bounce, and networks on top learn nothing the null cannot explain, apart from a judge signal of +0.004 to +0.006 that is statistically detectable but economically negligible.
 
-**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. I asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market I show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge, a second model that predicts for each window how far OU's prediction of the next 10 days will miss. I built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null.
+**In short.** Statistical arbitrage in the style of Avellaneda and Lee (2010) removes common factors from stock returns and bets that the residual spreads revert, with an Ornstein-Uhlenbeck (OU) model. We asked whether a machine learning layer on top of OU can tell how far OU is to be trusted. The residual has no ground truth, and on a synthetic market we show that what the residualization removes depends on the path the market took before, so OU's local fit needs a judge, a second model that predicts for each window how far OU's prediction of the next 10 days will miss. We built a point-in-time universe from CRSP, rolling PCA residuals and a null that keeps every move's size and removes its direction, and read every result as real minus null.
 
 *Scope.* Daily CRSP data, 1999 to 2025, the largest 25% of US common stocks each day. Residuals from rolling PCA ($k = 18$). A test period from 2019, kept closed until the end. The years 1985 to 1998 were built only for one final check of the judge.
 
 **The notebooks**
 
-* **This page (5 minutes).** The question, how I tested it without a ground truth, and the answer.
-* **[Methods](notebooks/01_methods.ipynb).** How the residuals are built and why $k = 18$, the null and how much reversion it can detect, and where I looked for stronger reversion without finding it.
+* **This page (5 minutes).** The question, how we tested it without a ground truth, and the answer.
+* **[Methods](notebooks/01_methods.ipynb).** How the residuals are built and why $k = 18$, the null and how much reversion it can detect, and where we looked for stronger reversion without finding it.
 * **[The effect of regime history](notebooks/01b_effect_of_regime_history.ipynb).** On a synthetic market, how the path before a window moves OU's fit on days that are identical in every history.
 * **[Assessing OU with networks](notebooks/02_assessing_ou.ipynb).** A network that predicts closure against OU, and a judge that predicts OU's error, with a synthetic control and a paired test.
-* **[Discussion](https://thiesweel.github.io/residual-reversion/discussion.html).** What the results do and do not show, competing explanations, what I learned, and what to test next.
+* **[Discussion](https://thiesweel.github.io/residual-reversion/discussion.html).** What the results do and do not show, competing explanations, what we learned, and what to test next.
 
-## What I found
+## What we found
 
 ### 1. Noise looks like OU, so every result is read against a null
 
-Fit OU to a 60-day window of a pure random walk and it looks mean reverting 77% of the time, because the fit estimates the level from the same days. So I compare every result with a null, the same residuals with a random sign on every daily move. It keeps the size of each move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
+Fit OU to a 60-day window of a pure random walk and it looks mean reverting 77% of the time, because the fit estimates the level from the same days. So we compare every result with a null, the same residuals with a random sign on every daily move. It keeps the size of each move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
 
 ![A simulated spread and its null: same volatility, no pull back](figures/null_example.png)
 
@@ -48,9 +48,9 @@ A judge is a network that predicts for each window how far OU's closure predicti
 
 ## Discussion
 
-The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size in my synthetic markets, so my reading is a weak signal, though that is an interpretation. One caveat cuts the other way. After the PCA the forecast skill test leans against reversion, more so for longer fit windows, so on real data it may be partly blind. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The residualization shapes the results more than any judge does, so the research plan starts there. It tests candidate residualizations for false alarms, power and stability, then checks the null with a date-shared flip and a null that keeps the conditional asymmetry of the signs.
+The [discussion](https://thiesweel.github.io/residual-reversion/discussion.html) says what the results do and do not show. In short, the tests could see an effect of moderate size in our synthetic markets, so our reading is a weak signal, though that is an interpretation. One caveat cuts the other way. After the PCA the forecast skill test leans against reversion, more so for longer fit windows, so on real data it may be partly blind. Real minus null shows directional structure, which is consistent with reversion but does not prove it, since the null also removes momentum, skew, the leverage effect and same-day sign alignment across stocks. The residualization shapes the results more than any judge does, so the research plan starts there. It tests candidate residualizations for false alarms, power and stability, then checks the null with a date-shared flip and a null that keeps the conditional asymmetry of the signs.
 
-## How I got there
+## How we got there
 
 Each step below opens with a click.
 
@@ -76,22 +76,22 @@ The first choice is what counts as common to all stocks. Standard counting rules
 
 ![One simulated stock under three choices of k gives three spreads; five counting rules disagree on k](figures/residuals.png)
 
-I estimate the factors by principal component analysis (PCA) over the past 252 days, in two stages so that stocks can enter and leave the universe, and keep $k = 18$ factors, close to the 15 eigenportfolios of Avellaneda and Lee. No rule finds the right $k$, and the results do not hang on it. OU's forecast skill is never above the null with $k$ = 6, 18 or 50, or with the market alone.
+We estimate the factors by principal component analysis (PCA) over the past 252 days, in two stages so that stocks can enter and leave the universe, and keep $k = 18$ factors, close to the 15 eigenportfolios of Avellaneda and Lee. No rule finds the right $k$, and the results do not hang on it. OU's forecast skill is never above the null with $k$ = 6, 18 or 50, or with the market alone.
 
-The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market I let histories start with random blocks of calm, stress and rotation, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a quarter of the fit's own noise, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
+The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market we let histories start with random blocks of calm, stress and rotation, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a quarter of the fit's own noise, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
 
 
-**Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So I fix $k = 18$, judge OU against a null, and need a judge on top of it.
+**Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, judge OU against a null, and need a judge on top of it.
 
 </details>
 
 <details markdown="1">
-<summary><strong>3. How I tested without a ground truth</strong></summary>
+<summary><strong>3. How we tested without a ground truth</strong></summary>
 
-I run the same pipeline on the real residuals and on the null, the same residuals with a random sign on every daily move. The null keeps the size of every move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
+We run the same pipeline on the real residuals and on the null, the same residuals with a random sign on every daily move. The null keeps the size of every move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
 
 
-Whatever a model finds in the null is not reversion, so only real minus null counts. To check the test's strength, I planted reversion of known strength in simulated markets. The test finds it 80% of the time once a fifth of the stocks have an OU share (the part of the residual that reverts) of 0.3, or 0.5 after my PCA step.
+Whatever a model finds in the null is not reversion, so only real minus null counts. To check the test's strength, we planted reversion of known strength in simulated markets. The test finds it 80% of the time once a fifth of the stocks have an OU share (the part of the residual that reverts) of 0.3, or 0.5 after our PCA step.
 
 ![How often the test finds planted reversion, by its strength](figures/power.png)
 
@@ -114,7 +114,7 @@ As a prediction of how much a stretched spread closes over the next 10 days, it 
 <details markdown="1">
 <summary><strong>5. Can a network predict closure better than OU?</strong></summary>
 
-I trained a CNN and a TCN to predict how much of a stretched spread closes over the next 10 days, from 126-day windows of the spread, its daily moves and market volatility, against OU's own prediction,
+We trained a CNN and a TCN to predict how much of a stretched spread closes over the next 10 days, from 126-day windows of the spread, its daily moves and market volatility, against OU's own prediction,
 
 $$y = \frac{|\tilde Y_M| - \frac{1}{H}\sum_{k=1}^{H}|\tilde Y_{M+k}|}{\sigma_{\text{pre}}}, \qquad \hat c = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \frac{1}{H}\sum_{k=1}^{H}\hat\phi^{k}\right),$$
 
@@ -141,9 +141,9 @@ A judge does not compete with OU. It predicts OU's error on a window, $|y - \hat
 
 </details>
 
-## What I do not claim
+## What we do not claim
 
-I do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA my test would mostly miss them. The judge's real signal is statistically detectable but economically negligible, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
+We do not claim that this reversion can be traded after costs, nor that short bursts of reversion are absent, since after PCA our test would mostly miss them. The judge's real signal is statistically detectable but economically negligible, was found in a logged search of 14 tries, confirmed on three data sets the search never touched, and holds for one network only. The plan was to distil a working judge into something interpretable, but its signal was too small to make that worthwhile.
 
 **Limitations.** Daily data, one family of factor models, synthetic markets for the regime history, and development and test sets that differ in stocks, not only years.
 
