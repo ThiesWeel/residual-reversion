@@ -1,0 +1,4 @@
+bootstrap,gap,lo90,hi90,share_below_0,draws,test_stocks_real,windows_real,windows_null
+months,0.0587,0.0232,0.0955,0.0040,2000,110,3478,3297
+stocks,0.0587,0.0152,0.0979,0.0090,2000,110,3478,3297
+stocks and months,0.0587,-0.0096,0.1212,0.0760,2000,110,3478,3297

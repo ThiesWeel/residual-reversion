@@ -51,8 +51,15 @@ def regress_on_factors(x: np.ndarray, F: np.ndarray, ok: np.ndarray) -> np.ndarr
     return np.linalg.solve(AtA + 1e-10 * np.eye(A.shape[1]), Aty.T[..., None])[..., 0]
 
 
-def two_stage_residuals(panel: Panel, k: int, window: int = 252, min_obs: int = 126):
-    """Returns (dY, spectrum): residual log returns, NaN unless eligible, and daily spectrum diagnostics."""
+def two_stage_residuals(panel: Panel, k: int, window: int = 252, min_obs: int = 126, intercept: str = "trailing"):
+    """Returns (dY, spectrum): residual log returns, NaN unless eligible, and daily spectrum diagnostics.
+
+    intercept: the stock's mean excess return in the fitted return. "trailing" (default, used for every published
+    result) is its mean over the window t-L .. t-1, "none" leaves it out, "expanding" uses its mean over all days
+    before t. The factors themselves are the same in all three.
+    """
+    if intercept not in ("trailing", "none", "expanding"):
+        raise ValueError(intercept)
     r = panel.ret.values
     rf = panel.rf.values
     x = r - rf[:, None]
@@ -65,6 +72,7 @@ def two_stage_residuals(panel: Panel, k: int, window: int = 252, min_obs: int = 
     log1p_r = np.log1p(np.maximum(r, -0.99))
     finite = np.isfinite(x)
     counts = np.vstack([np.zeros(N, dtype=int), np.cumsum(finite, axis=0)])
+    sums = np.vstack([np.zeros(N), np.cumsum(np.where(finite, x, 0.0), axis=0)])
 
     for t in range(window, T):
         in_window = counts[t] - counts[t - window]
@@ -75,12 +83,24 @@ def two_stage_residuals(panel: Panel, k: int, window: int = 252, min_obs: int = 
         zt = np.nan_to_num((x[t, core] - fit.m) / fit.s)   # a core stock with no return today adds nothing
         Ft = fit.V.T @ zt
         fitted = np.full(N, np.nan)
-        fitted[core] = fit.m + fit.s * (fit.V @ Ft)
+        if intercept == "trailing":
+            a_core = fit.m
+        elif intercept == "none":
+            a_core = 0.0
+        else:
+            a_core = sums[t, core] / np.maximum(counts[t, core], 1)
+        fitted[core] = a_core + fit.s * (fit.V @ Ft)
 
         other = np.flatnonzero(elig[t] & finite[t] & (in_window >= min_obs) & (in_window < window))
         if len(other):
             coef = regress_on_factors(x[t - window:t, other], fit.Z @ fit.V, finite[t - window:t, other])
-            fitted[other] = coef[:, 0] + coef[:, 1:] @ Ft
+            if intercept == "trailing":
+                a_other = coef[:, 0]
+            elif intercept == "none":
+                a_other = 0.0
+            else:
+                a_other = sums[t, other] / np.maximum(counts[t, other], 1)
+            fitted[other] = a_other + coef[:, 1:] @ Ft
 
         use = np.isfinite(fitted) & finite[t]
         dY[t, use] = log1p_r[t, use] - np.log1p(np.maximum(rf[t] + fitted[use], -0.99))

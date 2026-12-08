@@ -87,3 +87,26 @@ def test_two_stage_is_causal_and_keeps_delisting_return():
     changed.iloc[301:, 7] += 0.05
     b, _ = two_stage_residuals(balanced_panel(changed, rf, changed.mean(axis=1)), k=3, window=100)
     assert np.array_equal(a.values[:301], b.values[:301], equal_nan=True)
+
+
+def test_two_stage_intercept_variants():
+    """intercept: 'trailing' is the default; 'none' drops the window mean; 'expanding' uses all days before t."""
+    import pytest
+    from residual_reversion.factor_residuals import fit_window, two_stage_residuals
+    from residual_reversion.universe import balanced_panel
+    ret, rf = random_panel(T=320, N=30)
+    panel = balanced_panel(ret, rf, ret.mean(axis=1))
+    default, _ = two_stage_residuals(panel, k=3, window=100)
+    trailing, _ = two_stage_residuals(panel, k=3, window=100, intercept="trailing")
+    none, _ = two_stage_residuals(panel, k=3, window=100, intercept="none")
+    expanding, _ = two_stage_residuals(panel, k=3, window=100, intercept="expanding")
+    assert np.array_equal(default.values, trailing.values, equal_nan=True)
+    t, i = 260, 4
+    x = ret.values - rf.values[:, None]
+    fit = fit_window(x[t - 100:t], np.arange(30), 3)
+    factor_part = fit.s[i] * (fit.V[i] @ (fit.V.T @ ((x[t] - fit.m) / fit.s)))
+    for dY, a in ((trailing, fit.m[i]), (none, 0.0), (expanding, x[:t, i].mean())):
+        expected = np.log1p(ret.iloc[t, i]) - np.log1p(rf.iloc[t] + a + factor_part)
+        assert np.isclose(dY.iloc[t, i], expected, atol=1e-6)
+    with pytest.raises(ValueError):
+        two_stage_residuals(panel, k=3, window=100, intercept="median")

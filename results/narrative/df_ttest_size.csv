@@ -1,0 +1,4 @@
+moves,windows,pass_rate_5pct,se,share_of_null_excess
+gaussian,100000,0.0552,0.0007,0.2742
+t4,100000,0.0580,0.0007,0.4184
+garch_t4,100000,0.0702,0.0008,1.0621
