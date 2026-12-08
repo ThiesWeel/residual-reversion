@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -117,3 +118,17 @@ def test_universe_and_split_settings():
     assert 'start: str = "1999-' in src and 'end: str = "2025-' in src and "Daily CRSP data, 1999 to 2025" in README
     assert 'val_end: str = "2018-12-31"' in src and "test period from 2019" in README
     assert 'window: int = 252' in src and "over the past 252 days" in README
+
+
+def test_bounce_midquote():
+    q = pd.read_csv(NAR / "q6_autocorrelation_midquote.csv")
+    get = lambda kind, lag, period: q[(q.returns == kind) & (q.lag == lag) & (q.period == period)].autocorr.iloc[0]
+    close, mid = "close, days with valid quotes", "midquote, days with valid quotes"
+    all_close = q[(q.returns == "close, all eligible days") & (q.lag == 1) & (q.period == "all")].autocorr.iloc[0]
+    assert f"(lag one autocorrelation {s3(all_close)})" in README
+    assert f"lag 1 moves from {s3(get(close, 1, 'all'))} to {s3(get(mid, 1, 'all'))}" in README
+    late = np.mean([get(mid, 1, p) for p in ("2007-2014", "2015-2018", "2019-2025")])
+    assert f"a one-day reversal of about {s3(late)}" in README
+    early = [1 - get(mid, 1, p) / get(close, 1, p) for p in ("1999-2006", "2007-2014")]
+    later = [1 - get(mid, 1, p) / get(close, 1, p) for p in ("2015-2018", "2019-2025")]
+    assert all(0.2 < x < 0.3 for x in early) and all(abs(x) < 0.1 for x in later)   # "about a quarter before 2015"

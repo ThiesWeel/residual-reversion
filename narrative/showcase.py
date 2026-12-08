@@ -451,27 +451,36 @@ def hero(save=None):
 
 
 def bounce(save=None):
-    """The short bounce: lag 1 to 5 autocorrelation of real daily residual moves, and lag 1 by period."""
+    """The short bounce: lag 1 to 5 autocorrelation of real daily residual moves, and lag 1 by period, from closing
+    prices and from midquotes on the same stock days."""
     plt = _plt()
-    q = pd.read_csv(NAR / "q6_autocorrelation.csv")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.8), gridspec_kw={"width_ratios": [1.3, 1]})
-    a = q[q.period == "all"].sort_values("lag")
-    a1.bar(a.lag, a.autocorr, color=REAL, width=0.6)
-    a1.errorbar(a.lag, a.autocorr, yerr=[a.autocorr - a.lo90, a.hi90 - a.autocorr], fmt="none", color=TEXT, capsize=3)
+    q = pd.read_csv(NAR / "q6_autocorrelation_midquote.csv")
+    kinds = (("close, days with valid quotes", REAL, "closing prices"), ("midquote, days with valid quotes", FOURTH, "midquotes"))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.9), gridspec_kw={"width_ratios": [1.3, 1]})
+    for j, (kind, c, lab) in enumerate(kinds):
+        a = q[(q.returns == kind) & (q.period == "all")].sort_values("lag")
+        x = a.lag + (j - 0.5) * 0.36
+        a1.bar(x, a.autocorr, color=c, width=0.34, label=lab)
+        a1.errorbar(x, a.autocorr, yerr=[a.autocorr - a.lo90, a.hi90 - a.autocorr], fmt="none", color=TEXT, capsize=2)
+        b = q[(q.returns == kind) & (q.lag == 1) & (q.period != "all")]
+        xb = np.arange(len(b)) + (j - 0.5) * 0.36
+        a2.bar(xb, b.autocorr, color=c, width=0.34)
+        a2.errorbar(xb, b.autocorr, yerr=[b.autocorr - b.lo90, b.hi90 - b.autocorr], fmt="none", color=TEXT, capsize=2)
     a1.axhline(0, color=TEXT2, linewidth=0.9)
-    a1.set_xticks(a.lag)
+    a1.set_xticks(range(1, 6))
     a1.set_xlabel("lag (trading days)")
     a1.set_ylabel("autocorrelation of daily\nresidual moves")
     a1.set_title("A move is partly undone the next day, then almost nothing", loc="left")
-    b = q[(q.lag == 1) & (q.period != "all")]
-    a2.bar(b.period, b.autocorr, color=REAL, width=0.6)
-    a2.errorbar(b.period, b.autocorr, yerr=[b.autocorr - b.lo90, b.hi90 - b.autocorr], fmt="none", color=TEXT, capsize=3)
+    a1.legend(fontsize=10, loc="lower right")
     a2.axhline(0, color=TEXT2, linewidth=0.9)
+    a2.set_xticks(range(len(b)), b.period)
     a2.set_ylabel("lag 1 autocorrelation")
     a2.set_title("A step down after 1999 to 2006, flat since", loc="left")
     plt.tight_layout()
-    _source(fig, "CRSP daily data, PCA residuals with k = 18, aggregate results only; 90% intervals from months drawn "
-                 "with replacement (results/narrative/q6_autocorrelation.csv). The null sets every autocorrelation to 0.")
+    _source(fig, "CRSP daily data, PCA residuals with k = 18, aggregate results only; the 95% of stock days with valid "
+                 "closing quotes; midquote residual approximated by swapping the stock's closing return for its midquote "
+                 "return; 90% intervals from months drawn with replacement (results/narrative/q6_autocorrelation_midquote.csv). "
+                 "The null sets every autocorrelation to 0.")
     _out(fig, save)
 
 

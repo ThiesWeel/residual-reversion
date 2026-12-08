@@ -30,9 +30,9 @@ As a forecast of the next moves, OU is about as good on the null as on real data
 
 ### 3. The clearest survivor is a one-day bounce
 
-Real residual moves are partly undone the next day, by about 2% on average (lag one autocorrelation −0.020), with a step down after 1999 to 2006 and flat since, and hardly at all after two days. OU on windows of 60 to 160 days is built for slow reversion to a level, so it cannot forecast with this bounce. Most of it is not the bid-ask bounce in closing prices. Measured from bid-ask midpoints on the same days, lag 1 moves only from −0.018 to −0.014, lag 2 stays at −0.010, and since 2007 the two hardly differ.
+Real residual moves are partly undone the next day, by about 2% on average (lag one autocorrelation −0.020), with a step down after 1999 to 2006 and flat since. This is the classic short-term reversal of individual stocks (Jegadeesh 1990; Lehmann 1990). OU on windows of 60 to 160 days is built for slow reversion to a level, so it cannot forecast with this bounce. Most of it is not the bid-ask bounce in closing prices. Measured from bid-ask midpoints on the same days, lag 1 moves from −0.018 to −0.014, the bid-ask part is about a quarter before 2015 and almost nothing after, and since 2007 what remains is a one-day reversal of about −0.009.
 
-![Left: autocorrelation of daily residual moves at lags 1 to 5. Right: the lag one autocorrelation by period](figures/bounce.png)
+![Left: autocorrelation of daily residual moves at lags 1 to 5, from closing prices and from midquotes. Right: the lag one autocorrelation by period, from both](figures/bounce.png)
 
 ### 4. The residualization shapes the answer
 
