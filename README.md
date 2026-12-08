@@ -127,7 +127,7 @@ The residual also depends on the market's path. The PCA on a day looks back 252 
 <details markdown="1">
 <summary><strong>3. How we tested without a ground truth</strong></summary>
 
-We run the same pipeline on the real residuals and on the null, the same residuals with a random sign on every daily move. The null keeps the size of every move, and with it volatility clustering and fat tails, and removes the direction, and with it reversion.
+We run the same pipeline on the real residuals and on the null of figure 1.
 
 
 Whatever a model finds in the null is not reversion, so only real minus null counts. To check the test's strength, we planted reversion with a 6.6-day half life ($b = 0.9$) in a fifth of the stocks of simulated markets. In a market of 300 stocks and 13 factors the test finds it 80% of the time from an OU share (the part of those stocks' residual that reverts) of about 0.36 on the true residual, and about 0.5 after our PCA step. That is large for daily data. In a one-factor market of 370 stocks the true residual gets there at 0.3.

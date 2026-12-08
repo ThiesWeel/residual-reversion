@@ -85,6 +85,9 @@ def build_panel(pc: PanelConfig = PanelConfig(), db_path=CRSP_DB_PATH) -> Panel:
     ret = ret.reindex(dates)
     sic = df.pivot(index="dlycaldt", columns="permno", values="siccd").astype(float)
     sic.index = pd.to_datetime(sic.index)
+    # Codes are forward filled, and a stock's first known code also fills the days before it (bfill): a small
+    # look-ahead on days with a return but no code yet. Only the FF12 industry residualizations and inputs built
+    # from them use these codes; the PCA residuals (k = 18) behind the published results do not.
     sic = sic.reindex(dates)[ret.columns].ffill().bfill().fillna(0).values
 
     was_top = np.zeros(ret.shape, dtype=bool)

@@ -232,3 +232,16 @@ def test_synthetic_null_z():
     z = pd.read_csv(NAR / "null_window_z.csv")
     m = z[z.residual == "pca"].groupby("window").pooled_z.mean()
     assert f"is ${m[60]:.2f}$, ${m[116]:.2f}$ and ${m[160]:.2f}$ at 60, 116 and 160 days" in README
+
+
+def test_paired_test_confirmations():
+    S = NAR / "cnn_assess" / "search"
+    hold, early, late = (load(S / f) for f in ("confirm_paired_cnn.json", "confirm_early_cnn_base.json", "confirm_late_cnn.json"))
+    h = hold["d_on_real"]
+    assert f"It held at {s3(h['value'])} ({s3(h['ci90'][0])} to {s3(h['ci90'][1])}) on {hold['n_stocks']['real']} stocks no model had seen" in README
+    for d, period in ((early, "1985 to 1998"), (late, "2019 to 2025")):
+        e = d["ensemble"]
+        assert (f"{s3(e['d_on_real'])} ({s3(e['d_on_real_ci90'][0])} to {s3(e['d_on_real_ci90'][1])}) on "
+                f"{d['n_windows']['real']:,} windows of {d['n_stocks']['real']:,} stocks from {period}") in README
+    seeds = load(S / "confirm_paired_cnn_seeds.json")["d_on_real_by_seed"]
+    assert f"ranges from {s3(min(seeds))} to {s3(max(seeds))} on the holdout" in README
