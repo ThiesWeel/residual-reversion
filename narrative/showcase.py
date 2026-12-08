@@ -412,8 +412,8 @@ SIM_OU, SIM_START, SIM_STOCK, SIM_Q = 0.3, 252, 7, 20
 def hero(save=None):
     """Figure 1: OU as a forecaster (left) and as a ranker of closure, with the CNN (right)."""
     plt = _plt()
-    g = pd.read_csv(NAR / "q6_null_grid.csv")
-    g["gap"] = g.real_pooled - g.sign_flip_pooled
+    g = pd.read_csv(NAR / "q6_null_grid_19.csv")
+    g["gap"] = g.real_pooled - g.null_mean
     m = _json(PICK)["metrics"]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.3), gridspec_kw={"width_ratios": [1.55, 1]})
     combos = [tuple(r) for r in g[["W", "H"]].drop_duplicates().values]
@@ -421,8 +421,12 @@ def hero(save=None):
     for j, (fit, mk, c, lab) in enumerate((("no detrending", "o", REAL, "OU fit as is"),
                                             ("detrended (D1 c, D2 a)", "s", FOURTH, "OU fit with a trend term"))):
         s = g[g.fit == fit].set_index(["W", "H"]).loc[combos]
-        a1.errorbar(x + (j - 0.5) * 0.22, s.gap, yerr=s.sign_flip_pooled_spread / 2, fmt=mk, color=c, capsize=2,
-                    markersize=5, label=lab)
+        xx = x + (j - 0.5) * 0.22
+        out = ((s.p_above <= 0.05) | (s.p_below <= 0.05)).to_numpy()
+        a1.errorbar(xx, s.gap, yerr=s.null_sd, fmt="none", ecolor=c, capsize=2)
+        a1.plot(xx[~out], s.gap[~out], mk, color=c, mfc="white", markersize=5, label=lab)
+        a1.plot(xx[out], s.gap[out], mk, color=c, markersize=5)
+    a1.plot([], [], "o", color=TEXT2, markersize=5, label="filled: real beyond all 19 null draws")
     a1.axhline(0, color=NULL, linewidth=1.3, label="the null (no reversion)")
     a1.set_xticks(x, [f"{w}/{h}" for w, h in combos], fontsize=10)
     a1.set_xlabel("fit window / forecast horizon (trading days)")
@@ -440,11 +444,11 @@ def hero(save=None):
     a2.set_yticks(range(len(rows)), [r[0] for r in rows])
     a2.set_ylim(len(rows) - 0.4, -0.6)
     a2.set_xlabel("difference in rank correlation with how far the gap closes\n(test period, 90% interval)")
-    a2.set_title("Ranking how far a stretched spread closes:\nOU beats the null; the CNN gains as much on the null", loc="left")
+    a2.set_title("Ranking how far a stretched spread closes:\nOU above the null; the CNN gains as much on the null", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, aggregate results only. Left: pooled skill of per stock OU forecasts against a random "
-                 "walk, real minus the sign flip null (results/narrative/q6_null_grid.csv); bars: half the range of 2 null "
-                 "draws on a 1,600 stock subsample. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
+                 "walk, real minus the mean of 19 sign flip null draws (results/narrative/q6_null_grid_19.csv); bars: one "
+                 "standard deviation of the null draws, on a 1,600 stock subsample. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
                  "development data (results/narrative/cnn_crsp/v2/explore/test_pick.json).")
     _out(fig, save)
 

@@ -65,19 +65,36 @@ def test_closure_baseline():
 
 
 def test_forecast_skill_grid():
-    g = pd.read_csv(NAR / "q6_null_grid.csv")
-    g["gap"] = g.real_pooled - g.sign_flip_pooled
+    g = pd.read_csv(NAR / "q6_null_grid_19.csv")
+    g["gap"] = g.real_pooled - g.null_mean
     short = g[g.W <= 60].gap
     long_ = g[(g.W == 252) & (g.H == 21) & (g.fit == "detrended (D1 c, D2 a)")].gap.iloc[0]
-    assert (f"stays between {s3(short.min())} and {s3(short.max())} up to 60-day windows, and falls to {s3(long_)} "
+    assert (f"stays between {s3(short.min())} and {s3(short.max())} up to 60-day windows and falls to {s3(long_)} "
             f"at 252 days") in README
+    above, below = int((g.p_above <= 0.05).sum()), int((g.p_below <= 0.05).sum())
+    assert len(g) == 24 and (g.draws == 19).all()
+    assert f"real is above all of them in {above} of 24 combinations" in README
+    assert f"below all of them in {below}, including every 252-day fit" in README
+    assert (g[g.W == 252].p_below <= 0.05).all()
+    assert f"and in between in {24 - above - below}" in README
+    old = pd.read_csv(NAR / "q6_null_grid.csv").set_index(["W", "H", "fit"])      # the first two draws reproduce it
+    assert np.allclose(g.set_index(["W", "H", "fit"]).real_pooled, old.real_pooled.loc[g.set_index(["W", "H", "fit"]).index], atol=1e-6)
+
+
+def test_intercept_null_check():
+    d = pd.read_csv(NAR / "null_window_intercept.csv")
+    none = d[d.variant == "none"].groupby("window").pooled_z.mean()
+    true = pd.read_csv(NAR / "null_window_z.csv").query("residual == 'true'").groupby("window").pooled_z.mean()
+    assert len(d) == 90
+    assert f"Without it $z$ is ${none[60]:+.2f}$, ${none[116]:.2f}$ and ${none[160]:.2f}$" in README
+    assert (none - true).abs()[[116, 160]].min() > 2 / np.sqrt(10)    # the rule fixed before the run: not the whole cause
 
 
 def test_network_setup():
     cfg = PICK["cfg"]
     assert f"over the next {cfg['H']} days, from the 116 fit days of each {cfg['N']}-day window of the spread" in README
     assert PICK["name"] == "screen_al" and cfg["arch"] == "cnn"
-    assert "picked one setup on the development data, a CNN on windows that pass Avellaneda and Lee's filter" in README
+    assert "picked one setup on the development data, a CNN on windows that pass a screen adapted from Avellaneda and Lee" in README
 
 
 def test_test_period_result():
