@@ -68,14 +68,16 @@ def test_forecast_skill_grid():
 
 def test_network_setup():
     cfg = PICK["cfg"]
-    assert f"over the next {cfg['H']} days, from {cfg['N']}-day windows of the spread" in README
+    assert f"over the next {cfg['H']} days, from the 116 fit days of each {cfg['N']}-day window of the spread" in README
     assert PICK["name"] == "screen_al" and cfg["arch"] == "cnn"
     assert "picked one setup on the development data, a CNN on windows that pass Avellaneda and Lee's filter" in README
 
 
 def test_test_period_result():
-    assert (f"On the test period it beat OU by {s3(mean(DIFF['cnn minus closure, real']))} on real data but by "
-            f"{s3(mean(DIFF['cnn minus closure, null']))} on the null, so it fails the rule.") in README
+    t = DIFF["cnn real minus null, given trend"]
+    assert (f"its edge over the null does not survive trend strength ({s3(mean(t))}, interval {interval(t)}). "
+            f"Its real minus null, {s3(mean(DIFF['cnn real minus null']))}, is also smaller than OU's "
+            f"{s3(mean(DIFF['closure real minus null']))}.") in README
     assert PICK["verdict"]["counts"] is False and PICK["verdict"]["beats_null_given_trend"] is False
 
 

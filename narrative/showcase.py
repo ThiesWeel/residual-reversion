@@ -443,8 +443,8 @@ def hero(save=None):
     a2.set_title("Ranking how far a stretched spread closes:\nOU beats the null; the CNN gains as much on the null", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, aggregate results only. Left: pooled skill of per stock OU forecasts against a random "
-                 "walk, real minus the sign flip null (results/narrative/q6_null_grid.csv); bars: spread of the null "
-                 "draws. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
+                 "walk, real minus the sign flip null (results/narrative/q6_null_grid.csv); bars: half the range of 2 null "
+                 "draws on a 1,600 stock subsample. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
                  "development data (results/narrative/cnn_crsp/v2/explore/test_pick.json).")
     _out(fig, save)
 
