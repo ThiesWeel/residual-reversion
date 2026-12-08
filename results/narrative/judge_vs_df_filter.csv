@@ -1,0 +1,19 @@
+measure,score,value,lo90,hi90,draws
+"rho(score, a), real windows",R,0.24950,,,
+"rho(score, a), real windows",N,0.24500,,,
+"rho(score, a), real windows",DF,-0.00347,,,
+"rho(score, a), null windows",R,0.26351,,,
+"rho(score, a), null windows",N,0.26218,,,
+"rho(score, a), null windows",DF,-0.00077,,,
+DD,,-0.01131,-0.02429,0.00082,1000.00000
+"real: rho(R,a) - rho(DF,a)",,0.25297,0.24333,0.26153,1000.00000
+"null: rho(R,a) - rho(DF,a)",,0.26428,0.25495,0.27396,1000.00000
+"real: d = rho(R,a) - rho(N,a)",,0.00450,0.00318,0.00579,1000.00000
+"closure ranking, all real windows",,0.26727,,,
+"closure ranking, best half of real windows",R,0.31340,,,
+"closure ranking, best half of real windows",N,0.31082,,,
+"closure ranking, best half of real windows",DF,0.29731,,,
+"closure ranking, all null windows",,0.24532,,,
+"closure ranking, best half of null windows",R,0.30683,,,
+"closure ranking, best half of null windows",N,0.30443,,,
+"closure ranking, best half of null windows",DF,0.27988,,,
