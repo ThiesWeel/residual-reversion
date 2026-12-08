@@ -428,7 +428,7 @@ def hero(save=None):
         a1.plot(xx[out], s.gap[out], mk, color=c, markersize=5)
     a1.plot([], [], "o", color=TEXT2, markersize=5, label="filled: real beyond all 19 null draws")
     a1.axhline(0, color=NULL, linewidth=1.3, label="the null (no reversion)")
-    a1.set_xticks(x, [f"{w}/{h}" for w, h in combos], fontsize=10)
+    a1.set_xticks(x, [f"{w}/{h}" for w, h in combos], fontsize=8.5)
     a1.set_xlabel("fit window / forecast horizon (trading days)")
     a1.set_ylabel("forecast skill, real minus null")
     a1.set_title("Forecasting where a spread goes:\nclose to the null, worse at long windows", loc="left")
@@ -440,16 +440,21 @@ def hero(save=None):
             ("CNN minus OU, null", dd["cnn minus closure, null"], NULL))
     for i, (name, v, c) in enumerate(rows):
         a2.errorbar(v[0], i, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt="o", color=c, capsize=3, markersize=7)
+    both = pd.read_csv(NAR / "closure_stock_interval.csv").set_index("bootstrap").loc["stocks and months"]
+    a2.errorbar(both.gap, 0.28, xerr=[[both.gap - both.lo90], [both.hi90 - both.gap]], fmt="none", ecolor=TEXT2,
+                capsize=3, linewidth=1)
+    a2.text(both.gap, 0.36, "stocks and months resampled", ha="center", va="top", fontsize=8, color=TEXT2)
     a2.axvline(0, color=TEXT2, linewidth=0.9)
     a2.set_yticks(range(len(rows)), [r[0] for r in rows])
     a2.set_ylim(len(rows) - 0.4, -0.6)
-    a2.set_xlabel("difference in rank correlation with how far the gap closes\n(test period, 90% interval)")
+    a2.set_xlabel("difference in rank correlation with how far the gap closes\n(test period, 90% interval from test months)")
     a2.set_title("Ranking how far a stretched spread closes:\nOU above the null; the CNN gains as much on the null", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, aggregate results only. Left: pooled skill of per stock OU forecasts against a random "
                  "walk, real minus the mean of 19 sign flip null draws (results/narrative/q6_null_grid_19.csv); bars: one "
                  "standard deviation of the null draws, on a 1,600 stock subsample. Right: one run on the test period, from 2019, of the OU closure baseline and of the CNN picked on "
-                 "development data (results/narrative/cnn_crsp/v2/explore/test_pick.json).")
+                 "development data (results/narrative/cnn_crsp/v2/explore/test_pick.json); bars resample test months, the grey "
+                 "bar under OU resamples stocks and months together (results/narrative/closure_stock_interval.csv).")
     _out(fig, save)
 
 

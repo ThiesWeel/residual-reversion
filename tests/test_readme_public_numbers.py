@@ -53,7 +53,7 @@ def test_closure_baseline():
     d = DIFF["closure real minus null"]
     assert (f"it does better, {m['real']['closure_spearman'][0]:.3f} against {m['sign_flip']['closure_spearman'][0]:.3f} "
             f"on the null in the test period") in README
-    assert f"The difference, {s3(mean(d))}, is what the null cannot explain." in README
+    assert f"The difference, {s3(mean(d))}, the closure edge, is what the null cannot explain." in README
     assert f"Resampling test months gives a 90% interval of {interval(d)}" in README
     ci = pd.read_csv(NAR / "closure_stock_interval.csv").set_index("bootstrap")
     assert np.allclose(ci.gap, mean(d), atol=5e-4)
@@ -77,6 +77,14 @@ def test_forecast_skill_grid():
     assert f"below all of them in {below}, including every 252-day fit" in README
     assert (g[g.W == 252].p_below <= 0.05).all()
     assert f"and in between in {24 - above - below}" in README
+    raw, det = "no detrending", "detrended (D1 c, D2 a)"
+    cells = lambda m: {(r.W, r.H, r.fit) for r in g[m].itertuples()}      # each cell the README names, by name
+    assert cells(g.p_above <= 0.05) == {(30, 21, raw), (60, 21, raw), (60, 1, det)}
+    assert "(30 and 60-day fits forecasting 21 days without a trend term, and 60-day fits forecasting 1 day with one)" in README
+    assert cells(g.p_below <= 0.05) == ({(252, h, f) for h in (1, 5, 21) for f in (raw, det)}
+                                        | {(126, 5, raw), (126, 5, det), (126, 21, det), (60, 5, raw)})
+    assert ("(every 252-day fit, 126-day fits forecasting 5 days, or 21 days with a trend term, and 60-day fits "
+            "forecasting 5 days without one)") in README
     old = pd.read_csv(NAR / "q6_null_grid.csv").set_index(["W", "H", "fit"])      # the first two draws reproduce it
     assert np.allclose(g.set_index(["W", "H", "fit"]).real_pooled, old.real_pooled.loc[g.set_index(["W", "H", "fit"]).index], atol=1e-6)
 
@@ -87,7 +95,9 @@ def test_intercept_null_check():
     true = pd.read_csv(NAR / "null_window_z.csv").query("residual == 'true'").groupby("window").pooled_z.mean()
     assert len(d) == 90
     assert f"Without it $z$ is ${none[60]:+.2f}$, ${none[116]:.2f}$ and ${none[160]:.2f}$" in README
-    assert (none - true).abs()[[116, 160]].min() > 2 / np.sqrt(10)    # the rule fixed before the run: not the whole cause
+    assert (none - true).abs()[[116, 160]].min() > 2 / np.sqrt(10)    # the rule fixed before the run: not the main cause
+    assert "By the rule we fixed before the run it is not the main cause" in README
+    assert f"closer to the true residual's ${true[60]:+.2f}$, ${true[116]:+.2f}$ and ${true[160]:+.2f}$" in README
 
 
 def test_network_setup():
@@ -217,7 +227,7 @@ def test_eligibility_condition():
     lost = e[(e.part == "test") & (e.what == "windows, real")].share_lost_to_rule.iloc[0]
     assert f"That drops {lost:.1%} of the test windows" in README
     g = e[(e.part == "test") & (e.bootstrap == "months")].set_index("what").gap
-    assert (f"the gap is {s3(g['closure gap, universe through the last fit day'])} instead of "
+    assert (f"the closure edge is {s3(g['closure gap, universe through the last fit day'])} instead of "
             f"{s3(g['closure gap, published rule'])}") in README
 
 
