@@ -1,0 +1,4 @@
+moves,windows,mean_phi_hat,mean_T_bias,share_admissible
+gaussian,100000,0.9133,-5.1162,0.7806
+t4,100000,0.9141,-5.0704,0.7767
+garch_t4,100000,0.9108,-5.2599,0.7812
