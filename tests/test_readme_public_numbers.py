@@ -94,10 +94,10 @@ def test_intercept_null_check():
     none = d[d.variant == "none"].groupby("window").pooled_z.mean()
     true = pd.read_csv(NAR / "null_window_z.csv").query("residual == 'true'").groupby("window").pooled_z.mean()
     assert len(d) == 90
-    assert f"Without it $z$ is ${none[60]:+.2f}$, ${none[116]:.2f}$ and ${none[160]:.2f}$" in README
+    assert f"Without it $z$ moves most of the way back, to ${none[60]:+.2f}$, ${none[116]:.2f}$ and ${none[160]:.2f}$" in README
     assert (none - true).abs()[[116, 160]].min() > 2 / np.sqrt(10)    # the rule fixed before the run: not the main cause
-    assert "By the rule we fixed before the run it is not the main cause" in README
-    assert f"closer to the true residual's ${true[60]:+.2f}$, ${true[116]:+.2f}$ and ${true[160]:+.2f}$" in README
+    assert "not all the way at 116 and 160 days, so the trailing mean is part of the cause, not all of it" in README
+    assert f"against the true residual's ${true[60]:+.2f}$, ${true[116]:+.2f}$ and ${true[160]:+.2f}$" in README
 
 
 def test_network_setup():
@@ -178,7 +178,9 @@ def test_dickey_fuller_size():
     d = pd.read_csv(NAR / "df_ttest_size.csv").set_index("moves")
     g = d.loc["gaussian"]
     assert f"On Gaussian random walks of 60 days it passes {100 * g.pass_rate_5pct:.1f}%" in README
-    assert 0.2 < g.share_of_null_excess < 0.3 and "about a quarter of the excess comes from the asymptotic p-values" in README
+    excess = 6.9 - 5.0                                   # the null's pass rate in README minus the nominal 5%
+    asym = 100 * g.pass_rate_5pct - 5.0
+    assert f"so {asym:.1f} of the {excess:.1f} extra percentage points come from the asymptotic p-values and {excess - asym:.1f} from fat-tailed" in README
 
 
 def test_judge_against_dickey_fuller():
@@ -218,8 +220,8 @@ def test_dickey_fuller_power():
     assert f"$-{abs(get(60, 1.0, 'mean_T_bias')):.1f}$ on 60 days" in README
     assert round(1 / get(60, 0.9, "reject_rate")) == 5 and round(1 / get(60, 0.95, "reject_rate")) == 10
     assert "about 1 time in 5" in README and "about 1 time in 10" in README
-    assert (f"to {get(116, 0.9, 'reject_rate'):.0%} and {get(160, 0.9, 'reject_rate'):.0%} "
-            f"for $\\phi = 0.9$ at 116 and 160 days") in README
+    assert (f"with 116 and 160 days it detects the one-week spread {get(116, 0.9, 'reject_rate'):.0%} and "
+            f"{get(160, 0.9, 'reject_rate'):.0%} of the time") in README
 
 
 def test_eligibility_condition():
@@ -235,7 +237,7 @@ def test_dickey_fuller_filter_pass_rates():
     q = pd.read_csv(NAR / "q7_gated.csv")
     a = q[(q.gate == "adf") & (q.period == "all") & (q.fit == "detrended (D1 c, D2 a)")].set_index("kind").pass_rate
     assert f"it passes {100 * a['sign_flip']:.1f}% of null windows instead of 5%" in README
-    assert f"Real windows pass {100 * a['real']:.1f}% of the time against {100 * a['sign_flip']:.1f}% on the null" in README
+    assert f"Real windows pass only slightly more often than null windows ({100 * a['real']:.1f}% against {100 * a['sign_flip']:.1f}%)" in README
 
 
 def test_synthetic_null_z():
