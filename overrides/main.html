@@ -2,7 +2,7 @@
 
 {% block analytics %}
   {{ super() }}
-  <!-- Page view counts, without cookies or personal data: https://www.goatcounter.com -->
+  <!-- Page view counts, without cookies or personal data: https://www.goatcounter.com (script served from this site, docs/js/pv.js) -->
   <script data-goatcounter="https://thiesweel.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+          async src="{{ 'js/pv.js' | url }}"></script>
 {% endblock %}
