@@ -11,6 +11,7 @@ use_directory_urls: false
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.tabs
     - navigation.top
@@ -92,4 +93,4 @@ extra_javascript:
   - js/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
-copyright: Data source CRSP, Center for Research in Security Prices, via Wharton Research Data Services. Only aggregates and figures are shown; no CRSP data is published.
+copyright: Data source CRSP, Center for Research in Security Prices, via Wharton Research Data Services. Only aggregates and figures are shown; no CRSP data is published. Page views are counted with GoatCounter, without cookies or personal data.
