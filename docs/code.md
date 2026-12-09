@@ -22,4 +22,4 @@ The main files are shown in full on this site, under Code in the menu, and every
 
 ## Tests
 
-* [`tests/`](https://github.com/ThiesWeel/residual-reversion/tree/main/tests), unit tests, and [`tests/test_readme_public_numbers.py`](https://github.com/ThiesWeel/residual-reversion/blob/main/tests/test_readme_public_numbers.py), which checks every number on the overview page against its results file.
+* [`tests/`](https://github.com/ThiesWeel/residual-reversion/tree/main/tests), unit tests, and [`tests/test_readme_public_numbers.py`](https://github.com/ThiesWeel/residual-reversion/blob/main/tests/test_readme_public_numbers.py), which checks the numbers on the overview page against their results files.

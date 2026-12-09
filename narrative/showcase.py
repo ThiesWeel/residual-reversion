@@ -613,14 +613,14 @@ def power(save=None):
     pc = pc[(pc.source == "synthetic") & (pc.fit == "d1c_d2a")].sort_values("pi")
     pp = pd.read_csv(NAR / "power_pca.csv").query("kind == 'constant' and residual == 'pca'").sort_values("pi")
     fig, ax = plt.subplots(figsize=(9.5, 3.9))
-    ax.plot(pc.pi, pc.pooled_detect_rate, "o-", color=REAL, label="true residual, market of real-data size")
-    ax.plot(pp.pi, pp.pooled_detect_rate, "s-", color=FOURTH, label="after my PCA pipeline (smaller market)")
+    ax.plot(pc.pi, pc.pooled_detect_rate, "o-", color=REAL, label="true residual, one-factor market of 370 stocks")
+    ax.plot(pp.pi, pp.pooled_detect_rate, "s-", color=FOURTH, label="after our PCA step, 300 stocks and 14 factors")
     _thresholds(ax)
     ax.set_xlim(-0.02, 0.63)
     ax.set_ylim(-0.03, 1.05)
     ax.set_xlabel("strength of the planted reversion (OU share of the residual, in a fifth of the stocks)")
     ax.set_ylabel("share of simulated markets\nwhere real beats the null")
-    ax.set_title("How strong reversion must be before my test sees it", loc="left")
+    ax.set_title("How strong reversion must be before our test sees it", loc="left")
     ax.legend(fontsize=10, loc="lower right", bbox_to_anchor=(1.0, 0.1))
     plt.tight_layout()
     _source(fig, "synthetic markets with planted OU reversion of known strength (results/narrative/power_curve.csv, "
@@ -700,10 +700,10 @@ def judge(save=None):
     ax.axvline(0, color=TEXT2, lw=0.9, ls="--")
     ax.set_yticks(range(len(paired)), [p[0] for p in paired])
     ax.set_ylim(len(paired) - 0.5, -0.5)
-    ax.set_xlabel("real trained minus null trained CNN\non the same real windows (90% interval)")
+    ax.set_xlabel("real-trained minus null-trained\nCNN judge, on the same real windows\n(90% interval)")
     ax.set_title("Paired test", loc="left")
     plt.tight_layout()
-    _source(fig, "CRSP development data and three untouched sets; synthetic control with a visible switch in OU's accuracy "
+    _source(fig, "CRSP development data and three sets outside the search; synthetic control with a visible switch in OU's accuracy "
                  "(narrative/cnn_assess; results/narrative/cnn_assess).")
     _out(fig, save)
 
@@ -1135,7 +1135,7 @@ def _found_methods(a1):
 def _found_conditions(a2):
     labels, i = [], 0
     for fname, suf in (("no detrending", ""), ("detrended", "_d1c_d2a")):
-        for model, mname in (("c", "logistic"), ("gbdt_c", "boosting")):
+        for model, mname in (("c", "logistic"), ("gbdt_c", "gradient-boosted trees")):
             for k, (kind, c, lab) in enumerate((("real", REAL, "real"), ("null", NULL, "null"))):
                 tag = f"pca18{'_null' if kind == 'null' else ''}{suf}"
                 r = pd.read_csv(NAR / f"env_models_{tag}.csv").set_index("model").loc[model]

@@ -220,7 +220,7 @@ def test_dickey_fuller_power():
     assert f"$-{abs(get(60, 1.0, 'mean_T_bias')):.1f}$ on 60 days" in README
     assert round(1 / get(60, 0.9, "reject_rate")) == 5 and round(1 / get(60, 0.95, "reject_rate")) == 10
     assert "about 1 time in 5" in README and "about 1 time in 10" in README
-    assert (f"with 116 and 160 days it detects the one-week spread {get(116, 0.9, 'reject_rate'):.0%} and "
+    assert (f"With 116 and 160 days it detects the one-week spread {get(116, 0.9, 'reject_rate'):.0%} and "
             f"{get(160, 0.9, 'reject_rate'):.0%} of the time") in README
 
 
