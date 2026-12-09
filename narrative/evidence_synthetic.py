@@ -175,7 +175,7 @@ def e0_power_regime():
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.3), sharey=True)
     titles = {"true": "true residual, CRSP size (6,791 days, 370 stocks)",
-              "pca": "through the PCA pipeline (2,520 days, 300 stocks, 13 factors)"}
+              "pca": "through the PCA pipeline (2,520 days, 300 stocks, 14 factors)"}
     series = (("switching", "pooled", REAL, "-", "switching: OU only in stress, all days"),
               ("switching", "pooled_cond", REAL, "--", "switching: high volatility days only"),
               ("constant", "pooled", FOURTH, "-", "constant OU, same time average share: all days"),

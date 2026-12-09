@@ -1,7 +1,7 @@
 """Null check at three fit window lengths (synthetic markets only, no CRSP).
 
 The 10 markets with no reversion of power_pca.py (pi = 0, seeds 7000 to 7009, 10 years, 300 stocks,
-13 factors) are rebuilt with the same seeds. For each market, OU's pooled forecast skill against
+14 factors) are rebuilt with the same seeds. For each market, OU's pooled forecast skill against
 19 sign flips is tested on the true residual and on the residual after the two stage PCA, with
 OU fit windows of 60, 116 and 160 days and a 10 day forecast horizon. Without reversion z should be
 about 0 at every window length.

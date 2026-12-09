@@ -2,7 +2,7 @@
 
 Two arms, as in E0:
   true  CRSP size (6,791 days, 370 stocks), true residual; as narrative/power_check.py
-  pca   10 years, 300 stocks, 13 true factors, residual from two_stage_residuals(k = 14); as narrative/power_pca.py
+  pca   10 years, 300 stocks, 14 true factors, residual from two_stage_residuals(k = 14); as narrative/power_pca.py
 Two kinds of planted OU, each in the first 20% of the stocks:
   switching  simulate_market_regime: OU share pi_stress on stress days, 0 on calm days, GARCH variance
   constant   the existing simulator (as power_check.planted_market and power_pca's constant kind) at the

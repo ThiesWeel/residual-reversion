@@ -38,7 +38,7 @@ The constant case at $\bar\pi = 0$ is E0's no skill case and is not rerun.
 ## Arms, sizes, statistics, tests
 
 * **True residual** at CRSP size: 6,791 days, 370 stocks, as `power_check.py` (one market factor; only the residual is tested).
-* **Through the PCA pipeline**: 2,520 days, 300 stocks, 13 true factors, `two_stage_residuals` with $k = 14$, as `power_pca.py`. The smaller size is E0's for this arm (run time).
+* **Through the PCA pipeline**: 2,520 days, 300 stocks, 14 true factors, `two_stage_residuals` with $k = 14$, as `power_pca.py`. The smaller size is E0's for this arm (run time).
 * **Fit:** $W = 60$, $H = 5$, $L = 126$, local detrending (D1 c, D2 a): power_check.py's main setting.
 * **Statistics:** power_check.py's pooled skill $1 - \sum e_{OU} / \sum e_{RW}$ and persistence, computed exactly as there (tested equal); plus the **conditional pooled skill**: the same ratio over the forecast days whose market wide residual volatility (root mean square of all residual returns over the trailing 20 days, known on the forecast day) is in the top 15% of the sample. It uses no regime label. It depends only on $|dY|$, so every sign flip has the same days (tested), and the test stays exact.
 * **Test:** power_check.py's sign flip randomization test, 19 flips, detected if $p = (1 + \#\{\text{flip} \geq \text{real}\})/20 \leq 0.05$, one sided.
