@@ -104,7 +104,7 @@ def test_network_setup():
     cfg = PICK["cfg"]
     assert f"over the next {cfg['H']} days, from the 116 fit days of each {cfg['N']}-day window of the spread" in README
     assert PICK["name"] == "screen_al" and cfg["arch"] == "cnn"
-    assert "picked one setup on the development data, a CNN on windows that pass a screen adapted from Avellaneda and Lee" in README
+    assert "we picked one setup, a CNN on windows that pass a screen adapted from Avellaneda and Lee" in README
 
 
 def test_test_period_result():
@@ -189,7 +189,7 @@ def test_judge_against_dickey_fuller():
     r, df = get("rho(score, a), real windows", "R").value, get("rho(score, a), real windows", "DF").value
     assert f"(rank correlation {r:.2f} against {abs(df):.2f})" in README
     dd = get("DD")
-    assert f"(difference {s3(dd.value)}, 90% interval {s3(dd.lo90)} to {s3(dd.hi90)};" in README
+    assert f"Real lead minus null lead is {s3(dd.value)} (90% interval {s3(dd.lo90)} to {s3(dd.hi90)} when we resample stocks;" in README
     assert not (dd.value > 0 and dd.lo90 > 0) and "it does not beat the test" in README
 
 
@@ -207,8 +207,8 @@ def test_judge_reads_ou_bet_and_selection():
     j = pd.read_csv(NAR / "judge_vs_df_filter.csv")
     best = lambda sc: j[(j.measure == "closure ranking, best half of real windows") & (j.score == sc)].value.iloc[0]
     every = j[j.measure == "closure ranking, all real windows"].value.iloc[0]
-    assert (f"OU's closure ranking rises from {every:.3f} to {best('R'):.3f} with the judge trained on real data, "
-            f"and to {best('N'):.3f} with the one trained on the null") in README
+    assert (f"OU's closure ranking rises from {every:.3f} (all windows) to {best('R'):.3f} with the judge trained on real data" in README
+            and f"and to {best('N'):.3f} with the one trained on the null" in README)
 
 
 
