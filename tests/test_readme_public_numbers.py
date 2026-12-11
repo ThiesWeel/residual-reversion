@@ -180,7 +180,7 @@ def test_dickey_fuller_size():
     assert f"On Gaussian random walks of 60 days it passes {100 * g.pass_rate_5pct:.1f}%" in README
     excess = 6.9 - 5.0                                   # the null's pass rate in README minus the nominal 5%
     asym = 100 * g.pass_rate_5pct - 5.0
-    assert f"so {asym:.1f} of the {excess:.1f} extra percentage points come from the asymptotic p-values and {excess - asym:.1f} from fat-tailed" in README
+    assert f"so {asym:.1f} of the {excess:.1f} extra percentage points come from the large-sample p-values and most of the other {excess - asym:.1f} most likely from the volatility clusters" in README
 
 
 def test_judge_against_dickey_fuller():
@@ -217,10 +217,10 @@ def test_dickey_fuller_power():
     get = lambda w, phi, col: d[(d.window == w) & np.isclose(d.phi, phi)][col].iloc[0]
     assert (f"$T(\\hat\\phi - 1) < {get(60, 0.9, 'bar_5pct'):.1f}$, that is when "
             f"$\\hat\\phi < {get(60, 0.9, 'phi_hat_bar'):.2f}$") in README
-    assert f"$-{abs(get(60, 1.0, 'mean_T_bias')):.1f}$ on 60 days" in README
+    assert f"$-{abs(get(60, 1.0, 'mean_T_bias')):.1f}$ on 60-day windows" in README
     assert round(1 / get(60, 0.9, "reject_rate")) == 5 and round(1 / get(60, 0.95, "reject_rate")) == 10
     assert "about 1 time in 5" in README and "about 1 time in 10" in README
-    assert (f"With 116 and 160 days it detects the one-week spread {get(116, 0.9, 'reject_rate'):.0%} and "
+    assert (f"With 116 and 160 days it detects the $\\phi = 0.9$ spread {get(116, 0.9, 'reject_rate'):.0%} and "
             f"{get(160, 0.9, 'reject_rate'):.0%} of the time") in README
 
 
