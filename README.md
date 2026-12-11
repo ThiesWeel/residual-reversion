@@ -5,10 +5,10 @@
 **In short.**
 
 * We test the classic statistical arbitrage recipe, PCA residuals and an OU fit on each, on the largest 25% of US common stocks each day from 1999 to 2025, delisted stocks included, and read every result against a null that gives each daily residual move a random sign.
-* Most apparent reversion is estimation bias. A random walk fitted on 60 days looks mean reverting 77% of the time, and the null shows the same reversion as the real data.
-* What survives is small. OU's ranking of which stretched spreads close beats the null by +0.059, which is not distinguishable from 0 once stocks and months are both resampled. Residual moves are partly undone the next day (lag one autocorrelation −0.020), too fast for OU.
-* Networks on top of OU (CNN, TCN, GRU, transformer and gradient-boosted trees) learn almost nothing the null cannot explain. A paired test leaves a small edge of +0.004 to +0.006.
-* The residualization, a rolling PCA, shapes the answer more than any model on top. A residualization we can trust is the next step.
+* Most apparent reversion is estimation bias. A random walk fitted on 60 days looks mean reverting 77% of the time, and the null shows the same reversion as the real data. But the null removes more than reversion. The sign flip also takes out momentum, skew and moves shared across stocks, and it cannot see what the PCA adds, so real minus null is not only reversion. Sharper nulls would separate these, namely a flip shared by all stocks on a date, a null that keeps the asymmetry between up and down moves, and the PCA rerun on flipped returns.
+* What survives is small. OU's ranking of which stretched spreads close beats the null by +0.059, which is not distinguishable from 0 once stocks and months are both resampled. Residual moves are partly undone the next day (lag one autocorrelation −0.020), too fast for OU. Whether either survives trading costs is untested.
+* Networks on top of OU (CNN, TCN, GRU, transformer and gradient-boosted trees) learn almost nothing the null cannot explain. A paired test leaves a small edge of +0.004 to +0.006. A final test would train each network several times on each of many null draws, so the effect can be told apart from training noise.
+* The residualization, a rolling PCA, shapes the answer more than any model on top. The next step is a residualization we can trust, such as an ETF against its holdings, where the relationship between the spread's parts is known rather than estimated.
 
 **The research question.** A classic form of statistical arbitrage (Avellaneda and Lee 2010) removes common factors from stock returns, fits an Ornstein-Uhlenbeck (OU) model to what is left, and trades the residuals whose fit suggests fast reversion. We asked how much of that apparent reversion is real, and whether a neural network on top of OU can tell when OU will be wrong.
 
