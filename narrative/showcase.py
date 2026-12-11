@@ -482,9 +482,9 @@ def bounce(save=None):
     a1.set_title("A move is partly undone the next day, then almost nothing", loc="left")
     a1.legend(fontsize=10, loc="lower right")
     a2.axhline(0, color=TEXT2, linewidth=0.9)
-    a2.set_xticks(range(len(b)), b.period)
+    a2.set_xticks(range(len(b)), b.period.str.replace("1999-", "2000-"))   # residuals start in 2000; 1999 only fills the PCA window
     a2.set_ylabel("lag 1 autocorrelation")
-    a2.set_title("A step down after 1999 to 2006, flat since", loc="left")
+    a2.set_title("A step down after 2000 to 2006, flat since", loc="left")
     plt.tight_layout()
     _source(fig, "CRSP daily data, PCA residuals with k = 18, aggregate results only; the 95% of stock days with valid "
                  "closing quotes; midquote residual approximated by swapping the stock's closing return for its midquote "
@@ -677,9 +677,9 @@ def judge(save=None):
     hold = _json(A / "search" / "confirm_paired_cnn.json")
     e = late["ensemble"]
     early = _json(A / "search" / "confirm_early_cnn_base.json")["ensemble"]
-    paired = [("unseen stocks (holdout)", [hold["d_on_real"]["value"], *hold["d_on_real"]["ci90"]]),
-              ("unseen years 1985 to 1998", [early["d_on_real"], *early["d_on_real_ci90"]]),
-              ("unseen years 2019 to 2025", [e["d_on_real"], *e["d_on_real_ci90"]]),
+    paired = [("held-out stocks (192)", [hold["d_on_real"]["value"], *hold["d_on_real"]["ci90"]]),
+              ("1985 to 1998, an earlier period", [early["d_on_real"], *early["d_on_real_ci90"]]),
+              ("2019 to 2025, windows not built before", [e["d_on_real"], *e["d_on_real_ci90"]]),
               ("the same, 12 month blocks drawn", [e["d_on_real"], *li["period_boot_ci90"]["d_on_real"]])]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), gridspec_kw={"width_ratios": [1.2, 1]})
     ax = axes[0]
