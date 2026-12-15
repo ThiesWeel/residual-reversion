@@ -14,11 +14,15 @@
 
 **Why that is hard.** Fitting OU with an intercept on a window of $T$ days means fitting an AR(1) and reading reversion off $\hat\phi < 1$,
 
-$$Y_t = c + \phi\, Y_{t-1} + \varepsilon_t .$$
+```math
+Y_t = c + \phi\, Y_{t-1} + \varepsilon_t .
+```
 
 On a random walk ($\phi = 1$) the least squares estimate is biased below one. Dickey and Fuller (1979) derived the distribution of $T(\hat\phi - 1)$. With an intercept its mean is about $-5.1$ on 60-day windows, and it approaches $-5.4$ as the window grows ($T \to \infty$), so
 
-$$\mathbb{E}[\hat\phi] - \phi \approx -\frac{5.4}{T} \quad (\phi = 1), \qquad T = 60: \quad \hat\phi \approx 0.91, \ \text{a half life of about 7 days}.$$
+```math
+\mathbb{E}[\hat\phi] - \phi \approx -\frac{5.4}{T} \quad (\phi = 1), \qquad T = 60: \quad \hat\phi \approx 0.91, \ \text{a half life of about 7 days}.
+```
 
 In our simulation of 20,000 random walks of 60 days, a plain fit calls 77% of them mean reverting by the trading rule of Avellaneda and Lee (2010) ([Methods, The trend](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#the-trend)). The Dickey-Fuller test corrects for the bias, but on short windows it has too little power to help, and as a filter it does not work as intended. So on short windows neither a plain fit nor the test can tell real reversion from noise, and we compare every result with a null instead.
 
@@ -48,23 +52,23 @@ The null also shows that filtering by the test does not work as intended. Our fi
 
     The question is how much this gap closes over the next 10 days. What actually happened is
 
-    $$
+    ```math
     y = \frac{|\tilde Y_M| - \frac{1}{10}\sum_{k=1}^{10} |\tilde Y_{M+k}|}{\sigma_{\text{pre}}},
-    $$
+    ```
 
     the average shrinkage of the gap in units of daily volatility, with every gap measured from the same fit-day mean $\bar Y$.
 
     OU predicts the same quantity. Under the fitted OU, an AR(1) around $\bar Y$, the gap is expected to shrink by a factor $\hat\phi$ each day,
 
-    $$
+    ```math
     \mathbb{E}\big[\tilde Y_{M+k} \mid \tilde Y_M\big] = \hat\phi^{k}\,\tilde Y_M .
-    $$
+    ```
 
     Putting this expected path in place of the realised gaps in $y$ gives OU's prediction
 
-    $$
+    ```math
     \hat c = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\Big(1 - \frac{1}{10}\sum_{k=1}^{10}\hat\phi^{k}\Big).
-    $$
+    ```
 
     So $y$ is the closure that happened and $\hat c$ is the closure OU expected. $\hat c$ is a point forecast. With noise the realised gaps are larger on average, which is part of why OU's error grows with the gap.
 
@@ -72,9 +76,9 @@ The null also shows that filtering by the test does not work as intended. Our fi
 
 * **The paired test.** The standard test compares the real-trained judge on real windows with the null-trained judge on null windows, so the noise between two different sets of windows enters the difference, and that noise is larger than the effect. The paired test trains one judge on real data and one on the null, $R$ and $N$, and scores both on the same real windows,
 
-    $$
+    ```math
     d = \rho(R, a) - \rho(N, a),
-    $$
+    ```
 
     with $a$ OU's error on a window and $\rho$ the rank correlation. The two tests answer different questions. The standard test asks whether OU's error is easier to predict on real windows than on null windows, and the paired test asks whether real data teach a judge anything about OU's error that the null does not. On a simulated market with no reversion it gives +0.001 (−0.010 to +0.013), so it does not pass by construction, though that check cannot rule out a bias as small as the effect. We ran it with the CNN judge only, because of the order we worked in. We started from a CNN and tried the other judges only with the standard test. All of them failed it. At try 12 we moved to the paired test and ran it with the CNN we started from. The other judges never got the paired test ([Notebook 2, section 8](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#8-a-sharper-test)).
 
@@ -106,15 +110,15 @@ The null also shows that filtering by the test does not work as intended. Our fi
 
 We simulated 10 markets like those of the power checks, but with no reversion. We built the PCA residuals and fitted OU on windows of 60, 116 and 160 days. Then we measured OU's forecast skill against a random walk, pooled over all stocks $i$ and days $t$,
 
-$$
+```math
 S = 1 - \frac{\sum_{i,t} \big(\Delta Y_{i,t} - \widehat{\Delta Y}_{i,t}\big)^2}{\sum_{i,t} \Delta Y_{i,t}^{\,2}},
-$$
+```
 
 with $\Delta Y_{i,t}$ the move of the spread over the next 10 days and $\widehat{\Delta Y}_{i,t}$ OU's forecast of it. A random walk forecasts no move, so $S > 0$ means OU forecasts better than a random walk. Being a pooled squared error, $S$ weighs volatile stocks and days most, and it punishes a forecast that is too large as well as one in the wrong direction. We did the same on 19 draws of the null, the same PCA residuals with a random sign on every daily move. As these markets hold no reversion, OU should do equally badly on the residuals and on their null. It does not. OU forecasts worse on the PCA residuals than on their null, and more so over longer fit windows. We measure the gap in market $m$ by
 
-$$
+```math
 z_m = \frac{S_m - \bar S_m^{\,\text{null}}}{\operatorname{sd}\left(S_m^{\,\text{null}}\right)}, \qquad \bar z = \frac{1}{10}\sum_{m=1}^{10} z_m,
-$$
+```
 
 with $S_m$ the skill on the market's PCA residuals, and $\bar S_m^{\,\text{null}}$ and $\operatorname{sd}(S_m^{\,\text{null}})$ the mean and standard deviation of the skill over its 19 null draws. So $z_m = -2$ means OU forecasts two null standard deviations worse on the residuals than on their null. $z$ shows how far beyond chance the gap is, not how large it is. Averaged over the 10 markets, these are the values above (with a trend term in OU's fit; [Methods, section 3](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#3-what-the-test-can-see)). The flip keeps the size of every move but removes the drift, so on the null OU's bets on a pull back only lose to noise, while on the PCA residuals they also lose to the drift. The estimation bias of $\hat\phi$ does not simply cancel either. It depends on the process it is estimated on, and besides the drift the flip also removes autocorrelation in the daily moves and asymmetry between up and down moves, which change the bias too, so part of the gap may be the drift changing how biased the fit is. On the true residual (the residual we generated the market with, so known beforehand), the daily moves are Gaussian and uncorrelated, so a random sign leaves their distribution unchanged and the estimation bias is the same as on its null. There $\bar z$ is close to 0, so the bias alone does not open the gap. The gap needs what the PCA adds, either the drift itself or the way the drift changes the bias, and we cannot separate the two. In these markets the bias works against finding reversion; whether it does the same on real data is open.
 
@@ -205,7 +209,7 @@ We estimate the factors by principal component analysis (PCA) every day over the
 
 The residual also depends on the market's path. The PCA on a day looks back 252 days, so what it removes depends on what came before, and in which order. On a synthetic market we let histories start with random blocks of calm, stress and rotation, in every order, realistic or not, and with regimes chosen to be clearly different rather than calibrated to real markets, then continue with days that are identical in every history. On those identical days a stock's fitted $\hat\phi$ still differs between histories, by about a fifth of the fit's own noise once the fit holds only identical days, and the difference fades only when the blocks have left every PCA window. The average over stocks hides it. In real data there is only one path, a single random realization, so a fitted half life is partly a product of that realization.
 
-**Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, compare OU with a null, and try a judge on top of it as an exploratory step.*
+**Verdict.** No choice is right, and OU's fit moves with a path it cannot see. So we fix $k = 18$, compare OU with a null, and try a judge on top of it as an exploratory step.
 
 </details>
 
@@ -240,7 +244,9 @@ Intervals are 90%. For the closure edge they come from 2,000 resamples of test m
 
 We trained a CNN and a TCN to predict how much of a stretched spread closes over the next 10 days, from the 116 fit days of each 126-day window of the spread, its daily moves and market volatility, against OU's own prediction,
 
-$$y = \frac{|\tilde Y_M| - \frac{1}{H}\sum_{k=1}^{H}|\tilde Y_{M+k}|}{\sigma_{\text{pre}}}, \qquad \hat c = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \frac{1}{H}\sum_{k=1}^{H}\hat\phi^{k}\right),$$
+```math
+y = \frac{|\tilde Y_M| - \frac{1}{H}\sum_{k=1}^{H}|\tilde Y_{M+k}|}{\sigma_{\text{pre}}}, \qquad \hat c = \frac{|\tilde Y_M|}{\sigma_{\text{pre}}}\left(1 - \frac{1}{H}\sum_{k=1}^{H}\hat\phi^{k}\right),
+```
 
 with $|\tilde Y_M|$ the gap at the end of the fit days, $\sigma_{\text{pre}}$ the stock's daily residual volatility over the year before the window, and $\hat\phi$ the share of a gap that OU expects to remain after one day.
 
