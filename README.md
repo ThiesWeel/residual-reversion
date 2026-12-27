@@ -8,7 +8,7 @@ A classic statistical arbitrage recipe, from [Avellaneda and Lee (2008)](https:/
 
 **What I found**
 
-* Fitted on 60 days, the trading rule accepts 77% of simulated random walks.
+* Fitted on 60 days, the trading rule of Avellaneda and Lee accepts 77% of simulated random walks.
 * OU ranks closing gaps only a little better on real stocks than in the null test, and the difference cannot be told apart from zero.
 * The clearest effect is a small negative autocorrelation in the residual. It is about −0.02 from one day to the next, so roughly 2% of a move is undone.
 * In a simulated market the same days give a different fit after a different past, because the PCA looks back a year.
@@ -68,7 +68,9 @@ Before trusting a fit on real stocks, I wanted to see what it does when there is
 
 ![The fitted value on 20,000 random walks, against the true value of 1](figures/landing_noise.png)
 
-*The fitted $\hat\phi$ on 20,000 random walks of 60 days each. The true value is 1, which means no pull at all. The average fit is 0.91. The orange fits are below 0.967, so they pass the screen and would be traded. The grey ones are above it and are rejected.*
+*The fitted $\hat\phi$ on 20,000 random walks of 60 days each. The true value is 1, which means no pull at all. The average fit is 0.91. The orange fits are below 0.967, so they pass the screen of Avellaneda and Lee and would be traded. The grey ones are above it and are rejected.*
+
+Deeper &rarr; [How the random walks were simulated and fitted](https://thiesweel.github.io/residual-reversion/notebooks/01_methods.html#the-trend)
 
 So a fit that reverts on real data means little on its own, because noise gives the same thing. Every result needs something to compare against.
 
@@ -99,10 +101,10 @@ So a gap between real and null is not only reversion. The PCA also runs once, on
 
 ### Checking the test itself
 
-A test like this can fail in two ways. It can miss reversion that is there, and it can lean to one side when nothing is there. I checked both on simulated markets.
+A test like this can fail in two ways. It can miss reversion that is there, and it can be biased when nothing is there. I checked both on simulated markets.
 
 * **What it can miss.** I planted reversion in simulated markets. The test finds it 80% of the time only when it is strong, which here means a half life of about a week in a fifth of the stocks, making up about half of the movement of their residuals. Reversion only in stressed periods is never found. So weaker reversion could exist unseen.
-* **Where it leans.** In simulated markets where nothing reverts, OU still scores worse on the data than in the null test, and more so with longer fits. So the test leans against finding reversion. The 252-day average that is subtracted from each return explains part of that lean, not all of it. Whether real data lean the same way is open.
+* **Where it is biased.** In simulated markets where nothing reverts, OU still scores worse on the data than in the null test, and more so with longer fits. So the test is biased against finding reversion. The 252-day average that is subtracted from each return explains part of that bias, not all of it. Whether real data have the same bias is open.
 
 Both checks are for OU's forecast of the next moves, a score that step 2 gives in its fold-out.
 
@@ -126,19 +128,19 @@ I use 60 days because Avellaneda and Lee do. The fit is a regression of each day
 
 At $T = 60$ pure noise typically gets $\hat\phi \approx 0.91$, a half life of about 7 days. The rule trades when $\tau < 30$ days, which is $\hat\phi < 0.967$, so noise passes easily. Changing the length trades one problem for another.
 
-| Window | Bias in the slope | Real reversion caught by a unit root test | Lean of my own test, 0 is fair |
+| Window | Bias in the slope | Real reversion caught by a unit root test | Bias of my own test, 0 is none |
 | --- | --- | --- | --- |
-| 60 days | about 0.09 | about 1 in 5 | −1.18 |
+| 60 days | about 0.09 | 22% | −1.18 |
 | 116 days | about 0.05 | 57% | −3.39 |
 | 160 days | about 0.03 | 83% | −4.57 |
 
-The test column is for a half life of 6.6 days ($\phi = 0.9$). The last column is the lean described under *Checking the test itself*, counted in standard deviations of the null. A negative number means OU looks worse than it is. No length solves both.
+The test column is for a half life of 6.6 days ($\phi = 0.9$). The last column is the bias described under *Checking the test itself*, counted in standard deviations of the null. A negative number means OU looks worse than it is. No length solves both.
 
-This is the standard test for reversion, the Dickey-Fuller test, on simulated series where the true answer is known. A longer half life means slower reversion, and a higher line means the test catches it more often. Even reversion with a half life of about a week is caught only about 1 time in 5 on a 60-day window.
+This is the standard test for reversion, the Dickey-Fuller test, on simulated series where the true answer is known. A longer half life means slower reversion, and a higher line means the test catches it more often. Even reversion with a half life of about a week is caught only 22% of the time on a 60-day window. The dashed line is the false alarm rate, the 5% of pure random walks that the test wrongly calls reverting.
 
 ![How often the unit root test catches real reversion](figures/landing_df_power.png)
 
-Using the test as a filter does not help either. Across all windows it passes 7.8% of the real ones and 6.9% of the null ones, so at most about 1 in 8 passes can reflect real reversion. That number mixes all speeds of reversion. I am mostly interested in fast reversion, and I have not tested the filter for that separately.
+Used as a filter across all windows, the test passes 7.8% of the real ones and 6.9% of the null ones, so about 1 in 8 of the windows it passes can reflect real reversion. That number mixes all speeds of reversion. The test catches fast reversion more often, which is what I am mostly interested in, so the filter may do better there. I have not tested that separately.
 
 </details>
 
@@ -173,7 +175,7 @@ The question is whether OU gets the order right, so whether the gaps it expects 
 | Null test, the same stocks with random directions | 0.234 | 0.174 to 0.289 |
 | Difference | +0.059 | −0.022 to +0.137 |
 
-In the null test nothing can come back, and OU still scores 0.234. So most of the score on real data needs no reversion at all. Only the difference could be reversion, and it **cannot be told apart from zero** when stocks and months are both resampled, since its 95% interval, the range it would plausibly fall in with other stocks and months, includes zero.
+In the null test nothing can come back, and OU still scores 0.234. So most of the score on real data needs no reversion at all. Only the difference could be reversion, and it **cannot be told apart from zero**. Its 95% interval includes zero when stocks and months are both resampled.
 
 ![The edge of real stocks over the null test, with three ways of resampling](figures/landing_edge.png)
 
@@ -191,7 +193,7 @@ Deeper &rarr; [The test against the null](https://thiesweel.github.io/residual-r
 
 ## 3. What does survive?
 
-If a slow pull is hard to find, is there anything at all in the direction of the moves? I looked at the autocorrelation of the daily moves of the residual. It says how much of a move tends to be repeated or undone on a later day.
+A slow pull is hard to find, so I looked at something simpler, the autocorrelation of the daily moves of the residual. It says how much of a move tends to be repeated or undone on a later day.
 
 A move is partly undone over the next one or two days. The autocorrelation is −0.020 after one day, with a 95% interval of about −0.025 to −0.013, and −0.009 after two days. From the third day on it is about zero. So roughly 2% of a move is undone the next day.
 
@@ -199,9 +201,9 @@ A move is partly undone over the next one or two days. The autocorrelation is �
 
 *Left, the autocorrelation of daily residual moves at lags of 1 to 5 days, from closing prices and from midquotes. Right, the value at lag 1 by period. It was larger in 2000 to 2006 and has been flat since. The black bars are 95% intervals.*
 
-This is the clearest effect I found, and it is not what the spring model describes. A steady pull towards a level would leave a small negative autocorrelation at every lag, fading slowly. Here it is gone after two days, which is too fast for an OU fit on 60 to 160 days to use.
+This is the clearest effect I found, and it is not what the OU model describes. A steady pull towards a level would leave a small negative autocorrelation at every lag, fading slowly. Here it is gone after two days, which is too fast for an OU fit on 60 to 160 days to use.
 
-It is also a known kind of effect. Short reversal in single stocks is well documented (Lehmann 1990; Jegadeesh 1990, see the [references](https://thiesweel.github.io/residual-reversion/references.html)). Measured from midquotes, about a fifth of it is bid-ask bounce. Whether it survives trading costs is untested.
+It is also a known kind of effect. Short reversal in single stocks is well documented (Lehmann 1990; Jegadeesh 1990, see the [references](https://thiesweel.github.io/residual-reversion/references.html)). Measured from midquotes, about a fifth of it is bid-ask bounce.
 
 Deeper &rarr; [What the signal is and is not](https://thiesweel.github.io/residual-reversion/notebooks/02_assessing_ou.html#9-what-the-signal-is-and-what-it-is-not)
 
@@ -305,7 +307,7 @@ Deeper &rarr; [The judges and the paired test](https://thiesweel.github.io/resid
 * The rule for what counts as a result was fixed before each test. The history experiment is an illustration and had none.
 * The stocks of the final test were kept out of all development.
 * Every try in the network search was logged before it ran, including the ones that failed.
-* I tested the test itself on simulated markets, for what it can miss and for where it leans (step 1).
+* I tested the test itself on simulated markets, for what it can miss and for bias (step 1).
 * The data are about 1,000 large US stocks a day, with delisted stocks included, so no result is flattered by survivors.
 * Every claim here is for large US stocks, daily data and one family of factor models.
 * Intervals on this page are 95%. The full write-up still reports 90% intervals.
