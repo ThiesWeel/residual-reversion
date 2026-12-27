@@ -36,6 +36,7 @@ theme:
 
 nav:
   - Overview: index.md
+  - Full write-up: writeup.md
   - Methods: notebooks/01_methods.ipynb
   - Regime history: notebooks/01b_effect_of_regime_history.ipynb
   - Assessing OU: notebooks/02_assessing_ou.ipynb
@@ -91,7 +92,7 @@ markdown_extensions:
           format: !!python/object/apply:pymdownx.arithmatex.arithmatex_fenced_format
             kwds:
               mode: generic
-              tag: pre
+              tag: div
 
 extra_css:
   - css/extra.css

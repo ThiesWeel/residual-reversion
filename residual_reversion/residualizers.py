@@ -37,12 +37,12 @@ METHODS = {
     "pca50": "PCA, k = 50: far beyond the noise edge",
     "pca_rmt": "PCA, k re-counted every day above the Laloux-corrected Marchenko-Pastur edge",
     "pca_onatski": "PCA, k fixed at the median Onatski (2010) count over 2000 to 2014",
-    "pca15_al": "Avellaneda and Lee (2010): 15 eigenportfolios from 252 days, betas from a 60 day regression",
+    "pca15_al": "Avellaneda and Lee (2008): 15 eigenportfolios from 252 days, betas from a 60 day regression",
     "pca18_L63": "PCA, k = 18 on a fast 63 day window",
     "pca18_L126": "PCA, k = 18 on a 126 day window",
     "pca18_L504": "PCA, k = 18 on a 504 day window",
     "pca18_ewma": "PCA, k = 18 on an exponentially weighted window, half life 63 days",
-    "sector_beta": "Avellaneda and Lee (2010) sector arm: 60 day regression on the leave-one-out cap-weighted FF12 index",
+    "sector_beta": "Avellaneda and Lee (2008) sector arm: 60 day regression on the leave-one-out cap-weighted FF12 index",
 }
 
 

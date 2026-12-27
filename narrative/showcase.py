@@ -538,7 +538,7 @@ def plan(save=None):
     ax.text(xs[3], 0.62, "choice 2: fit a trend\nor not?", ha="center", va="center", fontsize=10.5, color=TEXT, style="italic")
     ax.text(xs[5], 0.75, "the goal of\nthe proposal", ha="center", va="center", fontsize=10.5, color=FOURTH)
     fig.suptitle("The plan was a chain, and its first links are choices with no ground truth", x=0.01, ha="left", fontsize=11)
-    _source(fig, "the construction of Avellaneda and Lee (2010), plus the ML layer of my proposal; k from the CRSP spectrum, median over days "
+    _source(fig, "the construction of Avellaneda and Lee (2008), plus the ML layer of my proposal; k from the CRSP spectrum, median over days "
                  "(results/narrative/k_rules_summary.csv).")
     _out(fig, save)
 

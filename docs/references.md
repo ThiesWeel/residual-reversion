@@ -3,7 +3,7 @@
 Every work cited on the overview, the notebooks and the discussion. Each entry with a DOI or an arXiv number was checked against that record.
 
 * Ahn, S. C. and Horenstein, A. R. (2013). Eigenvalue ratio test for the number of factors. *Econometrica* 81(3), 1203 to 1227. [doi:10.3982/ECTA8968](https://doi.org/10.3982/ECTA8968)
-* Avellaneda, M. and Lee, J.-H. (2010). Statistical arbitrage in the US equities market. *Quantitative Finance* 10(7), 761 to 782. [doi:10.1080/14697680903124632](https://doi.org/10.1080/14697680903124632)
+* Avellaneda, M. and Lee, J.-H. (2008). Statistical arbitrage in the US equities market. Working paper, [SSRN 1153505](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1153505). Published 2010 in *Quantitative Finance* 10(7), 761 to 782. [doi:10.1080/14697680903124632](https://doi.org/10.1080/14697680903124632)
 * Bai, J. and Ng, S. (2002). Determining the number of factors in approximate factor models. *Econometrica* 70(1), 191 to 221. [doi:10.1111/1468-0262.00273](https://doi.org/10.1111/1468-0262.00273)
 * Barnard, G. A. (1963). Discussion of Professor Bartlett's paper. *Journal of the Royal Statistical Society, Series B* 25, 294.
 * Blitz, D., Huij, J., Lansdorp, S. and Verbeek, M. (2013). Short-term residual reversal. *Journal of Financial Markets* 16(3), 477 to 504. [doi:10.1016/j.finmar.2012.10.005](https://doi.org/10.1016/j.finmar.2012.10.005)

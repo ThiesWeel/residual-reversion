@@ -1,4 +1,4 @@
-"""Prepare docs/ for the website: the README as the home page, the figures, the three notebooks and the source pages.
+"""Prepare docs/ for the website: the README as the home page, WRITEUP.md as the full write-up, the figures, the three notebooks and the source pages.
 
   python scripts/build_site.py && mkdocs build        (or mkdocs serve to look at it locally)
 
@@ -45,6 +45,9 @@ def main():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     readme = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", to_github, readme)
     (DOCS / "index.md").write_text(readme, encoding="utf-8")
+    writeup = (ROOT / "WRITEUP.md").read_text(encoding="utf-8")
+    writeup = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", to_github, writeup)
+    (DOCS / "writeup.md").write_text(writeup, encoding="utf-8")
     shutil.copytree(ROOT / "figures", DOCS / "figures", dirs_exist_ok=True)
     (DOCS / "notebooks").mkdir(exist_ok=True)
     for nb in NOTEBOOKS:
@@ -54,7 +57,7 @@ def main():
         src = (ROOT / path).read_text(encoding="utf-8")
         (DOCS / "code" / f"{page}.md").write_text(
             f"# `{path}`\n\n{line} [On GitHub]({GH}/blob/main/{path}).\n\n```python\n{src.rstrip()}\n```\n", encoding="utf-8")
-    print("docs/ ready:", ", ".join(["index.md", "figures/"] + [f"notebooks/{n}" for n in NOTEBOOKS]))
+    print("docs/ ready:", ", ".join(["index.md", "writeup.md", "figures/"] + [f"notebooks/{n}" for n in NOTEBOOKS]))
 
 
 if __name__ == "__main__":

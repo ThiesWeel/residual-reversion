@@ -65,6 +65,7 @@ notebooks/methods_notebook_pdf.pdf
 
 # Website: copies made by scripts/build_site.py and the built site
 docs/index.md
+docs/writeup.md
 docs/figures/
 docs/notebooks/
 site_build/

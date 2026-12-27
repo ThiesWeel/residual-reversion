@@ -17,7 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "narrative"), str(ROOT)]
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+README = (ROOT / "WRITEUP.md").read_text(encoding="utf-8")   # the full write-up, which was the README until 27 December 2026
 NAR = ROOT / "results" / "narrative"
 V2 = NAR / "cnn_crsp" / "v2"
 

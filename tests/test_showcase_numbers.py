@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8") + "\n" + (ROOT / "WRITEUP.md").read_text(encoding="utf-8")
 LOCAL_PATH = re.compile(r"[A-Za-z]:(\\\\|\\|/)Users(\\\\|\\|/)")
 NOTEBOOKS = ["01_methods.ipynb", "01b_effect_of_regime_history.ipynb", "02_assessing_ou.ipynb"]
 
