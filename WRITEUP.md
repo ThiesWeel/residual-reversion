@@ -286,7 +286,7 @@ Daily data, one family of factor models, synthetic markets for the regime histor
 
 ## How it was built
 
-Most of the code was written with Claude Code, in sessions I directed. The research questions, the designs, the decision rules fixed before each run, and the checks of every result are mine.
+I finalized the codebase and ran the last experiments with Claude Code, in sessions I directed. The research questions, the designs, the decision rules fixed before each run, and the checks of every result are mine.
 
 **Reproducing.**
 
